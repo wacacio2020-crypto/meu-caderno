@@ -7,7 +7,7 @@
  ["closeCloud","closeCloud2"].forEach(id => document.getElementById(id)?.addEventListener("click",close));
  panel?.addEventListener("click", e => { if(e.target===panel) close(); });
  document.getElementById("cloudHelp")?.addEventListener("click", () => {
-   alert("O projeto Firebase do Meu Caderno já está configurado e o login Google está habilitado. A sincronização automática das notas ainda não foi ativada: primeiro vamos revisar as regras do Firestore e implementar a migração segura dos dados locais. O Storage também permanece pendente. Nenhuma regra será alterada automaticamente.");
+   alert("O Meu Caderno mantém os dados neste dispositivo e pode sincronizá-los com a nuvem após entrar com Google. A sincronização combina registros, evita envios quando os dados não mudaram e verifica se outro dispositivo atualizou a nuvem antes de publicar uma nova versão. Se houver conflito simultâneo, a gravação é interrompida para evitar sobrescrita silenciosa. A sincronização depende das permissões atuais do Firestore; nenhuma regra será alterada automaticamente.");
  });
  const syncButton = document.getElementById("syncNow");
  syncButton?.addEventListener("click", async () => {
