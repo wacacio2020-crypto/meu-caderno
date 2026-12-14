@@ -925,6 +925,23 @@ db.notes.forEach(n=>{if(!n.id)n.id=uid();if(typeof n.title!=='string')n.title=''
 db.activity=Array.isArray(db.activity)?db.activity:[];
 db.syncDeletedNotes=Array.isArray(db.syncDeletedNotes)?db.syncDeletedNotes:[];
 let mcSyncEnabled=false,mcSyncBusy=false,mcSyncTimer=null,mcSyncQueue=Promise.resolve(),mcCloudGeneration=null;
+function mcStableValue(value){
+ if(Array.isArray(value))return value.map(mcStableValue);
+ if(value&&typeof value==='object'){
+  const out={};
+  Object.keys(value).sort().forEach(key=>{out[key]=mcStableValue(value[key])});
+  return out;
+ }
+ return value;
+}
+function mcSameData(a,b){return JSON.stringify(mcStableValue(a))===JSON.stringify(mcStableValue(b))}
+function mcRecordTime(row){
+ const value=row?.updated||row?.modified||row?.created||0;
+ if(value&&typeof value.toDate==='function')return value.toDate().getTime();
+ if(value&&typeof value.seconds==='number')return value.seconds*1000;
+ const parsed=Date.parse(value);
+ return Number.isFinite(parsed)?parsed:0;
+}
 function mcMergeRecords(localRows,cloudRows){
  const merged=new Map();
  (Array.isArray(cloudRows)?cloudRows:[]).forEach(row=>{if(row&&row.id)merged.set(row.id,row)});
@@ -932,11 +949,11 @@ function mcMergeRecords(localRows,cloudRows){
   if(!row||!row.id)return;
   const prior=merged.get(row.id);
   if(!prior){merged.set(row.id,row);return}
-  const localTime=Date.parse(row.updated||row.modified||row.created||0)||0;
-  const cloudTime=Date.parse(prior.updated||prior.modified||prior.created||0)||0;
+  if(mcSameData(row,prior))return;
+  const localTime=mcRecordTime(row),cloudTime=mcRecordTime(prior);
   if(localTime>cloudTime){merged.set(row.id,row);return}
-  if(localTime===cloudTime&&JSON.stringify(row)!==JSON.stringify(prior)){
-   const copy={...row,id:uid(),title:(row.title||'Nota')+' (cópia em conflito)',conflictCopy:true,conflictOf:row.id,created:date(),updated:date()};
+  if(localTime===cloudTime){
+   const copy={...row,id:uid(),title:(row.title||row.name||'Registro')+' (cópia em conflito)',conflictCopy:true,conflictOf:row.id,created:date(),updated:date()};
    merged.set(copy.id,copy);
   }
  });
@@ -977,6 +994,12 @@ async function mcRunSync(){
    if(!Array.isArray(db.notes))db.notes=[];
    persist(true);
   }
+  if(remote&&mcSameData(db,remote.snapshot)){
+   mcCloudGeneration=remote.generation;
+   mcSyncEnabled=true;
+   mcSyncStatus('● Já estava sincronizado · '+new Date().toLocaleString('pt-BR'));
+   return {generation:remote.generation,unchanged:true};
+  }
   const result=await cloud.saveSnapshot(db,remote?.generation||null);
   mcCloudGeneration=result.generation;
   mcSyncEnabled=true;
@@ -997,6 +1020,11 @@ function mcScheduleSync(){
     db=mcMergeSnapshot(db,latest.snapshot);
     persist(true);
     if(typeof render==='function')render();
+   }
+   if(latest&&mcSameData(db,latest.snapshot)){
+    mcCloudGeneration=latest.generation;
+    mcSyncStatus('● Sincronizado · '+new Date().toLocaleTimeString('pt-BR'));
+    return;
    }
    const result=await cloud.saveSnapshot(db,latest?.generation||null);
    mcCloudGeneration=result.generation;
