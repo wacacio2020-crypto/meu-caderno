@@ -32,10 +32,10 @@
    const lines = rows.slice(0, 20).map(item => {
      const when = new Date(item.at).toLocaleString("pt-BR");
      const state = item.status === "success" ? "SUCESSO" : "FALHA";
-     const generation = item.generation ? "\\nVersão: " + item.generation : "";
-     return when + " — " + state + "\\n" + item.message + generation;
+     const generation = item.generation ? "\nVersão: " + item.generation : "";
+     return when + " — " + state + "\n" + item.message + generation;
    });
-   alert("HISTÓRICO DE SINCRONIZAÇÃO (neste dispositivo)\\n\\n" + lines.join("\\n\\n"));
+   alert("HISTÓRICO DE SINCRONIZAÇÃO (neste dispositivo)\n\n" + lines.join("\n\n"));
  });
  const googleButton = document.getElementById("googleSignIn");
  googleButton?.addEventListener("click", async () => {
