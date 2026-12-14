@@ -93,14 +93,21 @@ async function saveSnapshot(snapshot, expectedGeneration = null) {
   const chunksRef = collection(state.db, userCollection("syncChunks"));
   const oldSnapshot = await getDocs(chunksRef);
   const total = Math.ceil(bytes.length / SNAPSHOT_CHUNK_BYTES);
-  for (let index = 0; index < total; index++) {
-    const part = bytes.subarray(index * SNAPSHOT_CHUNK_BYTES, Math.min(bytes.length, (index + 1) * SNAPSHOT_CHUNK_BYTES));
-    await setDoc(doc(chunksRef, generation + "_" + index), {
-      generation, index, total, payload: bytesToBase64(part)
-    });
+  // Se qualquer bloco falhar, remove todos os blocos provisórios já enviados.
+  try {
+    for (let index = 0; index < total; index++) {
+      const part = bytes.subarray(index * SNAPSHOT_CHUNK_BYTES, Math.min(bytes.length, (index + 1) * SNAPSHOT_CHUNK_BYTES));
+      await setDoc(doc(chunksRef, generation + "_" + index), {
+        generation, index, total, payload: bytesToBase64(part)
+      });
+    }
+  } catch (error) {
+    for (let index = 0; index < total; index++) {
+      await deleteDoc(doc(chunksRef, generation + "_" + index)).catch(() => {});
+    }
+    throw error;
   }
   // Publica a nova geração somente se a versão lida ainda for a atual.
-  // Isso impede que dois dispositivos sobrescrevam silenciosamente um ao outro.
   const manifestRef = doc(state.db, userCollection("syncMeta"), "current");
   try {
     await runTransaction(state.db, async transaction => {
@@ -116,45 +123,56 @@ async function saveSnapshot(snapshot, expectedGeneration = null) {
       });
     });
   } catch (error) {
-    // Remove os blocos provisórios se a publicação da geração não for concluída.
     for (let index = 0; index < total; index++) {
       await deleteDoc(doc(chunksRef, generation + "_" + index)).catch(() => {});
     }
     throw error;
   }
+  // A limpeza antiga é secundária: falhas aqui não invalidam a geração publicada.
   const obsolete = oldSnapshot.docs.filter(item => item.data().generation !== generation);
-  for (const item of obsolete) await deleteDoc(item.ref);
+  for (const item of obsolete) await deleteDoc(item.ref).catch(() => {});
   return { generation, chunks: total, bytes: bytes.length };
 }
 async function readSnapshot() {
   if (!state.ready || !state.user) throw new Error("Entre com sua conta Google primeiro.");
   const { collection, doc, getDoc, getDocs, query, where } =
     await import(`https://www.gstatic.com/firebasejs/${VERSION}/firebase-firestore.js`);
-  const manifest = await getDoc(doc(state.db, userCollection("syncMeta"), "current"));
-  if (!manifest.exists()) return null;
-  const meta = manifest.data();
-  if (!Number.isInteger(meta.total) || meta.total < 1 || meta.total > 64 || !meta.generation) {
-    throw new Error("O índice da sincronização está inválido. Seus dados locais não foram alterados.");
-  }
+  const manifestRef = doc(state.db, userCollection("syncMeta"), "current");
   const chunksRef = collection(state.db, userCollection("syncChunks"));
-  const snap = await getDocs(query(chunksRef, where("generation", "==", meta.generation)));
-  const parts = new Array(meta.total);
-  snap.forEach(item => {
-    const data = item.data();
-    if (Number.isInteger(data.index) && data.index >= 0 && data.index < meta.total) parts[data.index] = data.payload;
-  });
-  if (parts.some(part => typeof part !== "string")) {
-    throw new Error("A cópia na nuvem está incompleta. Seus dados locais não foram alterados.");
+  // A geração antiga pode ser limpa enquanto um leitor ainda a carrega.
+  // Nesse caso, relê o manifesto e tenta uma vez com a geração mais recente.
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const manifest = await getDoc(manifestRef);
+    if (!manifest.exists()) return null;
+    const meta = manifest.data();
+    if (!Number.isInteger(meta.total) || meta.total < 1 || meta.total > 64 || !meta.generation) {
+      throw new Error("O índice da sincronização está inválido. Seus dados locais não foram alterados.");
+    }
+    const snap = await getDocs(query(chunksRef, where("generation", "==", meta.generation)));
+    const parts = new Array(meta.total);
+    snap.forEach(item => {
+      const data = item.data();
+      if (Number.isInteger(data.index) && data.index >= 0 && data.index < meta.total) parts[data.index] = data.payload;
+    });
+    const incomplete = parts.some(part => typeof part !== "string");
+    if (incomplete) {
+      const latest = await getDoc(manifestRef);
+      if (attempt === 0 && latest.exists() && latest.data().generation !== meta.generation) continue;
+      throw new Error("A cópia na nuvem está incompleta. Seus dados locais não foram alterados.");
+    }
+    const decoded = parts.map(base64ToBytes);
+    const size = decoded.reduce((sum, part) => sum + part.length, 0);
+    if (size !== meta.byteLength || size > SNAPSHOT_MAX_BYTES) {
+      const latest = await getDoc(manifestRef);
+      if (attempt === 0 && latest.exists() && latest.data().generation !== meta.generation) continue;
+      throw new Error("A cópia na nuvem falhou na verificação de integridade. Seus dados locais não foram alterados.");
+    }
+    const bytes = new Uint8Array(size);
+    let offset = 0;
+    decoded.forEach(part => { bytes.set(part, offset); offset += part.length; });
+    return { generation: meta.generation, snapshot: JSON.parse(new TextDecoder().decode(bytes)), updatedAt: meta.updatedAt || null };
   }
-  const decoded = parts.map(base64ToBytes);
-  const size = decoded.reduce((sum, part) => sum + part.length, 0);
-  if (size !== meta.byteLength || size > SNAPSHOT_MAX_BYTES) {
-    throw new Error("A cópia na nuvem falhou na verificação de integridade. Seus dados locais não foram alterados.");
-  }
-  const bytes = new Uint8Array(size);
-  let offset = 0;
-  decoded.forEach(part => { bytes.set(part, offset); offset += part.length; });
-  return { generation: meta.generation, snapshot: JSON.parse(new TextDecoder().decode(bytes)), updatedAt: meta.updatedAt || null };
+  throw new Error("Não foi possível obter uma versão estável da cópia na nuvem. Tente novamente.");
 }
 async function uploadAttachment(file, path) {
   if (!state.ready || !state.user) throw new Error("Entre com sua conta Google primeiro.");
