@@ -2347,4 +2347,47 @@ body.dark #items .item.active {
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
+
+<style id="mc-right-pane-scrollbar-v2">
+/* Barra de rolagem própria da nota, posicionada na extremidade direita do painel. */
+@media (min-width:621px){
+  .app > .editor{
+    display:flex!important;
+    flex-direction:column!important;
+    min-width:0!important;
+    min-height:0!important;
+    height:100%!important;
+    overflow:hidden!important;
+  }
+  .app > .editor > .paper{
+    box-sizing:border-box!important;
+    width:100%!important;
+    max-width:none!important;
+    min-width:0!important;
+    min-height:0!important;
+    height:0!important;
+    flex:1 1 0!important;
+    margin:26px 0 0!important;
+    padding:0 max(22px, calc((100% - 760px)/2)) 28px!important;
+    overflow-y:scroll!important;
+    overflow-x:hidden!important;
+    overscroll-behavior:contain!important;
+    scrollbar-width:auto!important;
+    scrollbar-color:#557d70 #e4e9e5!important;
+  }
+  .app > .editor > .paper::-webkit-scrollbar{width:14px!important;display:block!important}
+  .app > .editor > .paper::-webkit-scrollbar-track{
+    background:#e4e9e5!important;
+    border-left:1px solid #c8d2cc!important;
+  }
+  .app > .editor > .paper::-webkit-scrollbar-thumb{
+    background:#557d70!important;
+    border:3px solid #e4e9e5!important;
+    border-radius:10px!important;
+    min-height:36px!important;
+  }
+  .app > .editor > .paper::-webkit-scrollbar-thumb:hover{background:#365f50!important}
+}
+</style>
+
 </body></html>
