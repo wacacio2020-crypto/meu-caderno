@@ -102,18 +102,26 @@ async function saveSnapshot(snapshot, expectedGeneration = null) {
   // Publica a nova geração somente se a versão lida ainda for a atual.
   // Isso impede que dois dispositivos sobrescrevam silenciosamente um ao outro.
   const manifestRef = doc(state.db, userCollection("syncMeta"), "current");
-  await runTransaction(state.db, async transaction => {
-    const current = await transaction.get(manifestRef);
-    const currentGeneration = current.exists() ? current.data().generation : null;
-    if (currentGeneration !== expectedGeneration) {
-      const conflict = new Error("A nuvem foi alterada por outro dispositivo durante a sincronização. Tente sincronizar novamente para combinar as versões.");
-      conflict.code = "sync/generation-conflict";
-      throw conflict;
-    }
-    transaction.set(manifestRef, {
-      generation, total, byteLength: bytes.length, schema: 1, updatedAt: serverTimestamp()
+  try {
+    await runTransaction(state.db, async transaction => {
+      const current = await transaction.get(manifestRef);
+      const currentGeneration = current.exists() ? current.data().generation : null;
+      if (currentGeneration !== expectedGeneration) {
+        const conflict = new Error("A nuvem foi alterada por outro dispositivo durante a sincronização. Tente sincronizar novamente para combinar as versões.");
+        conflict.code = "sync/generation-conflict";
+        throw conflict;
+      }
+      transaction.set(manifestRef, {
+        generation, total, byteLength: bytes.length, schema: 1, updatedAt: serverTimestamp()
+      });
     });
-  });
+  } catch (error) {
+    // Remove os blocos provisórios se a publicação da geração não for concluída.
+    for (let index = 0; index < total; index++) {
+      await deleteDoc(doc(chunksRef, generation + "_" + index)).catch(() => {});
+    }
+    throw error;
+  }
   const obsolete = oldSnapshot.docs.filter(item => item.data().generation !== generation);
   for (const item of obsolete) await deleteDoc(item.ref);
   return { generation, chunks: total, bytes: bytes.length };
