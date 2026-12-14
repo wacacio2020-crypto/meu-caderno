@@ -55,7 +55,7 @@
      connectionState.textContent=checking ? "● Verificando conexão da conta Google…" : connected ? "● Conta Google conectada" : "● Conta Google desconectada — modo local";
      connectionState.style.color=connected ? "#16834a" : "var(--muted)";
    }
-   if(googleButton){googleButton.textContent=connected?"Conta conectada":"Entrar com Google";googleButton.disabled=connected;}
+   if(googleButton){googleButton.textContent=connected?"Conta conectada":"Conectar Google para sincronizar";googleButton.disabled=connected;}
    if(googleSignOut){googleSignOut.style.display=connected?"inline-block":"none";googleSignOut.disabled=false;}
  }
  googleSignOut?.addEventListener("click",async()=>{
