@@ -1903,8 +1903,33 @@ function switchPomodoroMode(){stopPomodoro();pomodoroIsBreak=!pomodoroIsBreak;po
 $('#pomodoroButton').onclick=()=>{$('#pomodoroPanel').style.display='block';updatePomodoro()};
 $('#pomodoroClose').onclick=()=>{$('#pomodoroPanel').style.display='none'};
 $('#pomodoroStart').onclick=startPomodoro;$('#pomodoroReset').onclick=resetPomodoro;$('#pomodoroSwitch').onclick=switchPomodoroMode;
-function toggleReadingMode(){const active=document.body.classList.toggle('reading-mode');$('#readingModeButton').textContent=active?'↩ Sair da leitura':'▤ Leitura';const content=$('#content');if(content)content.contentEditable=active?'false':'true'}
-$('#readingModeButton').onclick=toggleReadingMode;
+function toggleReadingMode(force){
+ const active=typeof force==='boolean'?force:!document.body.classList.contains('reading-mode');
+ document.body.classList.toggle('reading-mode',active);
+ const original=$('#readingModeButton');
+ if(original)original.textContent=active?'↩ Sair da leitura':'▤ Leitura';
+ const content=$('#content');
+ if(content)content.contentEditable=active?'false':'true';
+ let exit=document.getElementById('mcReadingExit');
+ if(active){
+  if(!exit){
+   exit=document.createElement('button');
+   exit.id='mcReadingExit';
+   exit.type='button';
+   exit.textContent='↩ Sair do modo de leitura';
+   exit.setAttribute('aria-label','Sair do modo de leitura');
+   exit.style.cssText='position:fixed;top:14px;right:18px;z-index:2147483000;padding:10px 16px;border:1px solid #087b35;border-radius:9px;background:#00a83b;color:#fff;font:600 14px Arial,sans-serif;box-shadow:0 3px 14px #0003;cursor:pointer';
+   exit.addEventListener('click',()=>toggleReadingMode(false));
+   document.body.appendChild(exit);
+  }
+ }else if(exit){exit.remove()}
+}
+$('#readingModeButton').onclick=()=>toggleReadingMode();
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&document.body.classList.contains('reading-mode')){
+  e.preventDefault();toggleReadingMode(false);
+ }
+});
 function setWordGoal(){const n=current();if(!n){alert('Abra uma nota primeiro.');return}const value=prompt('Defina a meta de palavras para esta nota:',n.wordGoal||500);if(value===null)return;const goal=Math.max(0,Math.min(100000,parseInt(value,10)||0));n.wordGoal=goal||null;persist();updateEditorStats()}
 $('#wordGoalButton').onclick=setWordGoal;
 
