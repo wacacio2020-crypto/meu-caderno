@@ -81,9 +81,9 @@ function base64ToBytes(value) {
   for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
   return bytes;
 }
-async function saveSnapshot(snapshot) {
+async function saveSnapshot(snapshot, expectedGeneration = null) {
   if (!state.ready || !state.user) throw new Error("Entre com sua conta Google primeiro.");
-  const { collection, doc, getDocs, setDoc, deleteDoc, serverTimestamp } =
+  const { collection, doc, getDocs, setDoc, deleteDoc, serverTimestamp, runTransaction } =
     await import(`https://www.gstatic.com/firebasejs/${VERSION}/firebase-firestore.js`);
   const bytes = new TextEncoder().encode(JSON.stringify(snapshot));
   if (bytes.length > SNAPSHOT_MAX_BYTES) {
@@ -99,9 +99,20 @@ async function saveSnapshot(snapshot) {
       generation, index, total, payload: bytesToBase64(part)
     });
   }
-  // O manifesto é publicado por último: leitores nunca usam uma geração incompleta.
-  await setDoc(doc(state.db, userCollection("syncMeta"), "current"), {
-    generation, total, byteLength: bytes.length, schema: 1, updatedAt: serverTimestamp()
+  // Publica a nova geração somente se a versão lida ainda for a atual.
+  // Isso impede que dois dispositivos sobrescrevam silenciosamente um ao outro.
+  const manifestRef = doc(state.db, userCollection("syncMeta"), "current");
+  await runTransaction(state.db, async transaction => {
+    const current = await transaction.get(manifestRef);
+    const currentGeneration = current.exists() ? current.data().generation : null;
+    if (currentGeneration !== expectedGeneration) {
+      const conflict = new Error("A nuvem foi alterada por outro dispositivo durante a sincronização. Tente sincronizar novamente para combinar as versões.");
+      conflict.code = "sync/generation-conflict";
+      throw conflict;
+    }
+    transaction.set(manifestRef, {
+      generation, total, byteLength: bytes.length, schema: 1, updatedAt: serverTimestamp()
+    });
   });
   const obsolete = oldSnapshot.docs.filter(item => item.data().generation !== generation);
   for (const item of obsolete) await deleteDoc(item.ref);
