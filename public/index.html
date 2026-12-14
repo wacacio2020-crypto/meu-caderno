@@ -1906,19 +1906,17 @@ $('#pomodoroStart').onclick=startPomodoro;$('#pomodoroReset').onclick=resetPomod
 function toggleReadingMode(force){
  const active=typeof force==='boolean'?force:!document.body.classList.contains('reading-mode');
  document.body.classList.toggle('reading-mode',active);
- const original=$('#readingModeButton');
+ const original=document.getElementById('readingModeButton');
  if(original)original.textContent=active?'↩ Sair da leitura':'▤ Leitura';
- const content=$('#content');
+ const content=document.getElementById('content');
  if(content)content.contentEditable=active?'false':'true';
  let exit=document.getElementById('mcReadingExit');
  if(active){
   if(!exit){
    exit=document.createElement('button');
-   exit.id='mcReadingExit';
-   exit.type='button';
-   exit.textContent='↩ Sair do modo de leitura';
+   exit.id='mcReadingExit';exit.type='button';
+   exit.textContent='↩ Sair da leitura';
    exit.setAttribute('aria-label','Sair do modo de leitura');
-   exit.style.cssText='position:fixed;top:14px;right:18px;z-index:2147483000;padding:10px 16px;border:1px solid #087b35;border-radius:9px;background:#00a83b;color:#fff;font:600 14px Arial,sans-serif;box-shadow:0 3px 14px #0003;cursor:pointer';
    exit.addEventListener('click',()=>toggleReadingMode(false));
    document.body.appendChild(exit);
   }
@@ -1927,9 +1925,9 @@ function toggleReadingMode(force){
 $('#readingModeButton').onclick=()=>toggleReadingMode();
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&document.body.classList.contains('reading-mode')){
-  e.preventDefault();toggleReadingMode(false);
+  e.preventDefault();e.stopImmediatePropagation();toggleReadingMode(false);
  }
-});
+},true);
 function setWordGoal(){const n=current();if(!n){alert('Abra uma nota primeiro.');return}const value=prompt('Defina a meta de palavras para esta nota:',n.wordGoal||500);if(value===null)return;const goal=Math.max(0,Math.min(100000,parseInt(value,10)||0));n.wordGoal=goal||null;persist();updateEditorStats()}
 $('#wordGoalButton').onclick=setWordGoal;
 
@@ -2415,4 +2413,16 @@ body.dark #items .item.active {
 }
 </style>
 
+
+<style id="mc-reading-mode-exit-reliable">
+#mcReadingExit{
+ position:fixed!important;display:block!important;visibility:visible!important;
+ opacity:1!important;pointer-events:auto!important;top:14px!important;right:18px!important;
+ z-index:2147483647!important;padding:10px 16px!important;
+ border:1px solid #087b35!important;border-radius:9px!important;
+ background:#00a83b!important;color:#fff!important;
+ font:600 14px Arial,sans-serif!important;box-shadow:0 3px 14px #0003!important;
+ cursor:pointer!important
+}
+</style>
 </body></html>
