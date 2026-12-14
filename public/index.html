@@ -984,6 +984,15 @@ function mcMergeSnapshot(localData,cloudData){
  merged.notes=(merged.notes||[]).filter(n=>!deleted.has(n.id));
  return merged;
 }
+const MC_SYNC_HISTORY_KEY='meu-caderno-sync-history-v1';
+function mcLogSyncHistory(status,message,details={}){
+ try{
+  const rows=JSON.parse(localStorage.getItem(MC_SYNC_HISTORY_KEY)||'[]');
+  rows.unshift({at:new Date().toISOString(),status,message:String(message||''),email:window.MeuCadernoCloud?.state?.user?.email||'',generation:details.generation||null});
+  localStorage.setItem(MC_SYNC_HISTORY_KEY,JSON.stringify(rows.slice(0,50)));
+ }catch(error){console.warn('Não foi possível registrar o histórico de sincronização:',error)}
+}
+function mcGetSyncHistory(){try{return JSON.parse(localStorage.getItem(MC_SYNC_HISTORY_KEY)||'[]')}catch{return []}}
 function mcSyncStatus(message){const el=$('#cloudStatus');if(el)el.textContent=message}
 async function mcRunSync(){
  const cloud=window.MeuCadernoCloud;
@@ -1006,12 +1015,14 @@ async function mcRunSync(){
      mcCloudGeneration=remote.generation;
      mcSyncEnabled=true;
      mcSyncStatus('● Já estava sincronizado · '+new Date().toLocaleString('pt-BR'));
+     mcLogSyncHistory('success','Dados já estavam sincronizados.',{generation:remote.generation});
      return {generation:remote.generation,unchanged:true};
     }
     const result=await cloud.saveSnapshot(db,remote?.generation||null);
     mcCloudGeneration=result.generation;
     mcSyncEnabled=true;
     mcSyncStatus('● Sincronizado agora · '+new Date().toLocaleString('pt-BR'));
+    mcLogSyncHistory('success','Sincronização concluída e verificada.',{generation:result.generation});
     return result;
    }catch(error){
     lastError=error;
@@ -1025,6 +1036,9 @@ async function mcRunSync(){
    }
   }
   throw lastError||new Error('Não foi possível concluir a sincronização.');
+ }catch(error){
+  mcLogSyncHistory('error',error?.message||'Falha desconhecida na sincronização.');
+  throw error;
  }finally{mcSyncBusy=false}
 }
 function mcScheduleSync(){
@@ -1050,7 +1064,7 @@ function persist(fromSync=false){
   return false;
  }
 }
-window.MeuCadernoSyncBridge={start:()=>mcRunSync(),syncNow:()=>mcRunSync(),get enabled(){return mcSyncEnabled}};
+window.MeuCadernoSyncBridge={start:()=>mcRunSync(),syncNow:()=>mcRunSync(),getHistory:()=>mcGetSyncHistory(),get enabled(){return mcSyncEnabled}};
 window.addEventListener('meu-caderno-auth',event=>{
  if(event.detail?.signedIn){
   mcRunSync().catch(error=>{console.error('Falha ao iniciar sincronização:',error);mcSyncStatus('● Não foi possível sincronizar: '+(error.message||'erro desconhecido'))});
