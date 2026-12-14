@@ -364,6 +364,16 @@ body.dark .item-actions button{color:#b6c7bb}body.dark .item-actions button:hove
 .item.bulk-selected:not(.active){background:#294535;outline:2px solid #39895b;outline-offset:-2px}
 .item.active.bulk-selected{background:#123F35;outline:2px solid #9bd4ae;outline-offset:-2px}
 
+
+/* Sidebar fixa no desktop: a estrutura ocupa a viewport e só o conteúdo interno rola. */
+@media (min-width:621px){
+  html,body{height:100%;min-height:0;overflow:hidden}
+  .app{height:100vh;height:100dvh;min-height:0;overflow:hidden}
+  .side{height:100%;min-height:0;align-self:stretch;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable}
+  .middle,.editor{height:100%;min-height:0;overflow:hidden}
+  .middle{display:flex;flex-direction:column}
+  .items{min-height:0;flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain}
+}
 </style>
 <style>
 /* Etapa 11 — ferramentas de produtividade no computador */
