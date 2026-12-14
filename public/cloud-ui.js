@@ -22,6 +22,21 @@
    catch (error) { alert("Não foi possível sincronizar: " + (error.message || error)); }
    finally { syncButton.disabled = false; syncButton.textContent = "Sincronizar agora"; }
  });
+ const historyButton = document.getElementById("syncHistory");
+ historyButton?.addEventListener("click", () => {
+   const rows = window.MeuCadernoSyncBridge?.getHistory?.() || [];
+   if (!rows.length) {
+     alert("Ainda não há operações registradas neste dispositivo.");
+     return;
+   }
+   const lines = rows.slice(0, 20).map(item => {
+     const when = new Date(item.at).toLocaleString("pt-BR");
+     const state = item.status === "success" ? "SUCESSO" : "FALHA";
+     const generation = item.generation ? "\\nVersão: " + item.generation : "";
+     return when + " — " + state + "\\n" + item.message + generation;
+   });
+   alert("HISTÓRICO DE SINCRONIZAÇÃO (neste dispositivo)\\n\\n" + lines.join("\\n\\n"));
+ });
  const googleButton = document.getElementById("googleSignIn");
  googleButton?.addEventListener("click", async () => {
    const cloud = window.MeuCadernoCloud;
