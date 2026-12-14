@@ -1,13 +1,14 @@
 (() => {
  const panel = document.getElementById("cloudPanel");
  const status = document.getElementById("cloudStatus");
+ const connectionState = document.getElementById("cloudConnectionState");
  const open = () => { panel.style.display="grid"; };
  const close = () => { panel.style.display="none"; };
  document.getElementById("cloudAccount")?.addEventListener("click", open);
  ["closeCloud","closeCloud2"].forEach(id => document.getElementById(id)?.addEventListener("click",close));
  panel?.addEventListener("click", e => { if(e.target===panel) close(); });
  document.getElementById("cloudHelp")?.addEventListener("click", () => {
-   alert("O Meu Caderno mantém os dados neste dispositivo e pode sincronizá-los com a nuvem após entrar com Google. A sincronização combina registros, evita envios quando os dados não mudaram e verifica se outro dispositivo atualizou a nuvem antes de publicar uma nova versão. Se houver conflito simultâneo, a gravação é interrompida para evitar sobrescrita silenciosa. A sincronização depende das permissões atuais do Firestore; nenhuma regra será alterada automaticamente.");
+   alert("O Meu Caderno mantém as notas neste dispositivo mesmo quando a conta Google é desconectada. Ao entrar com Google, a sincronização usa a conta autenticada. A desconexão encerra apenas a sessão neste dispositivo; não apaga notas locais nem dados armazenados na nuvem. As regras do Firestore não são alteradas por esta ação.");
  });
  const syncButton = document.getElementById("syncNow");
  syncButton?.addEventListener("click", async () => {
@@ -31,9 +32,9 @@
    }
    const lines = rows.slice(0, 20).map(item => {
      const when = new Date(item.at).toLocaleString("pt-BR");
-     const state = item.status === "success" ? "SUCESSO" : "FALHA";
+     const result = item.status === "success" ? "SUCESSO" : "FALHA";
      const generation = item.generation ? "\nVersão: " + item.generation : "";
-     return when + " — " + state + "\n" + item.message + generation;
+     return when + " — " + result + "\n" + item.message + generation;
    });
    alert("HISTÓRICO DE SINCRONIZAÇÃO (neste dispositivo)\n\n" + lines.join("\n\n"));
  });
@@ -42,25 +43,28 @@
  const cloudAvatar = document.getElementById("cloudAvatar");
  const cloudUserName = document.getElementById("cloudUserName");
  const cloudUserEmail = document.getElementById("cloudUserEmail");
- function renderGoogleAccount(user){
+ function renderGoogleAccount(user, checking=false){
    const connected=!!user;
    if(cloudAvatar){
      if(user?.photoURL){cloudAvatar.src=user.photoURL;cloudAvatar.style.display="block";}
      else {cloudAvatar.removeAttribute("src");cloudAvatar.style.display="none";}
    }
-   if(cloudUserName) cloudUserName.textContent=user?.displayName || (user ? "Conta Google conectada" : "Nenhuma conta conectada");
-   if(cloudUserEmail) cloudUserEmail.textContent=user?.email || (user ? "E-mail não fornecido pelo Google" : "Entre com Google para identificar sua conta.");
+   if(cloudUserName) cloudUserName.textContent=user?.displayName || (connected ? "Conta Google conectada" : "Nenhuma conta conectada");
+   if(cloudUserEmail) cloudUserEmail.textContent=user?.email || (connected ? "E-mail não fornecido pelo Google" : "Entre com Google para identificar sua conta.");
+   if(connectionState){
+     connectionState.textContent=checking ? "● Verificando conexão da conta Google…" : connected ? "● Conta Google conectada" : "● Conta Google desconectada — modo local";
+     connectionState.style.color=connected ? "#16834a" : "var(--muted)";
+   }
    if(googleButton){googleButton.textContent=connected?"Conta conectada":"Entrar com Google";googleButton.disabled=connected;}
-   if(googleSignOut) googleSignOut.style.display=connected?"inline-block":"none";
+   if(googleSignOut){googleSignOut.style.display=connected?"inline-block":"none";googleSignOut.disabled=false;}
  }
  googleSignOut?.addEventListener("click",async()=>{
    const cloud=window.MeuCadernoCloud;
    if(!cloud?.state?.user)return;
-   if(!confirm("Deseja desconectar esta conta Google deste dispositivo? Os dados locais não serão apagados."))return;
+   if(!confirm("Deseja desconectar esta conta Google deste dispositivo? Suas notas locais permanecerão neste navegador."))return;
    googleSignOut.disabled=true;
    try{await cloud.signOut();}
-   catch(error){alert("Não foi possível desconectar: "+(error.message||error));}
-   finally{googleSignOut.disabled=false;}
+   catch(error){alert("Não foi possível desconectar: "+(error.message||error));googleSignOut.disabled=false;}
  });
  googleButton?.addEventListener("click", async () => {
    const cloud = window.MeuCadernoCloud;
@@ -70,20 +74,29 @@
    }
    googleButton.disabled = true;
    try { await cloud.signInGoogle(); }
-   catch (error) { alert("Não foi possível entrar com Google: " + (error.message || error)); }
-   finally { googleButton.disabled = false; }
+   catch (error) {
+     alert("Não foi possível entrar com Google: " + (error.message || error));
+     renderGoogleAccount(cloud.state.user || null);
+   }
  });
- function showLocal(){ if(status) status.textContent="● Verificando conexão Firebase… Seus dados locais permanecem neste navegador."; }
+ function showLocal(){ 
+   renderGoogleAccount(null,true);
+   if(status) status.textContent="Seus dados locais permanecem neste navegador.";
+ }
  window.addEventListener("meu-caderno-cloud-ready", e => {
-   if(e.detail?.ready) status.textContent="● Firebase configurado — aguardando autenticação Google. A sincronização automática dos dados do app ainda não foi habilitada.";
-   else showLocal();
+   if(e.detail?.ready){
+     renderGoogleAccount(window.MeuCadernoCloud?.state?.user || null);
+     if(status) status.textContent="Firebase pronto. A sessão Google será identificada automaticamente.";
+   } else showLocal();
  });
  window.addEventListener("meu-caderno-auth", e => {
    const u=e.detail?.user;
    renderGoogleAccount(u);
-   if(status) status.textContent=u ? "● Conta Google autenticada neste dispositivo." : "● Firebase pronto — nenhuma conta conectada.";
+   if(status) status.textContent=u ? "Sessão Google ativa neste dispositivo. Suas notas locais continuam disponíveis." : "Sessão encerrada. Suas notas locais permanecem neste navegador.";
  });
  window.addEventListener("meu-caderno-cloud-error", showLocal);
- renderGoogleAccount(window.MeuCadernoCloud?.state?.user || null);
- showLocal();
+ renderGoogleAccount(window.MeuCadernoCloud?.state?.user || null, !window.MeuCadernoCloud?.state?.ready);
+ if(window.MeuCadernoCloud?.state?.ready) {
+   if(status) status.textContent=window.MeuCadernoCloud.state.user ? "Sessão Google ativa neste dispositivo." : "Firebase pronto. Nenhuma conta conectada.";
+ } else showLocal();
 })();
