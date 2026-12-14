@@ -26,6 +26,11 @@ async function initialize() {
         detail:{ signedIn:!!user, user:user ? { uid:user.uid, displayName:user.displayName, email:user.email, photoURL:user.photoURL } : null }
       }));
     });
+    // Conclui eventual login iniciado por redirecionamento e informa erros de retorno.
+    authMod.getRedirectResult(state.auth).catch(error => {
+      state.error = error;
+      window.dispatchEvent(new CustomEvent("meu-caderno-auth-error", {detail:{message:error.message, code:error.code}}));
+    });
     return { ready:true };
   } catch (error) {
     state.error = error;
@@ -36,25 +41,25 @@ async function initialize() {
 
 async function signInGoogle() {
   if (!state.ready) throw new Error("Configure o Firebase antes de entrar.");
-  const { GoogleAuthProvider, signInWithPopup } = await import(`https://www.gstatic.com/firebasejs/${VERSION}/firebase-auth.js`);
-  return signInWithPopup(state.auth, new GoogleAuthProvider());
+  const { GoogleAuthProvider, signInWithRedirect } = await import(`https://www.gstatic.com/firebasejs/${VERSION}/firebase-auth.js`);
+  return signInWithRedirect(state.auth, new GoogleAuthProvider());
 }
 async function reauthenticateGoogle() {
   if (!state.ready) throw new Error("O Firebase ainda está iniciando. Aguarde alguns segundos e tente novamente.");
-  const { GoogleAuthProvider, reauthenticateWithPopup, signInWithPopup } =
+  const { GoogleAuthProvider, reauthenticateWithRedirect, signInWithRedirect } =
     await import(`https://www.gstatic.com/firebasejs/${VERSION}/firebase-auth.js`);
   const provider = new GoogleAuthProvider();
-  // Se a sessão expirou ou o usuário não está mais autenticado, abre o login normal.
-  // Se ainda há usuário ativo, exige confirmação da conta já conectada.
-  if (!state.user) return signInWithPopup(state.auth, provider);
-  return reauthenticateWithPopup(state.user, provider);
+  provider.setCustomParameters({prompt:"login select_account"});
+  // Sem sessão, inicia login; com sessão, exige nova autenticação da conta atual.
+  if (!state.user) return signInWithRedirect(state.auth, provider);
+  return reauthenticateWithRedirect(state.user, provider);
 }
 async function signInGoogleForUnlock() {
   if (!state.ready) throw new Error("O Firebase ainda está iniciando. Tente novamente.");
-  const { GoogleAuthProvider, signInWithPopup } = await import(`https://www.gstatic.com/firebasejs/${VERSION}/firebase-auth.js`);
+  const { GoogleAuthProvider, signInWithRedirect } = await import(`https://www.gstatic.com/firebasejs/${VERSION}/firebase-auth.js`);
   const provider = new GoogleAuthProvider();
   provider.setCustomParameters({ prompt:"login select_account" });
-  return signInWithPopup(state.auth, provider);
+  return signInWithRedirect(state.auth, provider);
 }
 const PIN_ITERATIONS = 310000;
 function pinHex(bytes) {
