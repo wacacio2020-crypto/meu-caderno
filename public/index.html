@@ -977,7 +977,7 @@ async function mcRunSync(){
    if(!Array.isArray(db.notes))db.notes=[];
    persist(true);
   }
-  const result=await cloud.saveSnapshot(db);
+  const result=await cloud.saveSnapshot(db,remote?.generation||null);
   mcCloudGeneration=result.generation;
   mcSyncEnabled=true;
   mcSyncStatus('● Sincronizado agora · '+new Date().toLocaleString('pt-BR'));
@@ -998,7 +998,7 @@ function mcScheduleSync(){
     persist(true);
     if(typeof render==='function')render();
    }
-   const result=await cloud.saveSnapshot(db);
+   const result=await cloud.saveSnapshot(db,latest?.generation||null);
    mcCloudGeneration=result.generation;
    mcSyncStatus('● Sincronizado · '+new Date().toLocaleTimeString('pt-BR'));
   }).catch(error=>{console.error('Falha na sincronização:',error);mcSyncStatus('● Sincronização pendente: '+(error.message||'verifique a conexão'))});
