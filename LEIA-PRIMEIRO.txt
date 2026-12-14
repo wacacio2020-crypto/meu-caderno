@@ -1,0 +1,75 @@
+MEU CADERNO — PUBLICAÇÃO NO FIREBASE HOSTING
+
+Este pacote está preparado para publicar no projeto:
+meu-caderno-app-fb5f2
+
+1. Extraia a pasta "Meu_Caderno_Publicacao_Firebase" para um local fácil, por exemplo a Área de Trabalho.
+2. Instale o Node.js LTS (se ainda não estiver instalado): https://nodejs.org/
+3. Abra o Prompt de Comando dentro da pasta extraída (a pasta que contém firebase.json).
+4. Execute:
+   npm install -g firebase-tools
+5. Depois:
+   firebase login
+   (faça login com a conta Google que tem acesso ao projeto Meu Caderno)
+6. Publique:
+   firebase deploy --only hosting
+
+Ao terminar, o Firebase CLI mostrará um Hosting URL, normalmente:
+https://meu-caderno-app-fb5f2.web.app
+
+IMPORTANTE:
+- Este pacote publica os arquivos no Firebase Hosting; não ativa sincronização automática.
+- Firestore Rules não são alteradas por este deploy.
+- Não execute firebase init nem firebase deploy sem --only hosting.
+- Não faça upgrade para Blaze.
+- O login Google poderá ser testado no domínio Hosting já autorizado.
+- A sincronização Firestore e o Storage continuam pendentes de implementação/regras.
+
+AJUSTE ADICIONAL — SELEÇÃO E MOVIMENTAÇÃO DE NOTAS
+- A seleção da nota ativa é forçada para verde-floresta (#18523B) depois de todas as regras de tema.
+- Foi adicionada uma alça de arrastar (seis pontos) em cada cartão.
+- Arraste a alça até um caderno na barra lateral para mover a nota.
+- Arraste a alça entre cartões para iniciar a reorganização; os botões de subir/descer continuam disponíveis.
+- Ao soltar sobre um caderno, a nota é movida e a lista daquele caderno é aberta.
+
+CORRECAO REAL — REORDENAR NOTAS (13/12/2026)
+- A alca de seis pontos inicia o arraste.
+- Soltar sobre outro cartao reposiciona a nota antes/depois do cartao, conforme a metade vertical em que foi solta.
+- A ordem e salva no banco local e a ordenacao muda automaticamente para Manual.
+- A barra de rolagem vertical da lista de notas fica visivel e estilizada.
+- A nota selecionada usa verde floresta mais fechado (#123F35).
+Como testar: segure os seis pontos à esquerda de uma nota, arraste para cima/baixo de outra nota e solte. A linha verde indica o ponto de insercao.
+
+CORRECAO DEFINITIVA DA INTERFACE
+- A barra vertical foi aplicada ao container correto (#items), que agora ocupa o espaco restante da coluna do meio e sempre mostra a rolagem.
+- A nota selecionada usa exatamente #00A83B, o verde do botao Nova Nota.
+- A alca de seis pontos usa Pointer Events (mouse/touch), sem depender do HTML5 drag nativo.
+- Arraste a alca e solte acima/abaixo de outra nota; a linha verde mostra a posicao. A ordem e salva em db.notes e a ordenacao passa para Manual.
+
+AJUSTE DOS BOTOES DE ACAO DAS NOTAS
+- Botoes de fixar, favoritar e mover ficaram maiores, com alvos de clique de 38x34 px no desktop.
+- Icones ampliados para 18-19 px, com espacamento e realce ao passar o mouse.
+- Na nota selecionada, os botoes ficam claros; o favorito continua dourado.
+- Em telas estreitas, os alvos permanecem maiores (34x32 px).
+- A alca de arrastar tambem ganhou uma area ligeiramente maior.
+
+COR DA NOTA SELECIONADA — REFERENCIA DO USUARIO
+- Fundo verde-petroleo amostrado da imagem enviada: #003C31.
+- Borda teal: #168A72; filete de destaque: #32C99A.
+- Texto claro para contraste e favorito dourado.
+
+AJUSTE FINO DA SELECAO — FUNDO TRANSLUCIDO
+- O fundo da nota selecionada agora usa verde-petroleo semitransparente (rgba(0,115,88,.30)).
+- A transparencia afeta somente o fundo; textos e botoes continuam opacos e legiveis.
+- Mantidos contorno teal e filete lateral de destaque.
+
+AJUSTE FINAL DO DESTAQUE DA NOTA SELECIONADA
+- Removido o fundo translúcido aplicado na tentativa anterior.
+- A nota selecionada mantém o fundo original do tema.
+- Destaque feito por contorno teal mais forte (2 px), filete lateral de 4 px e brilho discreto.
+
+CORRECAO DE CONTRASTE DOS BOTOES NA NOTA SELECIONADA
+- Corrigida a opacidade/visibilidade dos botoes de acao da nota selecionada.
+- Botoes agora usam fundo verde-escuro e simbolos claros, com borda discreta.
+- Favorito ativo permanece dourado.
+- Mantido o contorno forte da nota e o restante das funcionalidades.

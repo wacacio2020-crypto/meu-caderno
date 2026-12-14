@@ -1,0 +1,12 @@
+MEU CADERNO — VERSÃO CORRIGIDA
+
+1) Abra o Meu Caderno publicado e clique em Fazer backup. Guarde o arquivo JSON.
+2) Extraia este pacote em uma pasta.
+3) Abra PowerShell dentro da pasta onde está firebase.json.
+4) Execute: firebase deploy --only hosting
+5) Aguarde o endereço de Hosting e abra https://meu-caderno-app-fb5f2.web.app
+
+O projeto selecionado é meu-caderno-app-fb5f2. Este pacote publica somente Hosting.
+Não execute firebase init, não remova o projeto e não altere Firestore Rules.
+A chave local meu-caderno-v2 foi preservada. O deploy não limpa o armazenamento local do navegador.
+A sincronização automática Firestore ainda não está ativa.
