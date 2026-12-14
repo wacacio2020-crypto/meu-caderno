@@ -41,8 +41,14 @@ async function initialize() {
 
 async function signInGoogle() {
   if (!state.ready) throw new Error("Configure o Firebase antes de entrar.");
-  const { GoogleAuthProvider, signInWithRedirect } = await import(`https://www.gstatic.com/firebasejs/${VERSION}/firebase-auth.js`);
-  return signInWithRedirect(state.auth, new GoogleAuthProvider());
+  const { GoogleAuthProvider, signInWithPopup } = await import(`https://www.gstatic.com/firebasejs/${VERSION}/firebase-auth.js`);
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({prompt:"select_account"});
+  // O popup evita a dependência do iframe de redirecionamento em navegadores
+  // que bloqueiam armazenamento de terceiros entre web.app e firebaseapp.com.
+  const credential = await signInWithPopup(state.auth, provider);
+  state.user = credential.user || state.auth.currentUser || null;
+  return credential;
 }
 async function reauthenticateGoogle() {
   if (!state.ready) throw new Error("O Firebase ainda está iniciando. Aguarde alguns segundos e tente novamente.");
