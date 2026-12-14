@@ -39,6 +39,11 @@ async function signInGoogle() {
   const { GoogleAuthProvider, signInWithPopup } = await import(`https://www.gstatic.com/firebasejs/${VERSION}/firebase-auth.js`);
   return signInWithPopup(state.auth, new GoogleAuthProvider());
 }
+async function reauthenticateGoogle() {
+  if (!state.ready || !state.user) throw new Error("Entre com sua conta Google primeiro.");
+  const { GoogleAuthProvider, reauthenticateWithPopup } = await import(`https://www.gstatic.com/firebasejs/${VERSION}/firebase-auth.js`);
+  return reauthenticateWithPopup(state.user, new GoogleAuthProvider());
+}
 async function signOut() {
   if (!state.ready) return;
   const { signOut: firebaseSignOut } = await import(`https://www.gstatic.com/firebasejs/${VERSION}/firebase-auth.js`);
@@ -140,5 +145,5 @@ async function uploadAttachment(file, path) {
   return { path:safePath, url:await getDownloadURL(result.ref), name:file.name, size:file.size, contentType:file.type };
 }
 
-window.MeuCadernoCloud = { initialize, signInGoogle, signOut, saveDocument, readCollection, saveSnapshot, readSnapshot, uploadAttachment, get state(){return {...state};} };
+window.MeuCadernoCloud = { initialize, signInGoogle, reauthenticateGoogle, signOut, saveDocument, readCollection, saveSnapshot, readSnapshot, uploadAttachment, get state(){return {...state};} };
 initialize().then(result => window.dispatchEvent(new CustomEvent("meu-caderno-cloud-ready",{detail:result})));
