@@ -9,6 +9,19 @@
  document.getElementById("cloudHelp")?.addEventListener("click", () => {
    alert("O projeto Firebase do Meu Caderno já está configurado e o login Google está habilitado. A sincronização automática das notas ainda não foi ativada: primeiro vamos revisar as regras do Firestore e implementar a migração segura dos dados locais. O Storage também permanece pendente. Nenhuma regra será alterada automaticamente.");
  });
+ const syncButton = document.getElementById("syncNow");
+ syncButton?.addEventListener("click", async () => {
+   const sync = window.MeuCadernoSyncBridge;
+   if (!window.MeuCadernoCloud?.state?.user || !sync) {
+     alert("Entre com sua conta Google antes de sincronizar.");
+     return;
+   }
+   syncButton.disabled = true;
+   syncButton.textContent = "Sincronizando…";
+   try { await sync.syncNow(); }
+   catch (error) { alert("Não foi possível sincronizar: " + (error.message || error)); }
+   finally { syncButton.disabled = false; syncButton.textContent = "Sincronizar agora"; }
+ });
  const googleButton = document.getElementById("googleSignIn");
  googleButton?.addEventListener("click", async () => {
    const cloud = window.MeuCadernoCloud;
