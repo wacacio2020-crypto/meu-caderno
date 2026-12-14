@@ -89,6 +89,8 @@ async function saveSnapshot(snapshot, expectedGeneration = null) {
   if (bytes.length > SNAPSHOT_MAX_BYTES) {
     throw new Error("Seus dados ultrapassam 24 MB. Os anexos grandes precisam de armazenamento próprio antes da sincronização.");
   }
+  const checksum = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)))
+    .map(value => value.toString(16).padStart(2, "0")).join("");
   const generation = crypto.randomUUID();
   const chunksRef = collection(state.db, userCollection("syncChunks"));
   const oldSnapshot = await getDocs(chunksRef);
@@ -119,7 +121,7 @@ async function saveSnapshot(snapshot, expectedGeneration = null) {
         throw conflict;
       }
       transaction.set(manifestRef, {
-        generation, total, byteLength: bytes.length, schema: 1, updatedAt: serverTimestamp()
+        generation, total, byteLength: bytes.length, checksum, schema: 2, updatedAt: serverTimestamp()
       });
     });
   } catch (error) {
@@ -131,7 +133,14 @@ async function saveSnapshot(snapshot, expectedGeneration = null) {
   // A limpeza antiga é secundária: falhas aqui não invalidam a geração publicada.
   const obsolete = oldSnapshot.docs.filter(item => item.data().generation !== generation);
   for (const item of obsolete) await deleteDoc(item.ref).catch(() => {});
-  return { generation, chunks: total, bytes: bytes.length };
+  // Confirma a geração publicada por uma leitura independente antes de reportar sucesso.
+  const verified = await readSnapshot();
+  if (!verified || verified.generation !== generation || verified.checksum !== checksum) {
+    const error = new Error("A sincronização foi enviada, mas a conferência de integridade não confirmou a mesma versão. Tente sincronizar novamente.");
+    error.code = "sync/integrity-check-failed";
+    throw error;
+  }
+  return { generation, chunks: total, bytes: bytes.length, checksum, verified: true };
 }
 async function readSnapshot() {
   if (!state.ready || !state.user) throw new Error("Entre com sua conta Google primeiro.");
@@ -170,7 +179,14 @@ async function readSnapshot() {
     const bytes = new Uint8Array(size);
     let offset = 0;
     decoded.forEach(part => { bytes.set(part, offset); offset += part.length; });
-    return { generation: meta.generation, snapshot: JSON.parse(new TextDecoder().decode(bytes)), updatedAt: meta.updatedAt || null };
+    const checksum = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)))
+      .map(value => value.toString(16).padStart(2, "0")).join("");
+    if (meta.checksum && checksum !== meta.checksum) {
+      const latest = await getDoc(manifestRef);
+      if (attempt === 0 && latest.exists() && latest.data().generation !== meta.generation) continue;
+      throw new Error("A cópia na nuvem não passou na verificação SHA-256. Seus dados locais não foram alterados.");
+    }
+    return { generation: meta.generation, snapshot: JSON.parse(new TextDecoder().decode(bytes)), updatedAt: meta.updatedAt || null, checksum };
   }
   throw new Error("Não foi possível obter uma versão estável da cópia na nuvem. Tente novamente.");
 }
