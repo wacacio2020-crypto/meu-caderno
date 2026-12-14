@@ -59,6 +59,79 @@ async function readCollection(collectionName) {
   const snap = await getDocs(collection(state.db, userCollection(collectionName)));
   return snap.docs.map(d => ({ id:d.id, ...d.data() }));
 }
+// Snapshot versionado em blocos para respeitar o limite de tamanho por documento.
+const SNAPSHOT_CHUNK_BYTES = 500 * 1024;
+const SNAPSHOT_MAX_BYTES = 24 * 1024 * 1024;
+function bytesToBase64(bytes) {
+  let binary = "";
+  const step = 0x8000;
+  for (let i = 0; i < bytes.length; i += step) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + step));
+  }
+  return btoa(binary);
+}
+function base64ToBytes(value) {
+  const binary = atob(value);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return bytes;
+}
+async function saveSnapshot(snapshot) {
+  if (!state.ready || !state.user) throw new Error("Entre com sua conta Google primeiro.");
+  const { collection, doc, getDocs, setDoc, deleteDoc, serverTimestamp } =
+    await import(`https://www.gstatic.com/firebasejs/${VERSION}/firebase-firestore.js`);
+  const bytes = new TextEncoder().encode(JSON.stringify(snapshot));
+  if (bytes.length > SNAPSHOT_MAX_BYTES) {
+    throw new Error("Seus dados ultrapassam 24 MB. Os anexos grandes precisam de armazenamento próprio antes da sincronização.");
+  }
+  const generation = crypto.randomUUID();
+  const chunksRef = collection(state.db, userCollection("syncChunks"));
+  const oldSnapshot = await getDocs(chunksRef);
+  const total = Math.ceil(bytes.length / SNAPSHOT_CHUNK_BYTES);
+  for (let index = 0; index < total; index++) {
+    const part = bytes.subarray(index * SNAPSHOT_CHUNK_BYTES, Math.min(bytes.length, (index + 1) * SNAPSHOT_CHUNK_BYTES));
+    await setDoc(doc(chunksRef, generation + "_" + index), {
+      generation, index, total, payload: bytesToBase64(part)
+    });
+  }
+  // O manifesto é publicado por último: leitores nunca usam uma geração incompleta.
+  await setDoc(doc(state.db, userCollection("syncMeta"), "current"), {
+    generation, total, byteLength: bytes.length, schema: 1, updatedAt: serverTimestamp()
+  });
+  const obsolete = oldSnapshot.docs.filter(item => item.data().generation !== generation);
+  for (const item of obsolete) await deleteDoc(item.ref);
+  return { generation, chunks: total, bytes: bytes.length };
+}
+async function readSnapshot() {
+  if (!state.ready || !state.user) throw new Error("Entre com sua conta Google primeiro.");
+  const { collection, doc, getDoc, getDocs, query, where } =
+    await import(`https://www.gstatic.com/firebasejs/${VERSION}/firebase-firestore.js`);
+  const manifest = await getDoc(doc(state.db, userCollection("syncMeta"), "current"));
+  if (!manifest.exists()) return null;
+  const meta = manifest.data();
+  if (!Number.isInteger(meta.total) || meta.total < 1 || meta.total > 64 || !meta.generation) {
+    throw new Error("O índice da sincronização está inválido. Seus dados locais não foram alterados.");
+  }
+  const chunksRef = collection(state.db, userCollection("syncChunks"));
+  const snap = await getDocs(query(chunksRef, where("generation", "==", meta.generation)));
+  const parts = new Array(meta.total);
+  snap.forEach(item => {
+    const data = item.data();
+    if (Number.isInteger(data.index) && data.index >= 0 && data.index < meta.total) parts[data.index] = data.payload;
+  });
+  if (parts.some(part => typeof part !== "string")) {
+    throw new Error("A cópia na nuvem está incompleta. Seus dados locais não foram alterados.");
+  }
+  const decoded = parts.map(base64ToBytes);
+  const size = decoded.reduce((sum, part) => sum + part.length, 0);
+  if (size !== meta.byteLength || size > SNAPSHOT_MAX_BYTES) {
+    throw new Error("A cópia na nuvem falhou na verificação de integridade. Seus dados locais não foram alterados.");
+  }
+  const bytes = new Uint8Array(size);
+  let offset = 0;
+  decoded.forEach(part => { bytes.set(part, offset); offset += part.length; });
+  return { generation: meta.generation, snapshot: JSON.parse(new TextDecoder().decode(bytes)), updatedAt: meta.updatedAt || null };
+}
 async function uploadAttachment(file, path) {
   if (!state.ready || !state.user) throw new Error("Entre com sua conta Google primeiro.");
   const { ref, uploadBytes, getDownloadURL } = await import(`https://www.gstatic.com/firebasejs/${VERSION}/firebase-storage.js`);
@@ -67,5 +140,5 @@ async function uploadAttachment(file, path) {
   return { path:safePath, url:await getDownloadURL(result.ref), name:file.name, size:file.size, contentType:file.type };
 }
 
-window.MeuCadernoCloud = { initialize, signInGoogle, signOut, saveDocument, readCollection, uploadAttachment, get state(){return {...state};} };
+window.MeuCadernoCloud = { initialize, signInGoogle, signOut, saveDocument, readCollection, saveSnapshot, readSnapshot, uploadAttachment, get state(){return {...state};} };
 initialize().then(result => window.dispatchEvent(new CustomEvent("meu-caderno-cloud-ready",{detail:result})));
