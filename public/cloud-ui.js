@@ -38,6 +38,30 @@
    alert("HISTÓRICO DE SINCRONIZAÇÃO (neste dispositivo)\n\n" + lines.join("\n\n"));
  });
  const googleButton = document.getElementById("googleSignIn");
+ const googleSignOut = document.getElementById("googleSignOut");
+ const cloudAvatar = document.getElementById("cloudAvatar");
+ const cloudUserName = document.getElementById("cloudUserName");
+ const cloudUserEmail = document.getElementById("cloudUserEmail");
+ function renderGoogleAccount(user){
+   const connected=!!user;
+   if(cloudAvatar){
+     if(user?.photoURL){cloudAvatar.src=user.photoURL;cloudAvatar.style.display="block";}
+     else {cloudAvatar.removeAttribute("src");cloudAvatar.style.display="none";}
+   }
+   if(cloudUserName) cloudUserName.textContent=user?.displayName || (user ? "Conta Google conectada" : "Nenhuma conta conectada");
+   if(cloudUserEmail) cloudUserEmail.textContent=user?.email || (user ? "E-mail não fornecido pelo Google" : "Entre com Google para identificar sua conta.");
+   if(googleButton){googleButton.textContent=connected?"Conta conectada":"Entrar com Google";googleButton.disabled=connected;}
+   if(googleSignOut) googleSignOut.style.display=connected?"inline-block":"none";
+ }
+ googleSignOut?.addEventListener("click",async()=>{
+   const cloud=window.MeuCadernoCloud;
+   if(!cloud?.state?.user)return;
+   if(!confirm("Deseja desconectar esta conta Google deste dispositivo? Os dados locais não serão apagados."))return;
+   googleSignOut.disabled=true;
+   try{await cloud.signOut();}
+   catch(error){alert("Não foi possível desconectar: "+(error.message||error));}
+   finally{googleSignOut.disabled=false;}
+ });
  googleButton?.addEventListener("click", async () => {
    const cloud = window.MeuCadernoCloud;
    if (!cloud?.state?.ready) {
@@ -56,9 +80,10 @@
  });
  window.addEventListener("meu-caderno-auth", e => {
    const u=e.detail?.user;
-   if(status) status.textContent=u ? `● Conectado como ${u.email || u.displayName || "usuário Google"}.` : "● Firebase pronto — nenhuma conta conectada.";
-   if(googleButton) googleButton.textContent = u ? "Conta conectada" : "Entrar com Google";
+   renderGoogleAccount(u);
+   if(status) status.textContent=u ? "● Conta Google autenticada neste dispositivo." : "● Firebase pronto — nenhuma conta conectada.";
  });
  window.addEventListener("meu-caderno-cloud-error", showLocal);
+ renderGoogleAccount(window.MeuCadernoCloud?.state?.user || null);
  showLocal();
 })();
