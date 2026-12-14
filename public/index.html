@@ -991,25 +991,40 @@ async function mcRunSync(){
  if(mcSyncBusy)throw new Error('Já existe uma sincronização em andamento. Aguarde alguns segundos e tente novamente.');
  mcSyncBusy=true;
  mcSyncStatus('● Conferindo os dados deste dispositivo e da nuvem…');
+ let lastError=null;
  try{
-  const remote=await cloud.readSnapshot();
-  if(remote){
-   mcCloudGeneration=remote.generation;
-   db=mcMergeSnapshot(db,remote.snapshot);
-   if(!Array.isArray(db.notes))db.notes=[];
-   persist(true);
+  for(let attempt=0;attempt<3;attempt++){
+   try{
+    const remote=await cloud.readSnapshot();
+    if(remote){
+     mcCloudGeneration=remote.generation;
+     db=mcMergeSnapshot(db,remote.snapshot);
+     if(!Array.isArray(db.notes))db.notes=[];
+     persist(true);
+    }
+    if(remote&&mcSameData(db,remote.snapshot)){
+     mcCloudGeneration=remote.generation;
+     mcSyncEnabled=true;
+     mcSyncStatus('● Já estava sincronizado · '+new Date().toLocaleString('pt-BR'));
+     return {generation:remote.generation,unchanged:true};
+    }
+    const result=await cloud.saveSnapshot(db,remote?.generation||null);
+    mcCloudGeneration=result.generation;
+    mcSyncEnabled=true;
+    mcSyncStatus('● Sincronizado agora · '+new Date().toLocaleString('pt-BR'));
+    return result;
+   }catch(error){
+    lastError=error;
+    const retryable=error?.code==='sync/generation-conflict'||
+      error?.code==='unavailable'||error?.code==='deadline-exceeded'||
+      error?.code==='resource-exhausted'||error?.code==='network-request-failed'||
+      error instanceof TypeError;
+    if(!retryable||attempt===2)throw error;
+    mcSyncStatus('● Conexão ou versão alterada · tentando novamente ('+(attempt+2)+'/3)…');
+    await new Promise(resolve=>setTimeout(resolve,700*(2**attempt)));
+   }
   }
-  if(remote&&mcSameData(db,remote.snapshot)){
-   mcCloudGeneration=remote.generation;
-   mcSyncEnabled=true;
-   mcSyncStatus('● Já estava sincronizado · '+new Date().toLocaleString('pt-BR'));
-   return {generation:remote.generation,unchanged:true};
-  }
-  const result=await cloud.saveSnapshot(db,remote?.generation||null);
-  mcCloudGeneration=result.generation;
-  mcSyncEnabled=true;
-  mcSyncStatus('● Sincronizado agora · '+new Date().toLocaleString('pt-BR'));
-  return result;
+  throw lastError||new Error('Não foi possível concluir a sincronização.');
  }finally{mcSyncBusy=false}
 }
 function mcScheduleSync(){
@@ -1017,24 +1032,11 @@ function mcScheduleSync(){
  clearTimeout(mcSyncTimer);
  mcSyncTimer=setTimeout(()=>{
   mcSyncQueue=mcSyncQueue.then(async()=>{
-   if(mcSyncBusy)return;
-   const cloud=window.MeuCadernoCloud;
-   const latest=await cloud.readSnapshot();
-   if(latest&&latest.generation!==mcCloudGeneration){
-    mcCloudGeneration=latest.generation;
-    db=mcMergeSnapshot(db,latest.snapshot);
-    persist(true);
-    if(typeof render==='function')render();
-   }
-   if(latest&&mcSameData(db,latest.snapshot)){
-    mcCloudGeneration=latest.generation;
-    mcSyncStatus('● Sincronizado · '+new Date().toLocaleTimeString('pt-BR'));
-    return;
-   }
-   const result=await cloud.saveSnapshot(db,latest?.generation||null);
-   mcCloudGeneration=result.generation;
-   mcSyncStatus('● Sincronizado · '+new Date().toLocaleTimeString('pt-BR'));
-  }).catch(error=>{console.error('Falha na sincronização:',error);mcSyncStatus('● Sincronização pendente: '+(error.message||'verifique a conexão'))});
+   await mcRunSync();
+  }).catch(error=>{
+   console.error('Falha na sincronização:',error);
+   mcSyncStatus('● Sincronização pendente: '+(error.message||'verifique a conexão'));
+  });
  },2500);
 }
 function persist(fromSync=false){
