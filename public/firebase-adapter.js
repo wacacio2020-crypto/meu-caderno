@@ -70,7 +70,7 @@ async function getUnlockPin() {
   return records.find(item => item.id === "unlock") || null;
 }
 async function setUnlockPin(pin) {
-  if (!/^\\d{6}$/.test(String(pin))) throw new Error("O PIN deve ter exatamente 6 números.");
+  if (!/^\d{6}$/.test(String(pin))) throw new Error("O PIN deve ter exatamente 6 números.");
   if (!state.user) throw new Error("Entre com sua conta Google para salvar o PIN na nuvem.");
   const existing = await getUnlockPin();
   if (existing) throw new Error("Já existe um PIN cadastrado para esta conta. Use o PIN atual para desbloquear.");
@@ -80,7 +80,7 @@ async function setUnlockPin(pin) {
   return true;
 }
 async function verifyUnlockPin(pin) {
-  if (!/^\\d{6}$/.test(String(pin))) return false;
+  if (!/^\d{6}$/.test(String(pin))) return false;
   if (!state.user) throw new Error("Este dispositivo ainda não está vinculado à sua conta Google. Use a opção Google para vinculá-lo primeiro.");
   const record = await getUnlockPin();
   if (!record) return null;
