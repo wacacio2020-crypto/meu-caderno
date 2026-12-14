@@ -967,12 +967,10 @@ function mcMergeSnapshot(localData,cloudData){
  arrayKeys.forEach(key=>{
   if(key==='books'){
    merged.books=[...new Set([...(Array.isArray(remote.books)?remote.books:[]),...(Array.isArray(local.books)?local.books:[])])];
-  }else if(['notes','tasks','projects','templates','activity'].includes(key)){
+  }else if(['notes','tasks','projects','templates','activity','smartFolders'].includes(key)){
    merged[key]=mcMergeRecords(local[key],remote[key]);
   }else if(key==='syncDeletedNotes'){
    merged[key]=[...new Set([...(remote[key]||[]),...(local[key]||[])])];
-  }else if(Array.isArray(local[key])||Array.isArray(remote[key])){
-   merged[key]=[...(Array.isArray(remote[key])?remote[key]:[]),...(Array.isArray(local[key])?local[key]:[])];
   }
  });
  const deleted=new Set(merged.syncDeletedNotes||[]);
