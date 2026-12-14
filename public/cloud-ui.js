@@ -10,6 +10,19 @@
  document.getElementById("cloudHelp")?.addEventListener("click", () => {
    alert("O Meu Caderno mantém as notas neste dispositivo mesmo quando a conta Google é desconectada. Ao entrar com Google, a sincronização usa a conta autenticada. A desconexão encerra apenas a sessão neste dispositivo; não apaga notas locais nem dados armazenados na nuvem. As regras do Firestore não são alteradas por esta ação.");
  });
+ function friendlyError(error){
+   const code=error?.code||"";
+   const map={
+     "auth/popup-closed-by-user":"A janela do Google foi fechada antes de concluir. Toque de novo para tentar.",
+     "auth/cancelled-popup-request":"A janela do Google foi fechada antes de concluir. Toque de novo para tentar.",
+     "auth/unauthorized-domain":"Este endereço ainda não está autorizado no Firebase. Em Authentication → Configurações → Domínios autorizados, adicione meu-caderno-app-fb5f2.web.app.",
+     "auth/operation-not-allowed":"O login com Google ainda não está ativado no Firebase. Em Authentication → Método de login, ative o Google.",
+     "auth/network-request-failed":"Sem conexão com a internet. Verifique a rede e tente de novo.",
+     "permission-denied":"O Firestore recusou o acesso. Confira se as regras do Firestore foram publicadas no console do Firebase.",
+     "unavailable":"A nuvem está indisponível agora. Tente de novo em alguns minutos."
+   };
+   return map[code] || error?.message || String(error);
+ }
  const syncButton = document.getElementById("syncNow");
  syncButton?.addEventListener("click", async () => {
    const sync = window.MeuCadernoSyncBridge;
@@ -20,7 +33,7 @@
    syncButton.disabled = true;
    syncButton.textContent = "Sincronizando…";
    try { await sync.syncNow(); }
-   catch (error) { alert("Não foi possível sincronizar: " + (error.message || error)); }
+   catch (error) { alert("Não foi possível sincronizar: " + friendlyError(error)); }
    finally { syncButton.disabled = false; syncButton.textContent = "Sincronizar agora"; }
  });
  const historyButton = document.getElementById("syncHistory");
@@ -57,6 +70,17 @@
    }
    if(googleButton){googleButton.textContent=connected?"Conta conectada":"Conectar Google para sincronizar";googleButton.disabled=connected;}
    if(googleSignOut){googleSignOut.style.display=connected?"inline-block":"none";googleSignOut.disabled=false;}
+   const sideAvatar=document.getElementById("sideAvatar");
+   const sideName=document.getElementById("sideUserName");
+   const sideEmail=document.getElementById("sideUserEmail");
+   const sideSync=document.getElementById("sideSyncState");
+   if(sideAvatar){
+     if(user?.photoURL){sideAvatar.src=user.photoURL;sideAvatar.style.display="block";}
+     else {sideAvatar.removeAttribute("src");sideAvatar.style.display="none";}
+   }
+   if(sideName) sideName.textContent=user?.displayName || (connected ? "Conta Google conectada" : "Meu espaço pessoal");
+   if(sideEmail) sideEmail.textContent=user?.email || (connected ? "" : "Google não conectado");
+   if(sideSync && !connected) sideSync.textContent="● Modo local — toque para conectar";
  }
  googleSignOut?.addEventListener("click",async()=>{
    const cloud=window.MeuCadernoCloud;
@@ -75,7 +99,7 @@
    googleButton.disabled = true;
    try { await cloud.signInGoogle(); }
    catch (error) {
-     alert("Não foi possível entrar com Google: " + (error.message || error));
+     alert("Não foi possível entrar com Google: " + friendlyError(error));
      renderGoogleAccount(cloud.state.user || null);
    }
  });
@@ -89,6 +113,12 @@
      if(status) status.textContent="Firebase pronto. A sessão Google será identificada automaticamente.";
    } else showLocal();
  });
+ const sideSyncEl=document.getElementById("sideSyncState");
+ if(status && sideSyncEl){
+   new MutationObserver(()=>{ if(window.MeuCadernoCloud?.state?.user) sideSyncEl.textContent=status.textContent; })
+     .observe(status,{childList:true,characterData:true,subtree:true});
+ }
+ document.getElementById("sideProfile")?.addEventListener("click", open);
  window.addEventListener("meu-caderno-auth", e => {
    const u=e.detail?.user;
    renderGoogleAccount(u);
@@ -100,7 +130,7 @@
      connectionState.textContent="● Falha ao confirmar a conta Google";
      connectionState.style.color="#b45309";
    }
-   if(status) status.textContent=message;
+   if(status) status.textContent=friendlyError({message, code:e.detail?.code});
  });
  window.addEventListener("meu-caderno-cloud-error", showLocal);
  renderGoogleAccount(window.MeuCadernoCloud?.state?.user || null, !window.MeuCadernoCloud?.state?.ready);

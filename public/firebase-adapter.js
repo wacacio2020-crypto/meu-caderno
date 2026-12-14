@@ -43,31 +43,57 @@ async function initialize() {
   }
 }
 
+function googleProvider(prompt) {
+  const { GoogleAuthProvider } = state.authMod;
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt });
+  return provider;
+}
+// Entrada com janela popup, igual ao NotaViva: o redirecionamento entre
+// domínios diferentes (web.app -> firebaseapp.com) é bloqueado pelos
+// navegadores atuais e o login nunca concluía. O redirecionamento fica
+// só como reserva, se a janela for bloqueada.
+async function popupOrRedirect(popupFn, redirectFn) {
+  try {
+    return await popupFn();
+  } catch (error) {
+    const fallback = ["auth/popup-blocked", "auth/operation-not-supported-in-this-environment", "auth/web-storage-unsupported"];
+    if (fallback.includes(error?.code)) return redirectFn();
+    throw error;
+  }
+}
 function signInGoogle() {
   if (!state.ready || !state.authMod) throw new Error("O Firebase ainda está iniciando. Aguarde alguns segundos e tente novamente.");
-  const { GoogleAuthProvider, signInWithRedirect } = state.authMod;
-  const provider = new GoogleAuthProvider();
-  provider.setCustomParameters({prompt:"select_account"});
-  // Fluxo de redirecionamento: não depende de abrir popup, que está sendo
-  // bloqueado pelo navegador neste dispositivo.
-  return signInWithRedirect(state.auth, provider);
+  const { signInWithPopup, signInWithRedirect } = state.authMod;
+  const provider = googleProvider("select_account");
+  return popupOrRedirect(
+    () => signInWithPopup(state.auth, provider),
+    () => signInWithRedirect(state.auth, provider)
+  );
 }
 async function reauthenticateGoogle() {
-  if (!state.ready) throw new Error("O Firebase ainda está iniciando. Aguarde alguns segundos e tente novamente.");
-  const { GoogleAuthProvider, reauthenticateWithRedirect, signInWithRedirect } =
-    await import(`https://www.gstatic.com/firebasejs/${VERSION}/firebase-auth.js`);
-  const provider = new GoogleAuthProvider();
-  provider.setCustomParameters({prompt:"login select_account"});
-  // Sem sessão, inicia login; com sessão, exige nova autenticação da conta atual.
-  if (!state.user) return signInWithRedirect(state.auth, provider);
-  return reauthenticateWithRedirect(state.user, provider);
+  if (!state.ready || !state.authMod) throw new Error("O Firebase ainda está iniciando. Aguarde alguns segundos e tente novamente.");
+  const { reauthenticateWithPopup, reauthenticateWithRedirect, signInWithPopup, signInWithRedirect } = state.authMod;
+  const provider = googleProvider("login select_account");
+  if (!state.user) {
+    return popupOrRedirect(
+      () => signInWithPopup(state.auth, provider),
+      () => signInWithRedirect(state.auth, provider)
+    );
+  }
+  return popupOrRedirect(
+    () => reauthenticateWithPopup(state.user, provider),
+    () => reauthenticateWithRedirect(state.user, provider)
+  );
 }
 async function signInGoogleForUnlock() {
-  if (!state.ready) throw new Error("O Firebase ainda está iniciando. Tente novamente.");
-  const { GoogleAuthProvider, signInWithRedirect } = await import(`https://www.gstatic.com/firebasejs/${VERSION}/firebase-auth.js`);
-  const provider = new GoogleAuthProvider();
-  provider.setCustomParameters({ prompt:"login select_account" });
-  return signInWithRedirect(state.auth, provider);
+  if (!state.ready || !state.authMod) throw new Error("O Firebase ainda está iniciando. Tente novamente.");
+  const { signInWithPopup, signInWithRedirect } = state.authMod;
+  const provider = googleProvider("login select_account");
+  return popupOrRedirect(
+    () => signInWithPopup(state.auth, provider),
+    () => signInWithRedirect(state.auth, provider)
+  );
 }
 const PIN_ITERATIONS = 310000;
 function pinHex(bytes) {
