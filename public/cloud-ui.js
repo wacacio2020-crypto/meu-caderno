@@ -94,6 +94,14 @@
    renderGoogleAccount(u);
    if(status) status.textContent=u ? "Sessão Google ativa neste dispositivo. Suas notas locais continuam disponíveis." : "Sessão encerrada. Suas notas locais permanecem neste navegador.";
  });
+ window.addEventListener("meu-caderno-auth-error", e => {
+   const message=e.detail?.message || "Não foi possível concluir a autenticação Google.";
+   if(connectionState){
+     connectionState.textContent="● Falha ao confirmar a conta Google";
+     connectionState.style.color="#b45309";
+   }
+   if(status) status.textContent=message;
+ });
  window.addEventListener("meu-caderno-cloud-error", showLocal);
  renderGoogleAccount(window.MeuCadernoCloud?.state?.user || null, !window.MeuCadernoCloud?.state?.ready);
  if(window.MeuCadernoCloud?.state?.ready) {
