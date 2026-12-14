@@ -963,6 +963,13 @@ function mcMergeSnapshot(localData,cloudData){
  const local=localData&&typeof localData==='object'?localData:{};
  const remote=cloudData&&typeof cloudData==='object'?cloudData:{};
  const merged={...remote,...local};
+ // Objetos de configuração são combinados por propriedade para preservar
+ // preferências que existam apenas em um dos dispositivos.
+ ['settings','bookMeta'].forEach(key=>{
+  const cloudObject=remote[key]&&typeof remote[key]==='object'&&!Array.isArray(remote[key])?remote[key]:{};
+  const localObject=local[key]&&typeof local[key]==='object'&&!Array.isArray(local[key])?local[key]:{};
+  merged[key]={...cloudObject,...localObject};
+ });
  const arrayKeys=new Set([...Object.keys(local),...Object.keys(remote)].filter(k=>Array.isArray(local[k])||Array.isArray(remote[k])));
  arrayKeys.forEach(key=>{
   if(key==='books'){
@@ -981,7 +988,7 @@ function mcSyncStatus(message){const el=$('#cloudStatus');if(el)el.textContent=m
 async function mcRunSync(){
  const cloud=window.MeuCadernoCloud;
  if(!cloud?.state?.ready||!cloud.state.user)throw new Error('Entre com sua conta Google para sincronizar.');
- if(mcSyncBusy)return;
+ if(mcSyncBusy)throw new Error('Já existe uma sincronização em andamento. Aguarde alguns segundos e tente novamente.');
  mcSyncBusy=true;
  mcSyncStatus('● Conferindo os dados deste dispositivo e da nuvem…');
  try{
