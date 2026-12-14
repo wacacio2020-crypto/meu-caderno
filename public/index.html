@@ -923,7 +923,107 @@ db.projects=Array.isArray(db.projects)?db.projects:[];
 db.tasks.forEach(t=>{if(!t.status)t.status=t.done?'done':'todo';if(!t.projectId)t.projectId='';if(typeof t.done!=='boolean')t.done=t.status==='done';});
 db.notes.forEach(n=>{if(!n.id)n.id=uid();if(typeof n.title!=='string')n.title='';if(typeof n.html!=='string')n.html='';if(!n.book||!db.books.includes(n.book))n.book=db.books[0];if(!Array.isArray(n.tags))n.tags=[];if(!Array.isArray(n.linkedNoteIds))n.linkedNoteIds=[];if(typeof n.favorite!=='boolean')n.favorite=false;if(typeof n.deleted!=='boolean')n.deleted=false;if(typeof n.pinned!=='boolean')n.pinned=false;if(typeof n.archived!=='boolean')n.archived=false;if(!Array.isArray(n.history))n.history=[];if(typeof n.inbox!=='boolean')n.inbox=!n.book||n.book==='Meu Caderno';if(!n.created)n.created=date();if(!n.updated)n.updated=n.created});
 db.activity=Array.isArray(db.activity)?db.activity:[];
-function persist(){try{localStorage.setItem(K,JSON.stringify(db));return true}catch(error){console.error('Falha ao salvar os dados do Meu Caderno:',error);const state=$('#saveState');if(state)state.textContent='● Não foi possível salvar neste dispositivo';return false}}
+db.syncDeletedNotes=Array.isArray(db.syncDeletedNotes)?db.syncDeletedNotes:[];
+let mcSyncEnabled=false,mcSyncBusy=false,mcSyncTimer=null,mcSyncQueue=Promise.resolve(),mcCloudGeneration=null;
+function mcMergeRecords(localRows,cloudRows){
+ const merged=new Map();
+ (Array.isArray(cloudRows)?cloudRows:[]).forEach(row=>{if(row&&row.id)merged.set(row.id,row)});
+ (Array.isArray(localRows)?localRows:[]).forEach(row=>{
+  if(!row||!row.id)return;
+  const prior=merged.get(row.id);
+  if(!prior){merged.set(row.id,row);return}
+  const localTime=Date.parse(row.updated||row.modified||row.created||0)||0;
+  const cloudTime=Date.parse(prior.updated||prior.modified||prior.created||0)||0;
+  if(localTime>cloudTime){merged.set(row.id,row);return}
+  if(localTime===cloudTime&&JSON.stringify(row)!==JSON.stringify(prior)){
+   const copy={...row,id:uid(),title:(row.title||'Nota')+' (cópia em conflito)',conflictCopy:true,conflictOf:row.id,created:date(),updated:date()};
+   merged.set(copy.id,copy);
+  }
+ });
+ return [...merged.values()];
+}
+function mcMergeSnapshot(localData,cloudData){
+ const local=localData&&typeof localData==='object'?localData:{};
+ const remote=cloudData&&typeof cloudData==='object'?cloudData:{};
+ const merged={...remote,...local};
+ const arrayKeys=new Set([...Object.keys(local),...Object.keys(remote)].filter(k=>Array.isArray(local[k])||Array.isArray(remote[k])));
+ arrayKeys.forEach(key=>{
+  if(key==='books'){
+   merged.books=[...new Set([...(Array.isArray(remote.books)?remote.books:[]),...(Array.isArray(local.books)?local.books:[])])];
+  }else if(['notes','tasks','projects','templates','activity'].includes(key)){
+   merged[key]=mcMergeRecords(local[key],remote[key]);
+  }else if(key==='syncDeletedNotes'){
+   merged[key]=[...new Set([...(remote[key]||[]),...(local[key]||[])])];
+  }else if(Array.isArray(local[key])||Array.isArray(remote[key])){
+   merged[key]=[...(Array.isArray(remote[key])?remote[key]:[]),...(Array.isArray(local[key])?local[key]:[])];
+  }
+ });
+ const deleted=new Set(merged.syncDeletedNotes||[]);
+ merged.notes=(merged.notes||[]).filter(n=>!deleted.has(n.id));
+ return merged;
+}
+function mcSyncStatus(message){const el=$('#cloudStatus');if(el)el.textContent=message}
+async function mcRunSync(){
+ const cloud=window.MeuCadernoCloud;
+ if(!cloud?.state?.ready||!cloud.state.user)throw new Error('Entre com sua conta Google para sincronizar.');
+ if(mcSyncBusy)return;
+ mcSyncBusy=true;
+ mcSyncStatus('● Conferindo os dados deste dispositivo e da nuvem…');
+ try{
+  const remote=await cloud.readSnapshot();
+  if(remote){
+   mcCloudGeneration=remote.generation;
+   db=mcMergeSnapshot(db,remote.snapshot);
+   if(!Array.isArray(db.notes))db.notes=[];
+   persist(true);
+  }
+  const result=await cloud.saveSnapshot(db);
+  mcCloudGeneration=result.generation;
+  mcSyncEnabled=true;
+  mcSyncStatus('● Sincronizado agora · '+new Date().toLocaleString('pt-BR'));
+  return result;
+ }finally{mcSyncBusy=false}
+}
+function mcScheduleSync(){
+ if(!mcSyncEnabled||!window.MeuCadernoCloud?.state?.user)return;
+ clearTimeout(mcSyncTimer);
+ mcSyncTimer=setTimeout(()=>{
+  mcSyncQueue=mcSyncQueue.then(async()=>{
+   if(mcSyncBusy)return;
+   const cloud=window.MeuCadernoCloud;
+   const latest=await cloud.readSnapshot();
+   if(latest&&latest.generation!==mcCloudGeneration){
+    mcCloudGeneration=latest.generation;
+    db=mcMergeSnapshot(db,latest.snapshot);
+    persist(true);
+    if(typeof render==='function')render();
+   }
+   const result=await cloud.saveSnapshot(db);
+   mcCloudGeneration=result.generation;
+   mcSyncStatus('● Sincronizado · '+new Date().toLocaleTimeString('pt-BR'));
+  }).catch(error=>{console.error('Falha na sincronização:',error);mcSyncStatus('● Sincronização pendente: '+(error.message||'verifique a conexão'))});
+ },2500);
+}
+function persist(fromSync=false){
+ try{
+  localStorage.setItem(K,JSON.stringify(db));
+  if(!fromSync)mcScheduleSync();
+  return true;
+ }catch(error){
+  console.error('Falha ao salvar os dados do Meu Caderno:',error);
+  const state=$('#saveState');if(state)state.textContent='● Não foi possível salvar neste dispositivo';
+  return false;
+ }
+}
+window.MeuCadernoSyncBridge={start:()=>mcRunSync(),syncNow:()=>mcRunSync(),get enabled(){return mcSyncEnabled}};
+window.addEventListener('meu-caderno-auth',event=>{
+ if(event.detail?.signedIn){
+  mcRunSync().catch(error=>{console.error('Falha ao iniciar sincronização:',error);mcSyncStatus('● Não foi possível sincronizar: '+(error.message||'erro desconhecido'))});
+ }else{
+  mcSyncEnabled=false;
+  mcSyncStatus('● Entre com Google para acessar a sincronização.');
+ }
+});
 function openQuickCapture(){const m=$('#quickCaptureModal');m.classList.add('open');$('#quickCaptureTitleInput').value='';$('#quickCaptureBody').value='';setTimeout(()=>$('#quickCaptureTitleInput').focus(),30)}
 function closeQuickCapture(){ $('#quickCaptureModal').classList.remove('open');$('#quickCaptureOpen').focus() }
 function saveQuickCapture(ev){ev.preventDefault();const title=$('#quickCaptureTitleInput').value.trim(),body=$('#quickCaptureBody').value.trim();if(!title&&!body){$('#quickCaptureBody').focus();return}const n={id:uid(),title:title||body.split(/\r?\n/)[0].slice(0,70)||'Nova ideia',html:esc(body).replace(/\r?\n/g,'<br>'),book:db.books[0]||'Meu Caderno',tags:[],favorite:false,deleted:false,created:date(),updated:date(),reminder:null,pinned:false,archived:false,inbox:true,history:[],linkedNoteIds:[]};db.notes.unshift(n);db.activity.push({id:uid(),type:'capture',at:date(),noteId:n.id,wordsAdded:0});db.activity=db.activity.slice(-2000);persist();closeQuickCapture();render();const state=$('#saveState');if(state){state.textContent='● Captura salva';setTimeout(()=>{if(state.isConnected)state.textContent='● Salvo'},2200)}}
