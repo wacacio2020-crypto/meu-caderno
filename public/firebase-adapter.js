@@ -1,7 +1,7 @@
 // Adaptador Firebase modular do Meu Caderno. Não ativa sem configuração real.
 const CONFIG = window.MEU_CADERNO_FIREBASE_CONFIG;
 const VERSION = "11.10.0";
-const state = { ready:false, user:null, app:null, auth:null, db:null, storage:null, error:null };
+const state = { ready:false, user:null, app:null, auth:null, authMod:null, db:null, storage:null, error:null };
 
 async function initialize() {
   if (!CONFIG || !CONFIG.apiKey || !CONFIG.projectId || !CONFIG.appId) {
@@ -16,6 +16,10 @@ async function initialize() {
       import(`${base}/firebase-storage.js`)
     ]);
     state.app = appMod.initializeApp(CONFIG);
+    // Mantém o módulo Auth carregado antes do clique do usuário. Assim,
+    // signInWithPopup é chamado diretamente durante o gesto de clique,
+    // sem um await de import() que faça o navegador bloquear a janela.
+    state.authMod = authMod;
     state.auth = authMod.getAuth(state.app);
     state.db = storeMod.getFirestore(state.app);
     state.storage = storageMod.getStorage(state.app);
@@ -39,16 +43,16 @@ async function initialize() {
   }
 }
 
-async function signInGoogle() {
-  if (!state.ready) throw new Error("Configure o Firebase antes de entrar.");
-  const { GoogleAuthProvider, signInWithPopup } = await import(`https://www.gstatic.com/firebasejs/${VERSION}/firebase-auth.js`);
+function signInGoogle() {
+  if (!state.ready || !state.authMod) throw new Error("O Firebase ainda está iniciando. Aguarde alguns segundos e tente novamente.");
+  const { GoogleAuthProvider, signInWithPopup } = state.authMod;
   const provider = new GoogleAuthProvider();
   provider.setCustomParameters({prompt:"select_account"});
-  // O popup evita a dependência do iframe de redirecionamento em navegadores
-  // que bloqueiam armazenamento de terceiros entre web.app e firebaseapp.com.
-  const credential = await signInWithPopup(state.auth, provider);
-  state.user = credential.user || state.auth.currentUser || null;
-  return credential;
+  // Chamada imediata no gesto do clique: não inserir await/import antes do popup.
+  return signInWithPopup(state.auth, provider).then(credential => {
+    state.user = credential.user || state.auth.currentUser || null;
+    return credential;
+  });
 }
 async function reauthenticateGoogle() {
   if (!state.ready) throw new Error("O Firebase ainda está iniciando. Aguarde alguns segundos e tente novamente.");
