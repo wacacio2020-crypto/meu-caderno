@@ -45,14 +45,12 @@ async function initialize() {
 
 function signInGoogle() {
   if (!state.ready || !state.authMod) throw new Error("O Firebase ainda está iniciando. Aguarde alguns segundos e tente novamente.");
-  const { GoogleAuthProvider, signInWithPopup } = state.authMod;
+  const { GoogleAuthProvider, signInWithRedirect } = state.authMod;
   const provider = new GoogleAuthProvider();
   provider.setCustomParameters({prompt:"select_account"});
-  // Chamada imediata no gesto do clique: não inserir await/import antes do popup.
-  return signInWithPopup(state.auth, provider).then(credential => {
-    state.user = credential.user || state.auth.currentUser || null;
-    return credential;
-  });
+  // Fluxo de redirecionamento: não depende de abrir popup, que está sendo
+  // bloqueado pelo navegador neste dispositivo.
+  return signInWithRedirect(state.auth, provider);
 }
 async function reauthenticateGoogle() {
   if (!state.ready) throw new Error("O Firebase ainda está iniciando. Aguarde alguns segundos e tente novamente.");
