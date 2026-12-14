@@ -40,9 +40,14 @@ async function signInGoogle() {
   return signInWithPopup(state.auth, new GoogleAuthProvider());
 }
 async function reauthenticateGoogle() {
-  if (!state.ready || !state.user) throw new Error("Entre com sua conta Google primeiro.");
-  const { GoogleAuthProvider, reauthenticateWithPopup } = await import(`https://www.gstatic.com/firebasejs/${VERSION}/firebase-auth.js`);
-  return reauthenticateWithPopup(state.user, new GoogleAuthProvider());
+  if (!state.ready) throw new Error("O Firebase ainda está iniciando. Aguarde alguns segundos e tente novamente.");
+  const { GoogleAuthProvider, reauthenticateWithPopup, signInWithPopup } =
+    await import(`https://www.gstatic.com/firebasejs/${VERSION}/firebase-auth.js`);
+  const provider = new GoogleAuthProvider();
+  // Se a sessão expirou ou o usuário não está mais autenticado, abre o login normal.
+  // Se ainda há usuário ativo, exige confirmação da conta já conectada.
+  if (!state.user) return signInWithPopup(state.auth, provider);
+  return reauthenticateWithPopup(state.user, provider);
 }
 async function signOut() {
   if (!state.ready) return;
