@@ -49,6 +49,45 @@ async function reauthenticateGoogle() {
   if (!state.user) return signInWithPopup(state.auth, provider);
   return reauthenticateWithPopup(state.user, provider);
 }
+async function signInGoogleForUnlock() {
+  if (!state.ready) throw new Error("O Firebase ainda está iniciando. Tente novamente.");
+  const { GoogleAuthProvider, signInWithPopup } = await import(`https://www.gstatic.com/firebasejs/${VERSION}/firebase-auth.js`);
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt:"login select_account" });
+  return signInWithPopup(state.auth, provider);
+}
+const PIN_ITERATIONS = 310000;
+function pinHex(bytes) {
+  return Array.from(new Uint8Array(bytes)).map(value => value.toString(16).padStart(2,"0")).join("");
+}
+async function derivePinVerifier(pin, salt, iterations = PIN_ITERATIONS) {
+  const material = await crypto.subtle.importKey("raw", new TextEncoder().encode(pin), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({name:"PBKDF2", salt, iterations, hash:"SHA-256"}, material, 256);
+  return pinHex(bits);
+}
+async function getUnlockPin() {
+  const records = await readCollection("security");
+  return records.find(item => item.id === "unlock") || null;
+}
+async function setUnlockPin(pin) {
+  if (!/^\\d{6}$/.test(String(pin))) throw new Error("O PIN deve ter exatamente 6 números.");
+  if (!state.user) throw new Error("Entre com sua conta Google para salvar o PIN na nuvem.");
+  const existing = await getUnlockPin();
+  if (existing) throw new Error("Já existe um PIN cadastrado para esta conta. Use o PIN atual para desbloquear.");
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const verifier = await derivePinVerifier(String(pin), salt);
+  await saveDocument("security", "unlock", {version:1, salt:pinHex(salt), verifier, iterations:PIN_ITERATIONS});
+  return true;
+}
+async function verifyUnlockPin(pin) {
+  if (!/^\\d{6}$/.test(String(pin))) return false;
+  if (!state.user) throw new Error("Este dispositivo ainda não está vinculado à sua conta Google. Use a opção Google para vinculá-lo primeiro.");
+  const record = await getUnlockPin();
+  if (!record) return null;
+  const salt = new Uint8Array((record.salt.match(/.{2}/g)||[]).map(value => parseInt(value,16)));
+  const candidate = await derivePinVerifier(String(pin), salt, Number(record.iterations)||PIN_ITERATIONS);
+  return candidate === record.verifier;
+}
 async function signOut() {
   if (!state.ready) return;
   const { signOut: firebaseSignOut } = await import(`https://www.gstatic.com/firebasejs/${VERSION}/firebase-auth.js`);
@@ -203,5 +242,5 @@ async function uploadAttachment(file, path) {
   return { path:safePath, url:await getDownloadURL(result.ref), name:file.name, size:file.size, contentType:file.type };
 }
 
-window.MeuCadernoCloud = { initialize, signInGoogle, reauthenticateGoogle, signOut, saveDocument, readCollection, saveSnapshot, readSnapshot, uploadAttachment, get state(){return {...state};} };
+window.MeuCadernoCloud = { initialize, signInGoogle, signInGoogleForUnlock, reauthenticateGoogle, signOut, saveDocument, readCollection, getUnlockPin, setUnlockPin, verifyUnlockPin, saveSnapshot, readSnapshot, uploadAttachment, get state(){return {...state};} };
 initialize().then(result => window.dispatchEvent(new CustomEvent("meu-caderno-cloud-ready",{detail:result})));
