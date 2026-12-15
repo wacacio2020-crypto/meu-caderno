@@ -1,12 +1,26 @@
 rules_version = '2';
 
-// Meu Caderno — cada pessoa só acessa os próprios dados.
+// Meu Caderno — só a conta dona acessa os dados.
 // Todos os dados ficam em users/{uid}/... (notas sincronizadas em
 // syncChunks/syncMeta e a prova segura do PIN em security/unlock).
+// Além de ser o dono do próprio caminho (uid), o e-mail precisa ser
+// exatamente o do dono e estar verificado pelo Google. Qualquer outra
+// conta — mesmo entrando com o Google — é recusada pela nuvem.
+//
+// ATENÇÃO: a publicação automática do GitHub NÃO publica estas regras,
+// só a página. Para valerem, cole este arquivo no console do Firebase
+// (passo a passo em FIREBASE_REGRAS.md) e toque em Publicar.
+// Caminho de volta: FIREBASE_REGRAS.md também traz as regras anteriores.
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isOwner(userId) {
+      return request.auth != null
+        && request.auth.uid == userId
+        && request.auth.token.email == 'wacacio2020@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
     match /users/{userId}/{document=**} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow read, write: if isOwner(userId);
     }
     match /{document=**} {
       allow read, write: if false;

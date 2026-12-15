@@ -423,7 +423,65 @@ async function setDeviceBio(deviceId, bio) {
     return { list:next, value:{ ...entry } };
   });
 }
+// Google Drive do dono: permissão limitada (drive.file — o aplicativo só
+// enxerga os arquivos que ele mesmo cria). O token fica SÓ em memória:
+// ao recarregar a página ele some e pode ser preciso reconectar tocando
+// num botão do Drive. Nunca é gravado em localStorage nem enviado a
+// nenhum servidor além do próprio Google.
+const DRIVE_SCOPE = "https://www.googleapis.com/auth/drive.file";
+let driveToken = "";
+let driveTokenExpiresAt = 0;
+let driveTokenPromise = null;
+function driveTokenValid() { return !!driveToken && Date.now() < driveTokenExpiresAt; }
+function clearDriveToken() { driveToken = ""; driveTokenExpiresAt = 0; }
+async function getDriveAccessToken(options = {}) {
+  if (driveTokenValid() && !options.forceConsent) return driveToken;
+  if (driveTokenPromise) return driveTokenPromise;
+  if (!state.ready || !state.authMod) throw makeError("O Firebase ainda está iniciando. Aguarde alguns segundos e tente novamente.", "drive/not-ready");
+  if (!state.user) throw makeError("Conecte o Google dentro do caderno primeiro para usar o seu Drive.", "drive/login");
+  if (!navigator.onLine) throw makeError("Sem internet para falar com o Google Drive. Confira a conexão e tente de novo.", "drive/offline");
+  const { GoogleAuthProvider, reauthenticateWithPopup } = state.authMod;
+  const provider = new GoogleAuthProvider();
+  provider.addScope(DRIVE_SCOPE);
+  if (options.forceConsent) provider.setCustomParameters({ prompt:"consent" });
+  driveTokenPromise = (async () => {
+    let timer = null;
+    try {
+      const cred = await Promise.race([
+        reauthenticateWithPopup(state.user, provider),
+        new Promise((_, reject) => {
+          timer = setTimeout(() => reject(makeError(
+            "A janela do Google demorou demais e pode ter ficado em branco. Feche a janela do Google, permita popups e cookies deste site e toque de novo.",
+            "drive/popup-timeout")), 90000);
+        })
+      ]);
+      const token = cred?.credential?.accessToken;
+      if (!token) throw makeError("O Google não liberou a permissão do Drive. Toque de novo e, na janela do Google, aceite (marque) a permissão do Google Drive antes de continuar.", "drive/no-token");
+      driveToken = token;
+      driveTokenExpiresAt = Date.now() + 55 * 60 * 1000; // token do Google dura ~1 hora
+      return token;
+    } catch (error) {
+      if (!driveTokenValid()) clearDriveToken();
+      if (error?.friendly) throw error;
+      const messages = {
+        "auth/popup-closed-by-user":"A janela do Google foi fechada antes de concluir. Toque de novo e aceite a permissão do Google Drive até o fim.",
+        "auth/cancelled-popup-request":"A janela do Google foi interrompida. Toque de novo para conectar ao Drive.",
+        "auth/popup-blocked":"O navegador bloqueou a janela do Google. Permita popups deste site e toque de novo.",
+        "auth/network-request-failed":"Sem internet para falar com o Google agora. Confira a conexão e tente de novo.",
+        "auth/user-mismatch":"A conta escolhida na janela do Google é diferente da conta conectada no caderno. Escolha a mesma conta para usar o Drive dela.",
+        "auth/requires-recent-login":"Por segurança, confirme sua conta Google de novo para liberar o Drive."
+      };
+      throw makeError(messages[error?.code] || "Não consegui a permissão do Google Drive. Toque de novo e aceite a permissão do Drive na janela do Google.", error?.code || "drive/auth");
+    } finally {
+      clearTimeout(timer);
+      driveTokenPromise = null;
+    }
+  })();
+  return driveTokenPromise;
+}
+
 async function signOut() {
+  clearDriveToken();
   stopAllWatchers();
   if (!state.ready) return;
   try {
@@ -1154,5 +1212,5 @@ async function uploadAttachment(file, path) {
   }
 }
 
-window.MeuCadernoCloud = { initialize, signInGoogle, signInGoogleForUnlock, reauthenticateGoogle, signOut, saveDocument, readCollection, getUnlockPin, setUnlockPin, setUnlockPinVerifier, verifyUnlockPin, verifyUnlockPinDetailed, watchUnlockPin, registerDevice, listDevices, setDeviceBio, saveSnapshot, readSnapshot, listCloudVersions, restoreCloudVersion, watchSnapshot, uploadAttachment, get state(){return {...state};} };
+window.MeuCadernoCloud = { initialize, signInGoogle, signInGoogleForUnlock, reauthenticateGoogle, signOut, saveDocument, readCollection, getUnlockPin, setUnlockPin, setUnlockPinVerifier, verifyUnlockPin, verifyUnlockPinDetailed, watchUnlockPin, registerDevice, listDevices, setDeviceBio, saveSnapshot, readSnapshot, listCloudVersions, restoreCloudVersion, watchSnapshot, uploadAttachment, getDriveAccessToken, clearDriveToken, driveTokenValid, get state(){return {...state};} };
 initialize().then(result => window.dispatchEvent(new CustomEvent("meu-caderno-cloud-ready",{detail:result})));

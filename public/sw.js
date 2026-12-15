@@ -2,7 +2,7 @@
    Página principal e version.json: rede primeiro (o aviso de nova
    versão continua funcionando). Arquivos do aplicativo: cache
    primeiro, atualizando em segundo plano. */
-const CACHE = 'meu-caderno-2026-12-14-14';
+const CACHE = 'meu-caderno-2026-12-14-15';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
   './firebase-config.js', './firebase-adapter.js', './cloud-ui.js'];
 
@@ -17,7 +17,11 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      // Preserva as cópias offline do Drive e o leitor de PDF (PDF.js):
+      // atualizar o aplicativo não pode apagar anexo já baixado neste aparelho.
+      .then((keys) => Promise.all(keys
+        .filter((k) => k !== CACHE && k !== 'meu-caderno-drive-v1' && k !== 'meu-caderno-pdfjs-v1')
+        .map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -26,6 +30,23 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  // Leitor de PDF (PDF.js no CDN): cache primeiro, para abrir PDF
+  // offline depois da primeira vez. Só esse CDN; Firebase/Google
+  // continuam direto na rede.
+  if (url.origin === 'https://cdn.jsdelivr.net' && url.pathname.includes('/pdfjs-dist@')) {
+    event.respondWith(
+      caches.open('meu-caderno-pdfjs-v1').then(async (cache) => {
+        const hit = await cache.match(req);
+        if (hit) return hit;
+        const res = await fetch(req);
+        if (res && (res.ok || res.type === 'opaque')) {
+          try { await cache.put(req, res.clone()); } catch (_) {}
+        }
+        return res;
+      })
+    );
+    return;
+  }
   if (url.origin !== self.location.origin) return; // Firebase/Google: direto na rede
 
   const networkFirst = req.mode === 'navigate' ||

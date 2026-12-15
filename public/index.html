@@ -972,7 +972,7 @@ body.dark #items .note-drag-handle:hover {background:#294535;color:#d9f2df}
 </div>
 <div class="app" id="app"><aside class="side"><div class="brand"><div class="mark">▤</div><span>Meu Caderno</span></div><div class="profile" id="sideProfile" role="button" tabindex="0" title="Conta Google e sincronização" style="cursor:pointer;display:flex;align-items:center;gap:9px"><img id="sideAvatar" alt="Foto da conta Google" referrerpolicy="no-referrer" style="display:none;width:34px;height:34px;border-radius:50%;object-fit:cover;flex:0 0 auto"><span style="min-width:0"><span id="sideUserName" style="display:block;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Meu espaço pessoal</span><span id="sideUserEmail" style="display:block;font-size:11px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Google não conectado</span><span id="sideSyncState" style="display:block;font-size:10px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">● Modo local — toque para conectar</span></span><span style="margin-left:auto">⌄</span></div><input class="search" id="search" placeholder="⌕  Pesquisar notas..."><button id="advancedSearch" style="background:transparent;border:0;color:#aab4ad;text-align:left;padding:0 4px;cursor:pointer;font-size:11px">⌕ Busca avançada</button><button class="new" id="new">＋ <span>Nova Nota</span></button><button class="new" id="newFromTemplate" style="margin-top:7px;background:#303a34">▧ <span>Usar modelo</span></button><button class="quick-capture-trigger" id="quickCaptureOpen" type="button" title="Captura rápida (Ctrl+Shift+N)">✎ <span>Captura rápida</span><kbd>Ctrl ⇧ N</kbd></button>
 <nav class="nav"><button class="active" data-view="all"><span class="ico">▤</span><span class="txt">Todas as notas</span></button><button data-view="favorites"><span class="ico">★</span><span class="txt">Favoritas</span></button><button data-view="inbox"><span class="ico">⇣</span><span class="txt">Caixa de entrada</span></button><button data-view="pinned"><span class="ico">⌖</span><span class="txt">Fixadas</span></button><button data-view="archive"><span class="ico">▤</span><span class="txt">Arquivo</span></button><button data-view="projects"><span class="ico">▦</span><span class="txt">Projetos</span></button><button data-view="calendar"><span class="ico">▦</span><span class="txt">Calendário</span></button><button data-view="stats"><span class="ico">▥</span><span class="txt">Estatísticas</span></button><button data-view="tags"><span class="ico">♧</span><span class="txt">Etiquetas</span></button><button data-view="tasks"><span class="ico">☑</span><span class="txt">Tarefas</span></button><button data-view="attachments"><span class="ico">📎</span><span class="txt">Anexos</span></button><button data-view="trash"><span class="ico">▣</span><span class="txt">Lixeira</span></button></nav>
-<div><div class="side-label">CADERNOS <button id="addBook" style="float:right;color:#cbd2ce;background:none;border:0">＋</button></div><div class="books" id="books"></div><div class="side-label" style="margin-top:8px;display:flex;align-items:center;justify-content:space-between">ETIQUETAS <button id="manageTags" title="Gerenciar etiquetas" style="color:#cbd2ce;background:none;border:0;cursor:pointer;font-size:15px">⚙</button></div><div class="books" id="tagcloud"></div></div><div class="sidefoot">MEU CADERNO · WEB<br><span id="mcAppVersion">Versão 2026-12-14-14</span><br><button id="theme" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☼ Tema claro</button><button id="mcSecuritySettings" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">🔒 Segurança e bloqueio</button><button id="cloudAccount" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☁ Conta e sincronização</button><button id="commands" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⌘ Buscar ação ou nota</button><button id="backup" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇩ Fazer backup</button><button id="restore" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇧ Restaurar backup</button><input id="restoreFile" type="file" accept="application/json,.json" hidden></div></aside>
+<div><div class="side-label">CADERNOS <button id="addBook" style="float:right;color:#cbd2ce;background:none;border:0">＋</button></div><div class="books" id="books"></div><div class="side-label" style="margin-top:8px;display:flex;align-items:center;justify-content:space-between">ETIQUETAS <button id="manageTags" title="Gerenciar etiquetas" style="color:#cbd2ce;background:none;border:0;cursor:pointer;font-size:15px">⚙</button></div><div class="books" id="tagcloud"></div></div><div class="sidefoot">MEU CADERNO · WEB<br><span id="mcAppVersion">Versão 2026-12-14-15</span><br><button id="theme" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☼ Tema claro</button><button id="mcSecuritySettings" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">🔒 Segurança e bloqueio</button><button id="cloudAccount" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☁ Conta e sincronização</button><button id="commands" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⌘ Buscar ação ou nota</button><button id="backup" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇩ Fazer backup</button><button id="restore" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇧ Restaurar backup</button><input id="restoreFile" type="file" accept="application/json,.json" hidden></div></aside>
 <section class="middle"><header class="listhead"><h1 id="heading">Todas as notas</h1><div class="listmeta"><span id="count">0 notas</span><div class="sorts"><button id="sortDate">☷</button><button id="sortTitle">A↕</button></div></div></header><div id="noteOccurrencePanel" class="note-occurrence-panel"></div><div id="bulkToolbar" style="display:none;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--panel);gap:6px;align-items:center;flex-wrap:wrap">
  <strong id="bulkCount" style="font-size:12px;margin-right:auto">0 selecionadas</strong>
  <button id="bulkSelectAll">Selecionar visíveis</button><button id="bulkFavorite">Favoritar</button><button id="bulkArchive">Arquivar</button><button id="bulkMove">Mover</button><button id="bulkDelete">Excluir</button><button id="bulkClear" title="Limpar seleção">×</button>
@@ -1041,7 +1041,7 @@ body.dark #items .note-drag-handle:hover {background:#294535;color:#d9f2df}
  <div id="pomodoroTime">25:00</div>
  <div class="timer-actions"><button id="pomodoroStart">Iniciar</button><button id="pomodoroReset">Reiniciar</button><button id="pomodoroSwitch">Pausa 5 min</button></div>
  <p style="font-size:11px;color:var(--muted);text-align:center;margin:12px 0 0">Use este tempo para se concentrar na nota atual.</p>
-</div><script src="./firebase-config.js?v=20261214-login2"></script><script type="module" src="./firebase-adapter.js?v=20261214-14"></script><script src="./cloud-ui.js?v=20261214-14"></script>
+</div><script src="./firebase-config.js?v=20261214-login2"></script><script type="module" src="./firebase-adapter.js?v=20261214-15"></script><script src="./cloud-ui.js?v=20261214-15"></script>
 <div class="pdf-reader-overlay" id="pdfReader" role="dialog" aria-modal="true" aria-label="Leitor de PDF">
  <div class="pdf-reader-panel">
   <div class="pdf-reader-bar"><strong id="pdfReaderTitle">Leitor de PDF</strong><button type="button" id="pdfReaderClose">Fechar ✕</button></div>
@@ -3335,7 +3335,7 @@ body.dark .mc-edit-badge-completed{background:#173d26;color:#8fe3ae;border-color
    Ao subir uma alteração nova: avançar MC_VERSION, o texto da lateral
    e o version.json, sempre os três juntos. */
 (function(){
-  var MC_VERSION='2026-12-14-14';
+  var MC_VERSION='2026-12-14-15';
   var dismissed=false, checking=false;
   function bar(){
     var b=document.getElementById('mcUpdateBar');
@@ -9159,7 +9159,7 @@ function buildMoreContent(sheet){
   moreProxy(sheet,cleanLabel(byId('theme')),byId('theme'));
   moreProxy(sheet,'⌘ Buscar ação ou nota',byId('commands'));
   moreProxy(sheet,'⌨ Guia de atalhos',byId('mcShortcutsBtn'));
-  sheet.appendChild(make('div','mc-more-meta','Meu Caderno · Versão 2026-12-14-14'));
+  sheet.appendChild(make('div','mc-more-meta','Meu Caderno · Versão 2026-12-14-15'));
 }
 function openMore(){
   var panel=byId('mcMorePanel'),sheet=byId('mcMoreSheet');
@@ -9343,10 +9343,10 @@ function organizeSidebar(){
   var versionBox=make('div','mc-side-version');
   versionBox.textContent='Meu Caderno · Web · ';
   if(version){
-    version.textContent='Versão 2026-12-14-14';
+    version.textContent='Versão 2026-12-14-15';
     versionBox.appendChild(version);
   }else{
-    versionBox.appendChild(document.createTextNode('Versão 2026-12-14-14'));
+    versionBox.appendChild(document.createTextNode('Versão 2026-12-14-15'));
   }
   foot.appendChild(versionBox);
   if(restoreFile)foot.appendChild(restoreFile);
@@ -9466,7 +9466,7 @@ body:has(#mcUpdateBar.show):has(#mcUndoBar.show) #mcToast{bottom:calc(204px + en
 @media print{#mcSyncPill,#mcUndoBar,#mcToast,#mcUpdateBar{display:none!important}}
 </style>
 <style id="mc-lock-contrast-style">
-/* ===== Tela de bloqueio legível (versão 2026-12-14-14) =====
+/* ===== Tela de bloqueio legível (versão 2026-12-14-15) =====
    O tema pintava o cartão (branco nos temas claros), mas o subtítulo e o
    rótulo do PIN continuavam com a cor clara antiga, quase sumindo.
    Agora toda a tela de bloqueio usa as cores do tema, com letra forte. */
@@ -9524,4 +9524,1785 @@ body[data-mc-theme-id] .mc-pop small,
 body[data-mc-theme-id] .quick-capture-card p,body[data-mc-theme-id] .quick-capture-card small,
 body[data-mc-theme-id] .mc-locked-panel p{color:var(--mc-muted)!important;opacity:1!important}
 </style>
+<style id="mc-drive-reader-style">
+/* ===== Drive do dono + leitor embutido (versão 2026-12-14-15) =====
+   Cores sempre das variáveis do tema: vale nos 50 temas. */
+.mc-drive-attachment{margin:14px 0;border:1px solid var(--mc-line,var(--line));border-radius:12px;background:var(--mc-card,var(--panel));color:var(--mc-text,var(--text));overflow:hidden;max-width:100%}
+.mc-drive-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:11px 13px}
+.mc-drive-head .mc-drive-name{font-weight:650;overflow-wrap:anywhere;min-width:0}
+.mc-drive-seal{font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;background:var(--mc-accent-soft,var(--soft));color:var(--mc-text,var(--text));border:1px solid var(--mc-line,var(--line));white-space:nowrap}
+.mc-drive-meta{font-size:11px;color:var(--mc-muted,var(--muted))}
+.mc-drive-actions{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.mc-drive-actions button,.mc-reader-btn{border:1px solid var(--mc-line,var(--line));border-radius:8px;padding:8px 12px;background:var(--mc-accent-soft,var(--soft));color:var(--mc-text,var(--text));cursor:pointer;font-size:13px;min-height:40px}
+.mc-drive-actions button.primary,.mc-reader-btn.primary{background:var(--mc-accent,var(--green));color:var(--mc-accent-text,#fff);border-color:var(--mc-accent,var(--green));font-weight:700}
+.mc-drive-actions button.danger{color:var(--mc-danger-text,#8b1818)}
+.mc-drive-preview{border-top:1px solid var(--mc-line,var(--line));padding:10px;text-align:center}
+.mc-drive-preview img{max-width:100%;max-height:520px;border-radius:8px;cursor:zoom-in}
+.mc-drive-preview video{max-width:100%;max-height:520px;border-radius:8px;background:#000}
+.mc-drive-preview audio{width:100%}
+.mc-drive-preview .mc-drive-load{border:1px dashed var(--mc-line,var(--line));border-radius:8px;padding:14px;background:transparent;color:var(--mc-text,var(--text));cursor:pointer;width:100%;font-size:14px}
+.mc-drive-status{font-size:12px;color:var(--mc-muted,var(--muted));padding:0 13px 11px}
+#mcReader{position:fixed;inset:0;z-index:10020;display:none;flex-direction:column;background:var(--mc-bg,var(--bg));color:var(--mc-text,var(--text))}
+#mcReader.open{display:flex}
+#mcReaderHead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;background:var(--mc-toolbar,var(--panel));border-bottom:1px solid var(--mc-line,var(--line))}
+#mcReaderTitle{font-weight:700;overflow-wrap:anywhere;min-width:0;flex:1}
+#mcReaderBody{flex:1;overflow:auto;padding:14px;-webkit-overflow-scrolling:touch}
+.mc-reader-pages{display:flex;flex-direction:column;align-items:center;gap:14px}
+.mc-reader-page{background:#fff;color:#333;border-radius:4px;box-shadow:0 4px 24px var(--mc-shadow,rgba(0,0,0,.25));min-height:200px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.mc-reader-page canvas{width:100%;height:auto;display:block}
+.mc-reader-imgwrap{overflow:auto;text-align:center;min-height:60vh}
+.mc-reader-imgwrap img{max-width:100%;border-radius:8px;cursor:zoom-in;transition:transform .15s}
+.mc-reader-media{width:100%;max-height:78vh;background:#000;border-radius:10px}
+.mc-reader-text{max-width:860px;margin:0 auto;background:var(--mc-paper,var(--panel));border:1px solid var(--mc-line,var(--line));border-radius:12px;padding:22px;line-height:1.65;overflow-wrap:anywhere}
+.mc-reader-text pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+.mc-reader-text code{background:var(--mc-accent-soft,var(--soft));border-radius:4px;padding:1px 5px}
+.mc-reader-card{max-width:520px;margin:8vh auto;text-align:center;background:var(--mc-card,var(--panel));border:1px solid var(--mc-line,var(--line));border-radius:16px;padding:30px 22px}
+.mc-reader-card .big{font-size:52px}
+.mc-reader-msg{max-width:640px;margin:6vh auto;text-align:center;line-height:1.6}
+.mc-drive-panel p{line-height:1.55}
+.mc-drive-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 0;border-top:1px solid var(--mc-line,var(--line))}
+.mc-drive-row .grow{flex:1;min-width:180px;overflow-wrap:anywhere}
+#mcDriveNotice{position:fixed;left:14px;right:14px;bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:10005;display:none;align-items:center;gap:10px;flex-wrap:wrap;background:var(--mc-card,var(--panel));color:var(--mc-text,var(--text));border:1px solid var(--mc-line,var(--line));border-radius:12px;padding:12px 14px;box-shadow:0 12px 40px var(--mc-shadow,rgba(0,0,0,.3))}
+#mcDriveNotice.show{display:flex}
+@media print{#mcReader,#mcDriveNotice{display:none!important}}
+</style>
+<script id="mc-drive-reader-script">
+/* ===== Anexos grandes e backup no Google Drive do dono + leitor
+   embutido de anexos (versão 2026-12-14-15) =====
+   Arquivo grande mora na pasta "Meu Caderno" do Drive dele
+   (drive.file: o aplicativo só enxerga o que ele mesmo cria).
+   A nota guarda só a referência (data-drive-id), sem link público.
+   O token fica só em memória (no adaptador): recarregar pode pedir
+   reconectar tocando num botão do Drive — nunca janela surpresa. */
+(function(){
+'use strict';
+var DRIVE_FOLDER='Meu Caderno';
+var DRIVE_CACHE='meu-caderno-drive-v1';
+var DRIVE_CACHE_MAX_FILE=25*1024*1024;
+var DRIVE_CACHE_MAX_TOTAL=50*1024*1024;
+var EMBED_LIMIT=100*1024; /* acima disso, caminho principal é o Drive */
+var folderId='',folderPromise=null,folderWarning=null,forceConsent=false;
+var objectUrls=new Map(),blobPromises=new Map();
+var backupBusy=false,autoBackupChecked=false;
+
+function q(s,r){return (r||document).querySelector(s);}
+function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function settings(){db.settings=db.settings&&typeof db.settings==='object'&&!Array.isArray(db.settings)?db.settings:{};return db.settings;}
+function cloud(){return window.MeuCadernoCloud||null;}
+function cloudUser(){var c=cloud();return c&&c.state?c.state.user:null;}
+function ownerEmail(){
+  try{return localStorage.getItem('meu-caderno-conta-dona-v1')||'';}catch(e){return '';}
+}
+function assertOwner(){
+  var user=cloudUser();
+  if(!user)throw driveErr('drive/login','Conecte o Google dentro do caderno primeiro para usar o seu Drive. O Google fica só dentro do aplicativo, para sincronizar — nunca na tela de entrada.');
+  var owner=ownerEmail();
+  if(owner&&user.email&&user.email.toLowerCase()!==owner.toLowerCase()){
+    throw driveErr('drive/wrong-account','Este caderno pertence à conta '+owner+', mas quem está conectado é '+user.email+'. Não mexi no Drive de outra conta. Desconecte e entre com a conta dona.');
+  }
+  return user;
+}
+function driveErr(code,message){var e=new Error(message);e.code=code;e.isDriveError=true;return e;}
+function fmtB(n){n=Number(n)||0;if(n<1024)return n+' B';if(n<1048576)return (n/1024).toFixed(0)+' KB';if(n<1073741824)return (n/1048576).toFixed(1).replace('.',',')+' MB';return (n/1073741824).toFixed(2).replace('.',',')+' GB';}
+function kindOf(name,type){
+  type=type||'';
+  if(type.indexOf('image/')===0||/\.(png|jpe?g|gif|webp|bmp|svg|avif)$/i.test(name||''))return 'imagem';
+  if(type.indexOf('audio/')===0||/\.(mp3|m4a|ogg|wav|opus|aac)$/i.test(name||''))return 'audio';
+  if(type.indexOf('video/')===0||/\.(mp4|webm|mov|m4v)$/i.test(name||''))return 'video';
+  if(/pdf$/i.test(type)||/\.pdf$/i.test(name||''))return 'pdf';
+  if(type.indexOf('text/')===0||/\.(txt|md|markdown|csv|json|log)$/i.test(name||''))return 'texto';
+  return 'arquivo';
+}
+function iconOf(kind){return {imagem:'🖼️',audio:'🎙️',video:'🎬',pdf:'📕',texto:'📄',arquivo:'📎'}[kind]||'📎';}
+function authorizedBefore(){
+  var user=cloudUser();if(!user)return false;
+  try{return localStorage.getItem('meu-caderno-drive-authorized-v1:'+user.uid)==='1';}catch(e){return false;}
+}
+function markAuthorized(){
+  var user=cloudUser();if(!user)return;
+  try{localStorage.setItem('meu-caderno-drive-authorized-v1:'+user.uid,'1');}catch(e){}
+}
+function tokenValid(){var c=cloud();return !!(c&&c.driveTokenValid&&c.driveTokenValid());}
+
+/* ---------- erros traduzidos, com próximo passo ---------- */
+var API_DISABLED_MSG='A API do Google Drive ainda não está ativada no projeto do Meu Caderno (meu-caderno-app-fb5f2). '+
+  'Para ativar, sem pagar nada: abra console.cloud.google.com, confira no topo se o projeto é meu-caderno-app-fb5f2, '+
+  'vá em APIs e serviços → Biblioteca → Google Drive API → Ativar. Espere alguns minutos e toque em "🩺 Testar o Drive agora" nas Preferências.';
+function driveMessage(e){
+  if(!e)return 'Não foi possível falar com o Google Drive. Confira a internet e tente de novo.';
+  if(e.isDriveError)return e.message;
+  var code=e.code||'';
+  if(code==='drive/api-disabled')return API_DISABLED_MSG;
+  if(code==='drive/permission')return 'O Google não liberou o acesso ao Drive. Toque de novo e, na janela do Google, aceite (marque) a permissão do Google Drive antes de continuar.';
+  if(code==='drive/quota')return 'Seu Google Drive está sem espaço livre. Apague arquivos grandes ou esvazie a lixeira do Drive e tente de novo.';
+  if(code==='drive/rate')return 'O Google Drive pediu para esperar um pouco (muitos pedidos seguidos). Aguarde alguns minutos e tente de novo.';
+  if(code==='drive/not-found')return 'Este arquivo não foi encontrado na pasta "Meu Caderno" do seu Drive. Ele pode ter sido apagado ou movido por lá.';
+  if(code==='drive/offline'||!navigator.onLine)return 'Sem internet para falar com o Google Drive agora. Confira a conexão e tente de novo; nada foi perdido.';
+  return e.message||'Não foi possível falar com o Google Drive agora. Confira a internet e tente de novo.';
+}
+async function apiError(res,context){
+  var body=null;try{body=await res.json();}catch(e){}
+  var err=(body&&body.error)||{};
+  var reason=(err.errors&&err.errors[0]&&err.errors[0].reason)||err.status||'';
+  var msg=String(err.message||'');
+  var code='drive/api';
+  if(res.status===403&&(/has not been used|is disabled|SERVICE_DISABLED|accessNotConfigured/i.test(msg+' '+reason)))code='drive/api-disabled';
+  else if(res.status===403&&(/insufficient|permission/i.test(msg+' '+reason)))code='drive/permission';
+  else if(res.status===403&&(/quota|storageQuotaExceeded/i.test(msg+' '+reason)))code='drive/quota';
+  else if(res.status===429||/rateLimit|userRateLimit/i.test(reason))code='drive/rate';
+  else if(res.status===404)code='drive/not-found';
+  else if(res.status===401)code='drive/permission';
+  if(code==='drive/permission'){forceConsent=true;var c=cloud();if(c&&c.clearDriveToken)c.clearDriveToken();}
+  var message=code==='drive/api'
+    ?'O Google Drive recusou o pedido'+(context?' ('+context+')':'')+' (erro '+res.status+'). Confira a internet e tente de novo; se continuar, toque em "🩺 Testar o Drive agora" nas Preferências.'
+    :driveMessage({code:code});
+  return driveErr(code,message);
+}
+async function getToken(opts){
+  opts=opts||{};
+  assertOwner();
+  var c=cloud();
+  if(!c||!c.getDriveAccessToken)throw driveErr('drive/not-ready','A conexão com o Google ainda está iniciando. Aguarde alguns segundos e tente de novo.');
+  if(!authorizedBefore()&&opts.explain!==false&&!tokenValid()){
+    var ok=await confirmDialog('Conectar ao seu Google Drive?',
+      '<p style="line-height:1.6">Fotos, áudios, PDFs e arquivos grandes ficam numa pasta chamada <b>"Meu Caderno"</b> no seu Drive. '+
+      'Eles contam nos seus 15 GB gratuitos e continuam privados: a nota guarda só a referência, <b>sem link público</b>.</p>'+
+      '<p style="line-height:1.6">O Google vai pedir permissão. O Meu Caderno só enxerga os arquivos que ele mesmo cria. '+
+      'Ao recarregar a página, pode ser preciso tocar de novo para reconectar — é assim de propósito, para a permissão não ficar guardada.</p>');
+    if(!ok)throw driveErr('drive/declined','Acesso ao Google Drive não autorizado. Nada foi enviado.');
+  }
+  var token=await c.getDriveAccessToken({forceConsent:forceConsent});
+  forceConsent=false;
+  markAuthorized();
+  return token;
+}
+async function driveFetch(url,options,opts){
+  opts=opts||{};
+  async function once(){
+    var token=await getToken(opts);
+    var headers=Object.assign({},(options&&options.headers)||{},{Authorization:'Bearer '+token});
+    return fetch(url,Object.assign({},options||{},{headers:headers}));
+  }
+  var res;
+  try{res=await once();}
+  catch(e){
+    if(e&&e.isDriveError)throw e;
+    if(!navigator.onLine)throw driveErr('drive/offline',driveMessage({code:'drive/offline'}));
+    throw driveErr('drive/network','Não foi possível falar com o Google Drive. Confira a internet e tente de novo; nada foi perdido.');
+  }
+  if(res.status===401&&opts.retry!==false){
+    var c=cloud();if(c&&c.clearDriveToken)c.clearDriveToken();
+    res=await once();
+  }
+  return res;
+}
+function confirmDialog(title,bodyHtml){
+  return new Promise(function(resolve){
+    modal(title,bodyHtml,function(){resolve(true);});
+    var cancel=document.getElementById('cancel');
+    var old=cancel.onclick;
+    cancel.onclick=function(){
+      document.getElementById('modal').style.display='none';
+      cancel.onclick=old;resolve(false);
+    };
+  });
+}
+
+/* ---------- pasta "Meu Caderno" no Drive ---------- */
+function folderKey(){var u=cloudUser();return 'meu-caderno-drive-folder-v1:'+(u?u.uid:'');}
+function forgetFolder(){folderId='';folderWarning=null;try{localStorage.removeItem(folderKey());}catch(e){}}
+async function ensureFolder(opts){
+  opts=opts||{};
+  if(folderId)return folderId;
+  try{var saved=localStorage.getItem(folderKey());if(saved){folderId=saved;return saved;}}catch(e){}
+  if(folderPromise)return folderPromise;
+  folderPromise=(async function(){
+    folderWarning=null;
+    function remember(id){folderId=id;try{localStorage.setItem(folderKey(),id);}catch(e){}return id;}
+    var query="name = '"+DRIVE_FOLDER+"' and mimeType = 'application/vnd.google-apps.folder' and trashed = false";
+    var listUrl='https://www.googleapis.com/drive/v3/files?q='+encodeURIComponent(query)+
+      '&spaces=drive&pageSize=10&fields='+encodeURIComponent('files(id,name,createdTime)');
+    try{
+      var res=await driveFetch(listUrl,{method:'GET'},opts);
+      if(res.ok){
+        var list=await res.json().catch(function(){return null;});
+        var f=list&&list.files&&list.files[0];
+        if(f&&f.id)return remember(f.id);
+      }else folderWarning=await apiError(res,'procurando a pasta');
+    }catch(e){
+      folderWarning=e;
+      if(['drive/login','drive/offline','drive/declined','drive/wrong-account'].indexOf(e.code)>=0)return '';
+    }
+    try{
+      var cres=await driveFetch('https://www.googleapis.com/drive/v3/files?fields=id,name',{
+        method:'POST',headers:{'Content-Type':'application/json; charset=UTF-8'},
+        body:JSON.stringify({name:DRIVE_FOLDER,mimeType:'application/vnd.google-apps.folder',
+          appProperties:{meuCaderno:'pasta'}})
+      },opts);
+      if(cres.ok){
+        var created=await cres.json().catch(function(){return null;});
+        if(created&&created.id)return remember(created.id);
+      }else{
+        var ce=await apiError(cres,'criando a pasta');
+        if(!folderWarning||ce.code!=='drive/api')folderWarning=ce;
+      }
+    }catch(e){if(!folderWarning)folderWarning=e;}
+    return ''; /* sem pasta: envio vai para a raiz e o erro final vem traduzido */
+  })();
+  try{return await folderPromise;}finally{folderPromise=null;}
+}
+async function testDrive(){
+  var user=cloudUser();
+  if(!user)return {ok:false,message:'Não conectado: conecte o Google dentro do caderno primeiro (botão Conta e sincronização). O Google nunca fica na tela de entrada.'};
+  try{assertOwner();}catch(e){return {ok:false,message:driveMessage(e)};}
+  try{await getToken({explain:false});}
+  catch(e){return {ok:false,message:'Não conectado ao Drive. '+driveMessage(e)};}
+  var fid=await ensureFolder({explain:false});
+  if(fid){
+    try{
+      var check=await driveFetch('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(fid)+'?fields=id,trashed',{method:'GET'},{explain:false});
+      var meta=check.ok?await check.json().catch(function(){return null;}):null;
+      if(!check.ok||(meta&&meta.trashed)){forgetFolder();fid=await ensureFolder({explain:false});}
+    }catch(e){}
+  }
+  var q="appProperties has { key='meuCaderno' and value='1' } and trashed = false";
+  var url='https://www.googleapis.com/drive/v3/files?q='+encodeURIComponent(q)+
+    '&spaces=drive&pageSize=1&fields='+encodeURIComponent('files(id)');
+  try{
+    var res=await driveFetch(url,{method:'GET'},{explain:false});
+    if(!res.ok)throw await apiError(res,'conferindo os arquivos');
+  }catch(e){
+    return {ok:false,message:'Permissão do Google OK, mas o Drive recusou a conferência. '+driveMessage(e)};
+  }
+  if(fid)return {ok:true,message:'✅ Conectado de verdade: permissão aceita e pasta "Meu Caderno" pronta no seu Drive. Anexos grandes e backups vão para lá, sem link público.'};
+  return {ok:true,message:'✅ Conectado: permissão aceita e o Drive responde. A pasta "Meu Caderno" não foi encontrada nem criada'+
+    (folderWarning?' ('+driveMessage(folderWarning)+')':'')+', então os arquivos vão para a raiz do seu Drive por enquanto.'};
+}
+
+/* ---------- enviar / baixar / apagar / listar ---------- */
+function safeName(name,fallback){
+  var n=String(name||fallback||'arquivo').replace(/[\\/:*?\"<>|\u0000-\u001f]/g,'_').trim();
+  return (n||fallback||'arquivo').slice(0,180);
+}
+async function uploadToDrive(blob,name,type,kind,opts){
+  opts=opts||{};
+  assertOwner();
+  var fid=await ensureFolder(opts);
+  var meta={name:safeName(name),mimeType:type||blob.type||'application/octet-stream',
+    appProperties:{meuCaderno:'1',kind:kind||'arquivo'}};
+  if(opts.appProperties)Object.assign(meta.appProperties,opts.appProperties);
+  if(fid)meta.parents=[fid];
+  var start=await driveFetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id,name,size,mimeType,createdTime',{
+    method:'POST',
+    headers:{'Content-Type':'application/json; charset=UTF-8',
+      'X-Upload-Content-Type':meta.mimeType,'X-Upload-Content-Length':String(blob.size)},
+    body:JSON.stringify(meta)
+  },opts);
+  if(!start.ok)throw await apiError(start,'preparando o envio para o Drive');
+  var session=start.headers.get('Location');
+  if(!session)throw driveErr('drive/api','O Google Drive não abriu o envio. Confira a internet e tente de novo.');
+  var token=await getToken({explain:false});
+  var done=await new Promise(function(resolve,reject){
+    var xhr=new XMLHttpRequest();
+    xhr.open('PUT',session,true);
+    xhr.setRequestHeader('Authorization','Bearer '+token);
+    xhr.setRequestHeader('Content-Type',meta.mimeType);
+    xhr.upload.onprogress=function(ev){
+      if(opts.onProgress&&ev.lengthComputable)opts.onProgress(Math.round(ev.loaded/ev.total*100));
+    };
+    xhr.onload=function(){resolve(xhr);};
+    xhr.onerror=function(){reject(driveErr('drive/network','O envio para o Drive foi interrompido. Confira a internet e tente de novo; a nota não foi alterada.'));};
+    xhr.ontimeout=function(){reject(driveErr('drive/network','O envio para o Drive demorou demais. Confira a internet e tente de novo.'));};
+    xhr.timeout=10*60*1000;
+    xhr.send(blob);
+  });
+  if(done.status<200||done.status>=300){
+    var fake={status:done.status,json:function(){try{return Promise.resolve(JSON.parse(done.responseText));}catch(e){return Promise.resolve(null);}}};
+    throw await apiError(fake,'enviando para o Drive');
+  }
+  var file=null;try{file=JSON.parse(done.responseText);}catch(e){}
+  if(!file||!file.id)throw driveErr('drive/api','O Drive não confirmou o arquivo enviado. Tente de novo; a nota não foi alterada.');
+  return {id:file.id,name:meta.name,size:Number(file.size)||blob.size,
+    type:file.mimeType||meta.mimeType,kind:kind||kindOf(meta.name,meta.mimeType),
+    createdTime:file.createdTime||null};
+}
+function cacheKey(id){return 'https://meu-caderno.local/drive/'+encodeURIComponent(id);}
+async function cachePut(id,blob){
+  if(!id||!blob||blob.size>DRIVE_CACHE_MAX_FILE||!('caches' in window))return;
+  try{
+    var cache=await caches.open(DRIVE_CACHE);
+    await cache.put(cacheKey(id),new Response(blob,{headers:{
+      'Content-Type':blob.type||'application/octet-stream','X-MC-Size':String(blob.size)}}));
+    /* limite total da cópia offline neste aparelho: sai o mais antigo */
+    var keys=await cache.keys(),total=0,sizes=[];
+    for(var i=0;i<keys.length;i++){
+      var r=await cache.match(keys[i]);
+      var sz=r?Number(r.headers.get('X-MC-Size'))||0:0;
+      sizes.push({key:keys[i],size:sz});total+=sz;
+    }
+    for(var j=0;j<sizes.length&&total>DRIVE_CACHE_MAX_TOTAL;j++){
+      if(sizes[j].key.url===cacheKey(id))continue;
+      await cache.delete(sizes[j].key);total-=sizes[j].size;
+    }
+  }catch(e){}
+}
+async function cacheGet(id){
+  if(!id||!('caches' in window))return null;
+  try{
+    var cache=await caches.open(DRIVE_CACHE);
+    var res=await cache.match(cacheKey(id));
+    return res?await res.blob():null;
+  }catch(e){return null;}
+}
+async function cacheDelete(id){
+  try{var cache=await caches.open(DRIVE_CACHE);await cache.delete(cacheKey(id));}catch(e){}
+  var url=objectUrls.get(id);
+  if(url){try{URL.revokeObjectURL(url);}catch(e){}objectUrls.delete(id);}
+  blobPromises.delete(id);
+}
+async function clearOfflineCopies(){
+  objectUrls.forEach(function(u){try{URL.revokeObjectURL(u);}catch(e){}});
+  objectUrls.clear();blobPromises.clear();
+  if('caches' in window){try{await caches.delete(DRIVE_CACHE);}catch(e){}}
+}
+async function downloadFromDrive(id,opts){
+  opts=opts||{};
+  if(!opts.forceNetwork){
+    var cached=await cacheGet(id);
+    if(cached)return cached;
+  }
+  assertOwner();
+  var res=await driveFetch('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(id)+'?alt=media',
+    {method:'GET'},opts);
+  if(!res.ok)throw await apiError(res,'baixando do Drive');
+  var blob=await res.blob();
+  cachePut(id,blob);
+  return blob;
+}
+function getDriveBlob(id,opts){
+  opts=opts||{};
+  if(!opts.forceNetwork&&blobPromises.has(id))return blobPromises.get(id);
+  var p=downloadFromDrive(id,opts);
+  if(!opts.forceNetwork){
+    blobPromises.set(id,p);
+    p.catch(function(){blobPromises.delete(id);});
+  }
+  return p;
+}
+async function driveObjectUrl(id,opts){
+  if(objectUrls.has(id)&&!(opts&&opts.forceNetwork))return objectUrls.get(id);
+  var blob=await getDriveBlob(id,opts);
+  var url=URL.createObjectURL(blob);
+  objectUrls.set(id,url);
+  return url;
+}
+async function deleteFromDrive(id){
+  assertOwner();
+  var res=await driveFetch('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(id),
+    {method:'DELETE'},{explain:false});
+  if(!res.ok&&res.status!==404)throw await apiError(res,'apagando do Drive');
+  await cacheDelete(id);
+  return true;
+}
+async function listDriveFiles(extraQuery){
+  assertOwner();
+  var q="appProperties has { key='meuCaderno' and value='1' } and trashed = false"+(extraQuery?' and '+extraQuery:'');
+  var files=[],pageToken='';
+  do{
+    var url='https://www.googleapis.com/drive/v3/files?q='+encodeURIComponent(q)+
+      '&spaces=drive&pageSize=100&orderBy='+encodeURIComponent('createdTime desc')+
+      '&fields='+encodeURIComponent('nextPageToken,files(id,name,size,mimeType,createdTime,appProperties)')+
+      (pageToken?'&pageToken='+encodeURIComponent(pageToken):'');
+    var res=await driveFetch(url,{method:'GET'},{explain:false});
+    if(!res.ok)throw await apiError(res,'listando os arquivos do Drive');
+    var data=await res.json().catch(function(){return {};});
+    files=files.concat(Array.isArray(data.files)?data.files:[]);
+    pageToken=data.nextPageToken||'';
+  }while(pageToken&&files.length<1000);
+  return files;
+}
+
+/* ---------- cartão do anexo do Drive dentro da nota ---------- */
+function driveCardHtml(ref){
+  var kind=ref.kind||kindOf(ref.name,ref.type);
+  return '<div class="mc-drive-attachment" contenteditable="false" data-drive-id="'+esc(ref.id)+
+    '" data-drive-name="'+esc(ref.name||'arquivo')+'" data-drive-size="'+esc(String(ref.size||0))+
+    '" data-drive-type="'+esc(ref.type||'')+'" data-drive-kind="'+esc(kind)+'">'+
+    '<div class="mc-drive-head"><span>'+iconOf(kind)+'</span>'+
+    '<span class="mc-drive-name">'+esc(ref.name||'arquivo')+'</span>'+
+    '<span class="mc-drive-seal">☁️ No seu Drive</span>'+
+    '<span class="mc-drive-meta">'+esc(fmtB(ref.size))+'</span>'+
+    '<span class="mc-drive-actions">'+
+    '<button type="button" class="primary" data-mc-drive-open>Abrir</button>'+
+    '<button type="button" data-mc-drive-download>Baixar</button>'+
+    '<button type="button" class="danger" data-mc-drive-remove>Remover</button>'+
+    '</span></div>'+
+    '<div class="mc-drive-preview" data-mc-drive-preview></div>'+
+    '<div class="mc-drive-status" data-mc-drive-status></div></div><p><br></p>';
+}
+function refOfCard(card){
+  return {id:card.getAttribute('data-drive-id'),name:card.getAttribute('data-drive-name')||'arquivo',
+    size:Number(card.getAttribute('data-drive-size'))||0,type:card.getAttribute('data-drive-type')||'',
+    kind:card.getAttribute('data-drive-kind')||'arquivo'};
+}
+function setCardStatus(card,msg){
+  var el=card&&card.querySelector('[data-mc-drive-status]');
+  if(el)el.textContent=msg||'';
+}
+async function hydrateCard(card,interactive){
+  var ref=refOfCard(card);
+  var box=card.querySelector('[data-mc-drive-preview]');
+  if(!box||box.dataset.mcLoaded==='1')return;
+  if(['imagem','audio','video'].indexOf(ref.kind)<0){
+    box.innerHTML='';
+    return;
+  }
+  var cached=await cacheGet(ref.id);
+  if(!cached&&!tokenValid()&&!interactive){
+    box.innerHTML='<button type="button" class="mc-drive-load" data-mc-drive-load>'+
+      iconOf(ref.kind)+' Toque para carregar do seu Drive'+
+      '<br><small>Depois de recarregar a página, o Google pode pedir para reconectar. '+
+      'O que já foi aberto neste aparelho abre offline.</small></button>';
+    return;
+  }
+  box.innerHTML='<p class="mc-drive-meta">⏳ Buscando no seu Drive…</p>';
+  try{
+    var url=cached?URL.createObjectURL(cached):await driveObjectUrl(ref.id,{explain:!!interactive});
+    if(cached)objectUrls.set(ref.id,url);
+    box.dataset.mcLoaded='1';
+    if(ref.kind==='imagem')box.innerHTML='<img alt="'+esc(ref.name)+'" data-mc-drive-img>';
+    else if(ref.kind==='audio')box.innerHTML='<audio controls preload="metadata"></audio>';
+    else box.innerHTML='<video controls playsinline preload="metadata"></video>';
+    var media=box.firstElementChild;
+    media.src=url;
+    setCardStatus(card,cached?'Cópia offline deste aparelho. Toque em Abrir para ampliar.':'Guardado no seu Drive, sem link público.');
+  }catch(e){
+    box.dataset.mcLoaded='';
+    box.innerHTML='<button type="button" class="mc-drive-load" data-mc-drive-load>🔄 Tentar carregar de novo</button>';
+    setCardStatus(card,'⚠️ '+driveMessage(e));
+  }
+}
+function hydrateEditor(){
+  var content=document.getElementById('content');
+  if(!content)return;
+  qa('.mc-drive-attachment',content).forEach(function(card){hydrateCard(card,false);});
+}
+
+/* ---------- leitor embutido: PDF, imagem, vídeo, áudio, texto ---------- */
+var readerState=null;
+function readerEl(){
+  var r=document.getElementById('mcReader');
+  if(r)return r;
+  r=document.createElement('div');r.id='mcReader';
+  r.setAttribute('role','dialog');r.setAttribute('aria-modal','true');r.setAttribute('aria-label','Leitor de anexo');
+  r.innerHTML='<div id="mcReaderHead"><span id="mcReaderTitle"></span>'+
+    '<span id="mcReaderStatus" class="mc-drive-meta"></span>'+
+    '<button type="button" class="mc-reader-btn" id="mcReaderZoomOut" title="Diminuir">−</button>'+
+    '<span id="mcReaderZoomLabel" class="mc-drive-meta">100%</span>'+
+    '<button type="button" class="mc-reader-btn" id="mcReaderZoomIn" title="Aumentar">+</button>'+
+    '<button type="button" class="mc-reader-btn" id="mcReaderDownload">⬇ Baixar</button>'+
+    '<button type="button" class="mc-reader-btn primary" id="mcReaderClose">Fechar</button></div>'+
+    '<div id="mcReaderBody"></div>';
+  document.body.appendChild(r);
+  document.getElementById('mcReaderClose').onclick=closeReader;
+  r.addEventListener('click',function(e){if(e.target===r)closeReader();});
+  return r;
+}
+function closeReader(){
+  var st=readerState;readerState=null;
+  if(st){
+    st.closed=true;
+    if(st.observer){try{st.observer.disconnect();}catch(e){}}
+    if(st.loadingTask){try{st.loadingTask.destroy();}catch(e){}}
+    if(st.pdf){try{st.pdf.destroy();}catch(e){}}
+    if(st.objectUrl){try{URL.revokeObjectURL(st.objectUrl);}catch(e){}}
+  }
+  var r=document.getElementById('mcReader');
+  if(r){r.classList.remove('open');var b=document.getElementById('mcReaderBody');if(b)b.innerHTML='';}
+}
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&readerState)closeReader();
+});
+window.addEventListener('mc-locking',function(){closeReader();clearOfflineCopies();});
+function downloadBlob(name,blob){
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');a.href=url;a.download=name||'arquivo';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},2000);
+}
+function dataUrlToBlob(dataUrl){
+  var comma=dataUrl.indexOf(',');
+  var head=dataUrl.slice(0,comma),body=dataUrl.slice(comma+1);
+  var type=(head.match(/data:([^;,]+)/)||[])[1]||'application/octet-stream';
+  if(/;base64/i.test(head)){
+    var bin=atob(body),bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    return new Blob([bytes],{type:type});
+  }
+  return new Blob([decodeURIComponent(body)],{type:type});
+}
+var pdfJsPromise=null;
+function loadPdfJsReader(){
+  if(pdfJsPromise)return pdfJsPromise;
+  var base='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.2.67/legacy/build/';
+  var attempt=(async function(){
+    var lib=await import(base+'pdf.min.mjs');
+    try{
+      var res=await fetch(base+'pdf.worker.min.mjs');
+      if(!res.ok)throw new Error('worker '+res.status);
+      var code=await res.text();
+      lib.GlobalWorkerOptions.workerPort=new Worker(
+        URL.createObjectURL(new Blob([code],{type:'text/javascript'})),{type:'module'});
+    }catch(e){lib.GlobalWorkerOptions.workerSrc=base+'pdf.worker.min.mjs';}
+    return lib;
+  })();
+  pdfJsPromise=Promise.race([attempt,new Promise(function(_,reject){
+    setTimeout(function(){reject(driveErr('pdfjs/timeout','O leitor de PDF demorou demais para carregar.'));},30000);
+  })]);
+  pdfJsPromise.catch(function(){pdfJsPromise=null;});
+  return pdfJsPromise;
+}
+function readerErrorText(e){
+  if(e&&e.code==='pdfjs/timeout')return 'Não foi possível carregar o leitor de PDF. Na primeira vez ele precisa de internet; depois fica guardado no aparelho e abre offline.';
+  if(e&&e.name==='PasswordException')return 'Este PDF é protegido por senha e a senha não foi aceita.';
+  if(e&&e.name==='InvalidPDFException')return 'Este arquivo não parece ser um PDF válido, ou está danificado.';
+  return driveMessage(e);
+}
+/* loadBlob(retry) devolve o arquivo (Drive ou embutido). */
+function openReader(name,type,loadBlob){
+  closeReader();
+  var kind=kindOf(name,type);
+  var st={name:name||'arquivo',type:type||'',kind:kind,blob:null,objectUrl:'',
+    zoom:1,closed:false,pages:[],pdf:null,loadingTask:null,observer:null,passwordCancelled:false};
+  readerState=st;
+  var r=readerEl();
+  document.getElementById('mcReaderTitle').textContent=iconOf(kind)+' '+st.name;
+  var status=document.getElementById('mcReaderStatus');
+  var body=document.getElementById('mcReaderBody');
+  var zoomLabel=document.getElementById('mcReaderZoomLabel');
+  var dl=document.getElementById('mcReaderDownload');
+  dl.disabled=true;
+  dl.onclick=function(){if(st.blob)downloadBlob(st.name,st.blob);};
+  function setZoom(z){
+    st.zoom=Math.min(4,Math.max(0.5,Math.round(z*100)/100));
+    zoomLabel.textContent=Math.round(st.zoom*100)+'%';
+    if(st.kind==='pdf'){
+      st.pages.forEach(function(pg){
+        pg.el.style.width=(st.zoom*100)+'%';
+        if(pg.rendered){pg.rendered=false;pg.el.innerHTML='Página '+pg.num+'…';}
+      });
+      st.pages.forEach(function(pg){if(pg.visible)renderPdfPage(st,pg);});
+    }else if(st.kind==='imagem'){
+      var img=body.querySelector('img');
+      if(img){
+        img.style.transform='scale('+st.zoom+')';
+        img.style.transformOrigin='top center';
+        img.style.cursor=st.zoom>1?'zoom-out':'zoom-in';
+      }
+    }
+  }
+  document.getElementById('mcReaderZoomIn').onclick=function(){setZoom(st.zoom+0.25);};
+  document.getElementById('mcReaderZoomOut').onclick=function(){setZoom(st.zoom-0.25);};
+  zoomLabel.textContent='100%';
+  status.textContent='Abrindo…';
+  body.innerHTML='<div class="mc-reader-msg"><p>⏳ Buscando o arquivo…</p></div>';
+  r.classList.add('open');
+
+  function showError(err,retryFn){
+    if(st.closed)return;
+    status.textContent='Não abriu';
+    body.innerHTML='';
+    var box=document.createElement('div');box.className='mc-reader-msg';
+    var p=document.createElement('p');p.textContent='⚠️ '+readerErrorText(err);box.appendChild(p);
+    if(retryFn){
+      var retry=document.createElement('button');
+      retry.type='button';retry.className='mc-reader-btn primary';
+      retry.textContent='🔄 Reconectar e tentar de novo';
+      retry.onclick=function(){run(true);};
+      box.appendChild(retry);
+    }
+    if(st.blob){
+      var d=document.createElement('button');
+      d.type='button';d.className='mc-reader-btn';d.textContent='⬇ Baixar o arquivo';
+      d.onclick=function(){downloadBlob(st.name,st.blob);};
+      box.appendChild(d);
+    }
+    body.appendChild(box);
+  }
+  function askPdfPassword(){
+    return new Promise(function(resolve){
+      body.innerHTML='';
+      var box=document.createElement('div');box.className='mc-reader-msg';
+      box.innerHTML='<p>🔒 Este PDF é protegido por senha. Digite a senha para abrir aqui:</p>';
+      var input=document.createElement('input');
+      input.type='password';input.setAttribute('aria-label','Senha do PDF');
+      input.style.cssText='display:block;width:100%;max-width:360px;margin:10px auto;padding:12px;border-radius:8px';
+      var ok=document.createElement('button');
+      ok.type='button';ok.className='mc-reader-btn primary';ok.textContent='Abrir com a senha';
+      var cancel=document.createElement('button');
+      cancel.type='button';cancel.className='mc-reader-btn';cancel.textContent='Cancelar';
+      ok.onclick=function(){resolve(input.value);};
+      cancel.onclick=function(){resolve(null);};
+      input.addEventListener('keydown',function(e){if(e.key==='Enter')resolve(input.value);});
+      box.appendChild(input);box.appendChild(ok);box.appendChild(cancel);
+      body.appendChild(box);
+      setTimeout(function(){input.focus();},60);
+    });
+  }
+  async function renderPdf(st2,blob){
+    var lib;
+    try{lib=await loadPdfJsReader();}
+    catch(e){throw driveErr('pdfjs/timeout','Não foi possível carregar o leitor de PDF.');}
+    if(st.closed)return;
+    var data=new Uint8Array(await blob.arrayBuffer());
+    var task=lib.getDocument({data:data,
+      cMapUrl:'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.2.67/cmaps/',cMapPacked:true,
+      standardFontDataUrl:'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.2.67/standard_fonts/',
+      isEvalSupported:false});
+    st.loadingTask=task;
+    task.onPassword=async function(updatePassword){
+      var pw=await askPdfPassword();
+      if(pw)updatePassword(pw);
+      else{st.passwordCancelled=true;try{task.destroy();}catch(e){}}
+    };
+    var pdf=await task.promise;
+    if(st.closed){try{pdf.destroy();}catch(e){}return;}
+    st.pdf=pdf;
+    status.textContent=pdf.numPages+(pdf.numPages===1?' página':' páginas');
+    body.innerHTML='';
+    var pagesBox=document.createElement('div');pagesBox.className='mc-reader-pages';
+    body.appendChild(pagesBox);
+    st.pages=[];
+    for(var num=1;num<=pdf.numPages;num++){
+      var el=document.createElement('div');
+      el.className='mc-reader-page';el.style.width=(st.zoom*100)+'%';
+      el.style.maxWidth='100%';el.textContent='Página '+num+'…';
+      pagesBox.appendChild(el);
+      st.pages.push({num:num,el:el,rendered:false,rendering:false,visible:false});
+    }
+    body.onscroll=function(){
+      if(!st.pdf)return;
+      var top=body.getBoundingClientRect().top,current=1;
+      st.pages.forEach(function(pg){
+        if(pg.el.getBoundingClientRect().top<=top+90)current=pg.num;
+      });
+      status.textContent='Página '+current+' de '+st.pdf.numPages;
+    };
+    if('IntersectionObserver' in window){
+      st.observer=new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          var pg=st.pages.find(function(p){return p.el===entry.target;});
+          if(!pg)return;
+          pg.visible=entry.isIntersecting;
+          if(entry.isIntersecting)renderPdfPage(st,pg);
+          else if(pg.rendered&&pdf.numPages>12){pg.rendered=false;pg.el.innerHTML='Página '+pg.num+'…';}
+        });
+      },{root:body,rootMargin:'500px 0px'});
+      st.pages.forEach(function(pg){st.observer.observe(pg.el);});
+    }else{
+      st.pages.forEach(function(pg){pg.visible=true;renderPdfPage(st,pg);});
+    }
+    if(st.pages[0]){st.pages[0].visible=true;renderPdfPage(st,st.pages[0]);}
+  }
+  async function renderPdfPage(st2,pg){
+    if(!st.pdf||pg.rendered||pg.rendering||st.closed)return;
+    pg.rendering=true;
+    try{
+      var page=await st.pdf.getPage(pg.num);
+      if(st.closed)return;
+      var base=page.getViewport({scale:1});
+      pg.el.style.aspectRatio=base.width+' / '+base.height;
+      var cssWidth=Math.max(280,pg.el.clientWidth||360);
+      var dpr=Math.min(2,window.devicePixelRatio||1);
+      var scale=Math.min((cssWidth/base.width)*dpr,2200/base.width);
+      var viewport=page.getViewport({scale:scale});
+      var canvas=document.createElement('canvas');
+      canvas.width=Math.floor(viewport.width);canvas.height=Math.floor(viewport.height);
+      canvas.setAttribute('role','img');
+      canvas.setAttribute('aria-label','Página '+pg.num+' do PDF');
+      await page.render({canvasContext:canvas.getContext('2d'),viewport:viewport}).promise;
+      if(st.closed)return;
+      pg.el.innerHTML='';pg.el.appendChild(canvas);pg.rendered=true;
+    }catch(e){
+      if(!st.closed)pg.el.textContent='⚠️ Não foi possível desenhar a página '+pg.num+'. Use Baixar para ver o arquivo.';
+    }finally{pg.rendering=false;}
+  }
+  function renderText(blob){
+    return blob.text().then(function(text){
+      if(st.closed)return;
+      status.textContent=fmtB(blob.size);
+      var box=document.createElement('div');box.className='mc-reader-text';
+      if(/\.md$|\.markdown$/i.test(st.name)||/markdown/i.test(st.type)){
+        box.innerHTML=mdToHtmlSafe(text);
+      }else{
+        var pre=document.createElement('pre');pre.textContent=text;box.appendChild(pre);
+      }
+      body.innerHTML='';body.appendChild(box);
+    });
+  }
+  function mdToHtmlSafe(text){
+    var lines=String(text||'').split(/\r?\n/),out=[],inList=false,inCode=false;
+    function inline(s){
+      return esc(s)
+        .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
+        .replace(/\*([^*]+)\*/g,'<em>$1</em>')
+        .replace(/`([^`]+)`/g,'<code>$1</code>');
+    }
+    lines.forEach(function(line){
+      if(/^```/.test(line)){out.push(inCode?'</pre>':'<pre>');inCode=!inCode;return;}
+      if(inCode){out.push(esc(line));return;}
+      var h=line.match(/^(#{1,6})\s+(.*)$/);
+      if(h){if(inList){out.push('</ul>');inList=false;}out.push('<h'+h[1].length+'>'+inline(h[2])+'</h'+h[1].length+'>');return;}
+      var li=line.match(/^\s*[-*]\s+(.*)$/);
+      if(li){if(!inList){out.push('<ul>');inList=true;}out.push('<li>'+inline(li[1])+'</li>');return;}
+      if(inList){out.push('</ul>');inList=false;}
+      if(line.trim())out.push('<p>'+inline(line)+'</p>');
+    });
+    if(inList)out.push('</ul>');
+    if(inCode)out.push('</pre>');
+    return out.join('\n');
+  }
+  async function run(retry){
+    status.textContent='Abrindo…';
+    body.innerHTML='<div class="mc-reader-msg"><p>⏳ Buscando o arquivo…</p></div>';
+    try{
+      if(!st.blob||retry){
+        st.blob=await loadBlob(!!retry);
+        if(st.closed)return;
+        dl.disabled=false;
+      }
+      var blob=st.blob;
+      if(st.kind==='pdf'){await renderPdf(st,blob);return;}
+      if(st.closed)return;
+      status.textContent=fmtB(blob.size);
+      if(st.kind==='imagem'){
+        st.objectUrl=URL.createObjectURL(blob);
+        body.innerHTML='<div class="mc-reader-imgwrap"><img alt="'+esc(st.name)+'"></div>'+
+          '<p class="mc-drive-meta" style="text-align:center">Toque na imagem ou nos botões − e + para ampliar.</p>';
+        var img=body.querySelector('img');img.src=st.objectUrl;
+        img.onclick=function(){setZoom(st.zoom>1?1:2);};
+        return;
+      }
+      if(st.kind==='video'||st.kind==='audio'){
+        st.objectUrl=URL.createObjectURL(blob);
+        body.innerHTML='';
+        var media=document.createElement(st.kind==='video'?'video':'audio');
+        media.className='mc-reader-media';media.controls=true;media.playsInline=true;
+        media.src=st.objectUrl;
+        body.appendChild(media);
+        return;
+      }
+      if(st.kind==='texto'){await renderText(blob);return;}
+      body.innerHTML='';
+      var card=document.createElement('div');card.className='mc-reader-card';
+      card.innerHTML='<div class="big">'+iconOf(st.kind)+'</div><h3>'+esc(st.name)+'</h3>'+
+        '<p class="mc-drive-meta">'+esc(fmtB(blob.size))+(st.type?' · '+esc(st.type):'')+'</p>'+
+        '<p>Este tipo de arquivo não tem prévia dentro do Meu Caderno. Baixe para abrir no aplicativo dele.</p>';
+      var d=document.createElement('button');
+      d.type='button';d.className='mc-reader-btn primary';d.textContent='⬇ Baixar '+st.name;
+      d.onclick=function(){downloadBlob(st.name,blob);};
+      card.appendChild(d);
+      body.appendChild(card);
+    }catch(e){
+      if(!st.closed)showError(st.passwordCancelled?driveErr('pdf/password-cancelled','Você cancelou a senha, então o PDF não abriu. Toque em tentar de novo quando quiser digitar a senha.'):e,true);
+      st.passwordCancelled=false;
+    }
+  }
+  run(false);
+}
+function openDriveReader(ref){
+  openReader(ref.name,ref.type,async function(retry){
+    if(retry){
+      await getToken({explain:false});
+      return getDriveBlob(ref.id,{forceNetwork:true,explain:false});
+    }
+    return getDriveBlob(ref.id,{explain:true});
+  });
+}
+function openEmbeddedReader(name,type,dataUrl){
+  var blob;
+  try{blob=dataUrlToBlob(dataUrl);}
+  catch(e){toast('⚠️ Este anexo embutido está danificado e não dá para abrir. O restante da nota continua normal.',9000);return;}
+  openReader(name,type||blob.type,async function(){return blob;});
+}
+
+/* ---------- anexar: pequeno embutido, grande no Drive ---------- */
+function dbSize(){try{return new Blob([JSON.stringify(db)]).size;}catch(e){return JSON.stringify(db).length;}}
+function readDataUrl(file){
+  return new Promise(function(resolve,reject){
+    var r=new FileReader();r.onload=function(){resolve(r.result);};r.onerror=reject;r.readAsDataURL(file);
+  });
+}
+async function shrinkImageFile(file){
+  try{
+    var bmp=await createImageBitmap(file);
+    var max=1600,scale=Math.min(1,max/Math.max(bmp.width,bmp.height));
+    if(scale>=1&&file.size<600000)return null;
+    var canvas=document.createElement('canvas');
+    canvas.width=Math.round(bmp.width*scale);canvas.height=Math.round(bmp.height*scale);
+    canvas.getContext('2d').drawImage(bmp,0,0,canvas.width,canvas.height);
+    var blob=await new Promise(function(res){canvas.toBlob(res,'image/jpeg',0.85);});
+    return blob;
+  }catch(e){return null;}
+}
+function insertHtml(html){
+  var content=document.getElementById('content');
+  if(content)content.focus();
+  document.execCommand('insertHTML',false,html);
+  save();
+  setTimeout(hydrateEditor,60);
+}
+function embedFile(file,blob){
+  var kind=kindOf(file.name,file.type);
+  return readDataUrl(blob).then(function(data){
+    if(kind==='imagem'){
+      document.execCommand('insertImage',false,data);save();
+    }else if(kind==='pdf'){
+      var safe=esc(file.name);
+      insertHtml('<div class="pdf-attachment" contenteditable="false"><div class="pdf-attachment-head"><span>📕 '+safe+
+        '</span><span class="pdf-meta">'+esc(fmtB(file.size))+'</span><span class="pdf-actions">'+
+        '<button type="button" class="pdf-open" data-pdf="'+data+'" data-pdf-name="'+safe+'">Abrir leitor</button>'+
+        '<button type="button" class="pdf-secondary pdf-download" data-pdf-ref="1" data-pdf-name="'+safe+'">Baixar</button>'+
+        '<button type="button" class="pdf-secondary pdf-toggle">Recolher</button>'+
+        '<button type="button" class="pdf-danger pdf-remove">Remover</button></span></div>'+
+        '<iframe title="'+safe+'" data-pdf-lazy="1"></iframe></div><p><br></p>');
+    }else if(kind==='audio'){
+      insertHtml('<div class="audio-note-card" contenteditable="false"><strong>🎙 '+esc(file.name)+
+        '</strong><audio controls src="'+data+'" style="display:block;width:100%;margin:8px 0"></audio></div><p><br></p>');
+    }else if(kind==='video'){
+      insertHtml('<p><video controls playsinline src="'+data+'" style="max-width:100%"></video></p><p><br></p>');
+    }else{
+      insertHtml('<p><a download="'+esc(file.name)+'" href="'+data+'">📎 '+esc(file.name)+'</a></p>');
+    }
+  });
+}
+function embedFits(file){
+  return dbSize()+Math.round(file.size*1.37)<=23*1024*1024&&file.size<=5*1024*1024;
+}
+async function attachFile(file,opts){
+  opts=opts||{};
+  var note=current();
+  if(!note){toast('Abra uma nota primeiro para anexar.');return;}
+  var kind=kindOf(file.name,file.type);
+  var blob=file,name=file.name||'arquivo';
+  if(kind==='imagem'&&!opts.noShrink){
+    var shrunk=await shrinkImageFile(file);
+    if(shrunk&&shrunk.size<file.size){
+      blob=shrunk;
+      if(!/\.jpe?g$/i.test(name))name=name.replace(/\.[^.]+$/,'')+'.jpg';
+    }
+  }
+  if(blob.size<=EMBED_LIMIT&&!opts.forceDrive){
+    await embedFile({name:name,type:blob.type||file.type,size:blob.size},blob);
+    toast(iconOf(kind)+' Anexo guardado dentro da nota.');
+    return;
+  }
+  /* Grande: caminho principal é o Drive, com aviso claro antes. */
+  var secret=!!(note.secret&&note.secret.data);
+  var connected=!!cloudUser();
+  var body='<p style="line-height:1.6">Este arquivo tem <b>'+esc(fmtB(blob.size))+'</b>. '+
+    'O caminho certo é guardar na pasta <b>"Meu Caderno"</b> do seu Google Drive: a nota guarda só a referência, '+
+    'sem link público, e não pesa na sincronização.</p>';
+  if(secret){
+    body+='<p style="line-height:1.6">⚠️ Esta nota tem senha: o nome original <b>não</b> vai para o Drive (lá ele fica com nome genérico) '+
+      'e nada aparece na lista nem na busca. Mas o arquivo em si vai para o Drive como ele é, protegido pela sua conta Google — '+
+      'não pela senha da nota. Quem abrir seu Drive vê o arquivo.</p>';
+  }
+  if(!connected){
+    body+='<p style="line-height:1.6">Você ainda não conectou o Google dentro do caderno. '+
+      'Conecte em <b>Conta e sincronização</b> e tente de novo'+
+      (embedFits(blob)?', ou guarde dentro da nota mesmo assim (ela fica pesada).':'. Este arquivo é grande demais para guardar dentro da nota.')+'</p>';
+  }
+  var choice=await new Promise(function(resolve){
+    modal('Arquivo grande — guardar no seu Drive?',body,function(){resolve('drive');});
+    var ok=document.getElementById('ok'),cancel=document.getElementById('cancel');
+    ok.textContent=connected?'☁️ Guardar no meu Drive':'Entendi';
+    ok.style.display='';
+    var oldCancel=cancel.onclick;
+    cancel.textContent='Cancelar';
+    cancel.onclick=function(){
+      document.getElementById('modal').style.display='none';
+      ok.textContent='Confirmar';cancel.onclick=oldCancel;resolve(null);
+    };
+    if(connected&&embedFits(blob)){
+      var alt=document.createElement('button');
+      alt.type='button';alt.textContent='Guardar dentro da nota mesmo assim';
+      alt.style.cssText='margin:10px 6px 0 0;padding:9px 13px;border-radius:8px;cursor:pointer';
+      alt.onclick=function(){
+        document.getElementById('modal').style.display='none';
+        ok.textContent='Confirmar';cancel.onclick=oldCancel;resolve('embed');
+      };
+      document.getElementById('mbody').appendChild(alt);
+    }
+    var origOk=ok.onclick;
+    ok.onclick=function(){
+      document.getElementById('modal').style.display='none';
+      ok.textContent='Confirmar';ok.onclick=origOk;cancel.onclick=oldCancel;
+      resolve(connected?'drive':null);
+    };
+  });
+  if(!choice){toast('Arquivo não anexado. Sua nota continua como estava.');return;}
+  if(choice==='embed'){
+    await embedFile({name:name,type:blob.type||file.type,size:blob.size},blob);
+    toast('Anexo guardado dentro da nota. Se o caderno ficar pesado, mova para o Drive nas Preferências.',9000);
+    return;
+  }
+  var driveName=secret?('anexo-'+Date.now()+'.'+(name.split('.').pop()||'bin')):name;
+  try{
+    toast('☁️ Guardando no seu Drive…',60000);
+    var ref=await uploadToDrive(blob,driveName,blob.type||file.type,kind,{
+      onProgress:function(pct){toast('☁️ Guardando no seu Drive… '+pct+'%',60000);}
+    });
+    ref.name=name; /* nome original só na nota (cifrado, se ela tiver senha) */
+    cachePut(ref.id,blob);
+    insertHtml(driveCardHtml(ref));
+    toast('☁️ Guardado no seu Google Drive e inserido na nota, sem link público. ✓',8000);
+  }catch(e){
+    var msg=driveMessage(e);
+    if(embedFits(blob)){
+      var goEmbed=await confirmDialog('Não deu para guardar no Drive',
+        '<p style="line-height:1.6">⚠️ '+esc(msg)+'</p>'+
+        '<p style="line-height:1.6">Quer guardar dentro da nota mesmo assim? Ela fica mais pesada, mas o arquivo não se perde.</p>');
+      if(goEmbed){
+        await embedFile({name:name,type:blob.type||file.type,size:blob.size},blob);
+        toast('Anexo guardado dentro da nota. Depois, mova para o Drive nas Preferências.',9000);
+        return;
+      }
+    }else{
+      await confirmDialog('Não deu para guardar no Drive',
+        '<p style="line-height:1.6">⚠️ '+esc(msg)+'</p>'+
+        '<p style="line-height:1.6">O arquivo <b>não</b> foi anexado e sua nota está intacta. Resolva o passo acima e tente de novo.</p>');
+    }
+    toast('Arquivo não anexado. Sua nota continua como estava.',8000);
+  }
+}
+var fileInput=document.getElementById('file');
+if(fileInput){
+  fileInput.onchange=function(e){
+    var f=e.target.files&&e.target.files[0];e.target.value='';
+    if(f)attachFile(f).catch(function(err){toast('⚠️ '+driveMessage(err),10000);});
+  };
+}
+/* Áudio gravado: grande vai para o Drive, pequeno fica na nota. */
+var audioInsert=document.getElementById('audioInsert');
+if(audioInsert){
+  audioInsert.onclick=async function(){
+    var preview=document.getElementById('audioPreview');
+    var status=document.getElementById('audioStatus');
+    var transcript=document.getElementById('audioTranscript');
+    if(!preview||!preview.src){if(status)status.textContent='Faça uma gravação primeiro.';return;}
+    try{
+      var blob=await (await fetch(preview.src)).blob();
+      var ext=(blob.type||'').indexOf('mp4')>=0?'m4a':(blob.type||'').indexOf('ogg')>=0?'ogg':'webm';
+      var file=new File([blob],'gravacao-'+new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')+'.'+ext,{type:blob.type||'audio/webm'});
+      var text=transcript?transcript.value.trim():'';
+      document.getElementById('audioNoteModal').style.display='none';
+      if(file.size<=EMBED_LIMIT){
+        var data=await readDataUrl(file);
+        insertHtml('<div class="audio-note-card" contenteditable="false"><strong>🎙 Gravação de áudio</strong>'+
+          '<audio controls src="'+data+'" style="display:block;width:100%;margin:8px 0"></audio>'+
+          (text?'<p><strong>Transcrição:</strong><br>'+esc(text).replace(/\n/g,'<br>')+'</p>':'<p><em>Sem transcrição.</em></p>')+
+          '</div><p><br></p>');
+        toast('Áudio e transcrição inseridos na nota. 🎙');
+      }else{
+        await attachFile(file,{noShrink:true});
+        if(text)insertHtml('<p><strong>Transcrição:</strong><br>'+esc(text).replace(/\n/g,'<br>')+'</p>');
+      }
+    }catch(err){
+      if(status)status.textContent='Não foi possível inserir o áudio: '+driveMessage(err);
+      toast('⚠️ '+driveMessage(err),9000);
+    }
+  };
+}
+
+/* ---------- salvar nunca grava prévia temporária do Drive ---------- */
+var origSaveDrive=save;
+save=function(){
+  var content=document.getElementById('content');
+  var detached=[];
+  if(content){
+    qa('[data-mc-drive-preview]',content).forEach(function(box){
+      if(box.firstChild){
+        detached.push({box:box,nodes:Array.prototype.slice.call(box.childNodes),loaded:box.dataset.mcLoaded});
+        box.innerHTML='';box.dataset.mcLoaded='';
+      }
+    });
+  }
+  try{return origSaveDrive.apply(this,arguments);}
+  finally{
+    detached.forEach(function(d){
+      d.nodes.forEach(function(n){d.box.appendChild(n);});
+      d.box.dataset.mcLoaded=d.loaded||'';
+    });
+  }
+};
+var origOpenDrive=open;
+open=function(key){
+  var r=origOpenDrive.apply(this,arguments);
+  setTimeout(hydrateEditor,80);
+  return r;
+};
+
+/* ---------- tocar num anexo abre o leitor embutido ---------- */
+document.addEventListener('click',function(e){
+  var content=document.getElementById('content');
+  var loadBtn=e.target.closest&&e.target.closest('[data-mc-drive-load]');
+  if(loadBtn){
+    e.preventDefault();e.stopPropagation();
+    var card0=loadBtn.closest('.mc-drive-attachment');
+    if(card0)hydrateCard(card0,true);
+    return;
+  }
+  var driveBtn=e.target.closest&&e.target.closest('[data-mc-drive-open],[data-mc-drive-download],[data-mc-drive-remove]');
+  if(driveBtn){
+    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+    var card=driveBtn.closest('.mc-drive-attachment');
+    if(!card)return;
+    var ref=refOfCard(card);
+    if(driveBtn.hasAttribute('data-mc-drive-open'))openDriveReader(ref);
+    else if(driveBtn.hasAttribute('data-mc-drive-download')){
+      toast('⬇ Baixando do seu Drive…',30000);
+      getDriveBlob(ref.id,{explain:true})
+        .then(function(blob){downloadBlob(ref.name,blob);toast('Baixado: '+ref.name+' ✓');})
+        .catch(function(err){toast('⚠️ '+driveMessage(err),10000);});
+    }else{
+      (async function(){
+        var okGo=await confirmDialog('Remover anexo',
+          '<p style="line-height:1.6">Remover <b>'+esc(ref.name)+'</b> desta nota e apagar o arquivo da pasta "Meu Caderno" do seu Drive?</p>'+
+          '<p class="backup-meta">Se outra nota usar o mesmo arquivo, ele fica no Drive.</p>');
+        if(!okGo)return;
+        var note=current();
+        var others=(db.notes||[]).filter(function(n){return !note||n.id!==note.id;})
+          .some(function(n){return String(n.html||'').indexOf('data-drive-id="'+ref.id+'"')>=0;});
+        try{
+          if(!others)await deleteFromDrive(ref.id);
+          card.remove();save();
+          toast(others?'Anexo removido desta nota. O arquivo ficou no Drive porque outra nota usa ele.':'Anexo removido da nota e apagado do seu Drive. ✓',8000);
+        }catch(err){
+          toast('⚠️ Não apaguei o anexo: '+driveMessage(err),10000);
+        }
+      })();
+    }
+    return;
+  }
+  if(!content||!content.contains(e.target))return;
+  var pdfOpen=e.target.closest&&e.target.closest('.pdf-open');
+  if(pdfOpen){
+    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+    openEmbeddedReader(pdfOpen.getAttribute('data-pdf-name')||'documento.pdf','application/pdf',pdfOpen.getAttribute('data-pdf'));
+    return;
+  }
+  var pdfDl=e.target.closest&&e.target.closest('.pdf-download');
+  if(pdfDl){
+    var card2=pdfDl.closest('.pdf-attachment');
+    var openBtn=card2&&card2.querySelector('.pdf-open');
+    var data=openBtn&&openBtn.getAttribute('data-pdf');
+    if(data){
+      e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+      try{downloadBlob(pdfDl.getAttribute('data-pdf-name')||'documento.pdf',dataUrlToBlob(data));}
+      catch(err){toast('⚠️ Este PDF embutido está danificado.',9000);}
+    }
+    return;
+  }
+  var img=e.target.closest&&e.target.closest('#content img');
+  if(img&&img.getAttribute('src')){
+    var src=img.getAttribute('src');
+    if(src.indexOf('data:')===0){
+      e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+      openEmbeddedReader(img.getAttribute('alt')||'foto.jpg','image/jpeg',src);
+    }
+    return;
+  }
+  var link=e.target.closest&&e.target.closest('#content a[href^="data:"]');
+  if(link){
+    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+    openEmbeddedReader(link.getAttribute('download')||(link.textContent||'arquivo').replace(/^📎\s*/,'').trim(),
+      '',link.getAttribute('href'));
+  }
+},true);
+
+/* ---------- backup completo no Drive (rotativo, últimas 5) ---------- */
+function stable(v){
+  if(Array.isArray(v))return v.map(stable);
+  if(v&&typeof v==='object'){var o={};Object.keys(v).sort().forEach(function(k){o[k]=stable(v[k]);});return o;}
+  return v;
+}
+async function sha256Text(text){
+  var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0');}).join('');
+}
+async function makeDriveBackupPayload(){
+  if(window.__mcSecret&&window.__mcSecret.flushAll){
+    try{await window.__mcSecret.flushAll();}catch(e){}
+  }
+  try{save();}catch(e){}
+  var data=JSON.parse(JSON.stringify(db));
+  var checksum=await sha256Text(JSON.stringify(stable(data)));
+  return {app:'Meu Caderno',backupVersion:3,exportedAt:new Date().toISOString(),checksum:checksum,data:data};
+}
+function b64ToBytes(s){
+  var bin=atob(s),b=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);
+  return b;
+}
+async function openDriveBackupPayload(parsed,password){
+  if(parsed&&parsed.encrypted){
+    if(!password)throw driveErr('backup/password','Este backup está protegido com senha.');
+    var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);
+    var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64ToBytes(parsed.salt),iterations:210000,hash:'SHA-256'},
+      base,{name:'AES-GCM',length:256},false,['decrypt']);
+    var plain;
+    try{plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64ToBytes(parsed.iv)},key,b64ToBytes(parsed.data));}
+    catch(e){throw driveErr('backup/password','Senha do backup incorreta. Confira e tente de novo.');}
+    parsed=JSON.parse(new TextDecoder().decode(plain));
+  }
+  var data=parsed&&parsed.data?parsed.data:parsed;
+  if(!data||!Array.isArray(data.notes))throw driveErr('backup/invalid','O arquivo não parece ser um backup válido do Meu Caderno.');
+  if(!Array.isArray(data.books))data.books=['Meu Caderno'];
+  if(!Array.isArray(data.activity))data.activity=[];
+  var integrity='sem selo (backup antigo)';
+  if(parsed&&parsed.checksum){
+    var calc=await sha256Text(JSON.stringify(stable(data)));
+    integrity=calc===parsed.checksum?'✓ selo de integridade confere':'⚠️ selo NÃO confere — arquivo pode estar danificado ou alterado';
+  }
+  return {payload:parsed,data:data,integrity:integrity};
+}
+function backupCountsText(data){
+  return (data.notes||[]).length+' notas · '+(data.books||[]).length+' cadernos · '+
+    (data.tasks||[]).length+' tarefas · '+(data.templates||[]).length+' modelos · '+
+    (data.smartFolders||[]).length+' pastas inteligentes';
+}
+function activeNotesCount(data){
+  return (data.notes||[]).filter(function(n){return !n.deleted;}).length;
+}
+async function listDriveBackups(){
+  var files=await listDriveFiles("appProperties has { key='kind' and value='backup' }");
+  return files.sort(function(a,b){return String(b.createdTime||'').localeCompare(String(a.createdTime||''));});
+}
+async function pruneDriveBackups(keep){
+  var files=await listDriveBackups();
+  var old=files.slice(keep||5),removed=0,failed=0;
+  for(var i=0;i<old.length;i++){
+    try{await deleteFromDrive(old[i].id);removed++;}
+    catch(e){failed++;}
+  }
+  return {removed:removed,failed:failed,kept:Math.min(files.length,keep||5)};
+}
+async function runDriveBackup(opts){
+  opts=opts||{};
+  if(backupBusy)throw driveErr('backup/busy','Já tem um backup acontecendo. Espere ele terminar.');
+  assertOwner();
+  backupBusy=true;
+  try{
+    if(!opts.silent&&!tokenValid())await getToken({explain:true});
+    var payload=await makeDriveBackupPayload();
+    var count=activeNotesCount(payload.data);
+    var existing=[];
+    try{existing=await listDriveBackups();}catch(e){existing=[];}
+    var existingMax=existing.reduce(function(m,f){
+      var n=Number(f.appProperties&&f.appProperties.notes)||0;return Math.max(m,n);
+    },0);
+    if(count===0&&existingMax>0&&!opts.allowEmpty){
+      if(opts.silent){
+        throw driveErr('backup/empty','Não guardei backup vazio por cima das cópias boas do Drive.');
+      }
+      var okEmpty=await confirmDialog('Caderno vazio',
+        '<p style="line-height:1.6">Este aparelho está sem notas, mas já existem cópias boas no seu Drive. '+
+        'Guardar um backup vazio mesmo assim? As cópias antigas <b>não</b> serão apagadas.</p>');
+      if(!okEmpty)throw driveErr('backup/cancelled','Backup cancelado. Nada foi alterado no Drive.');
+      opts.allowEmpty=true;opts.noPrune=true;
+    }
+    var stamp=new Date().toISOString().slice(0,16).replace(/[:T]/g,'-');
+    var blob=new Blob([JSON.stringify(payload)],{type:'application/json'});
+    var ref=await uploadToDrive(blob,'meu-caderno-backup-'+stamp+'.json','application/json','backup',{
+      explain:!!opts.silent?false:true,
+      appProperties:{notes:String(count)},
+      onProgress:opts.onProgress
+    });
+    var s=settings();
+    s.lastDriveBackupAt=new Date().toISOString();
+    s.lastBackupAt=s.lastDriveBackupAt;
+    persist();
+    var prune={removed:0,failed:0};
+    if(!opts.noPrune){
+      try{prune=await pruneDriveBackups(5);}
+      catch(e){prune={removed:0,failed:1};}
+    }
+    return {ref:ref,notes:count,prune:prune,at:s.lastDriveBackupAt};
+  }finally{backupBusy=false;}
+}
+function driveNotice(html,buttonLabel,onClick){
+  var bar=document.getElementById('mcDriveNotice');
+  if(!bar){
+    bar=document.createElement('div');bar.id='mcDriveNotice';bar.setAttribute('role','status');
+    document.body.appendChild(bar);
+  }
+  bar.innerHTML='<span style="flex:1;min-width:200px;line-height:1.5">'+html+'</span>';
+  if(buttonLabel){
+    var btn=document.createElement('button');
+    btn.type='button';btn.className='mc-reader-btn primary';btn.textContent=buttonLabel;
+    btn.onclick=function(){onClick&&onClick(btn);};
+    bar.appendChild(btn);
+  }
+  var close=document.createElement('button');
+  close.type='button';close.className='mc-reader-btn';close.textContent='Depois';
+  close.onclick=function(){bar.classList.remove('show');};
+  bar.appendChild(close);
+  bar.classList.add('show');
+  return bar;
+}
+async function manualDriveBackup(){
+  try{
+    toast('☁️ Fazendo backup no seu Drive…',60000);
+    var r=await runDriveBackup({onProgress:function(pct){toast('☁️ Fazendo backup no seu Drive… '+pct+'%',60000);}});
+    toast('☁️ Backup guardado no seu Drive às '+
+      new Date(r.at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+
+      ' ✓ (ficam as 5 cópias mais recentes'+(r.prune.removed?', apaguei '+r.prune.removed+' antiga(s)':'')+').',10000);
+    return r;
+  }catch(e){
+    toast('⚠️ O backup NÃO foi guardado no Drive. '+driveMessage(e)+' O backup baixado continua disponível.',14000);
+    throw e;
+  }
+}
+/* Automático: só depois de sincronização completa, nunca janela surpresa.
+   Com token válido guarda sozinho; sem token, avisa com botão (o toque
+   é o gesto que o Google exige para pedir a permissão). */
+function driveBackupDue(){
+  var s=settings();
+  if(s.driveBackupAuto===false)return false;
+  var last=s.lastDriveBackupAt?Date.parse(s.lastDriveBackupAt):0;
+  return !last||Date.now()-last>7*86400000;
+}
+async function maybeAutoDriveBackup(){
+  if(autoBackupChecked)return;
+  autoBackupChecked=true;
+  if(!cloudUser()||!driveBackupDue())return;
+  if(!activeNotesCount(db))return;
+  if(tokenValid()){
+    try{
+      var r=await runDriveBackup({silent:true});
+      toast('☁️ Backup automático guardado no seu Drive às '+
+        new Date(r.at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' ✓',8000);
+    }catch(e){
+      driveNotice('⚠️ O backup automático não foi guardado. '+esc(driveMessage(e)),
+        'Tentar de novo',async function(btn){
+          btn.disabled=true;btn.textContent='Fazendo backup…';
+          try{await manualDriveBackup();document.getElementById('mcDriveNotice').classList.remove('show');}
+          catch(err){btn.disabled=false;btn.textContent='Tentar de novo';}
+        });
+    }
+  }else if(authorizedBefore()){
+    driveNotice('☁️ Está na hora de guardar uma cópia das notas no seu Drive.',
+      'Fazer backup agora',async function(btn){
+        btn.disabled=true;btn.textContent='Fazendo backup…';
+        try{await manualDriveBackup();document.getElementById('mcDriveNotice').classList.remove('show');}
+        catch(err){btn.disabled=false;btn.textContent='Tentar de novo';}
+      });
+  }
+}
+var origMcRunSync=mcRunSync;
+mcRunSync=async function(){
+  var r=await origMcRunSync.apply(this,arguments);
+  setTimeout(function(){maybeAutoDriveBackup().catch(function(){});},800);
+  return r;
+};
+async function askBackupPassword(){
+  return new Promise(function(resolve){
+    modal('Backup com senha',
+      '<p class="backup-meta">Este backup está protegido com senha. Digite a senha para abrir.</p>'+
+      '<label>Senha</label><input id="mcDriveBackupPw" type="password" autocomplete="current-password">',
+      function(){resolve(document.getElementById('mcDriveBackupPw').value);});
+    var cancel=document.getElementById('cancel'),old=cancel.onclick;
+    cancel.onclick=function(){
+      document.getElementById('modal').style.display='none';cancel.onclick=old;resolve(null);
+    };
+    setTimeout(function(){var i=document.getElementById('mcDriveBackupPw');if(i)i.focus();},60);
+  });
+}
+async function fetchDriveBackup(file){
+  var blob=await getDriveBlob(file.id,{explain:true});
+  var parsed;
+  try{parsed=JSON.parse(await blob.text());}
+  catch(e){throw driveErr('backup/invalid','A cópia do Drive não é um backup válido.');}
+  if(parsed&&parsed.encrypted){
+    var pw=await askBackupPassword();
+    if(pw===null)throw driveErr('backup/cancelled','cancelado');
+    return openDriveBackupPayload(parsed,pw);
+  }
+  return openDriveBackupPayload(parsed,null);
+}
+async function checkDriveBackup(file){
+  try{
+    toast('🩺 Conferindo a cópia do Drive…',30000);
+    var opened=await fetchDriveBackup(file);
+    modal('Conferir backup do Drive',
+      '<div class="backup-panel"><b>Cópia reconhecida ✓</b>'+
+      '<p class="backup-meta">Arquivo: '+esc(file.name)+'</p>'+
+      '<p class="backup-meta">'+esc(backupCountsText(opened.data))+'</p>'+
+      '<p class="backup-meta">Integridade: '+esc(opened.integrity)+'</p></div>'+
+      '<p class="backup-meta">Nada foi importado — isto foi só uma conferência.</p>',
+      function(){});
+    var ok=document.getElementById('ok'),cancel=document.getElementById('cancel');
+    ok.style.display='none';cancel.textContent='Fechar';
+  }catch(e){
+    if(e.code!=='backup/cancelled')toast('⚠️ Não foi possível conferir: '+driveMessage(e),10000);
+  }
+}
+async function restoreDriveBackup(file){
+  var opened;
+  try{
+    toast('☁️ Buscando a cópia no seu Drive…',30000);
+    opened=await fetchDriveBackup(file);
+  }catch(e){
+    if(e.code!=='backup/cancelled')toast('⚠️ Não foi possível abrir a cópia: '+driveMessage(e),10000);
+    return;
+  }
+  var data=opened.data;
+  var localById={};db.notes.forEach(function(n){localById[n.id]=n;});
+  var newerLocal=0,onlyInBackup=0;
+  (data.notes||[]).forEach(function(n){
+    var L=localById[n.id];
+    if(!L)onlyInBackup++;
+    else if(Date.parse(L.updated||0)>Date.parse(n.updated||0))newerLocal++;
+  });
+  modal('Restaurar cópia do Drive — prévia',
+    '<div class="backup-panel"><b>'+esc(file.name)+'</b>'+
+    '<p class="backup-meta">'+esc(backupCountsText(data))+'</p>'+
+    '<p class="backup-meta">Integridade: '+esc(opened.integrity)+'</p>'+
+    '<p class="backup-meta">'+onlyInBackup+' nota(s) só existem na cópia · '+newerLocal+
+    ' nota(s) suas estão <b>mais novas</b> que a cópia.</p></div>'+
+    '<label style="display:block;margin:8px 0"><input type="radio" name="mcDriveRestoreMode" value="merge" checked> '+
+    '<b>Mesclar (recomendado)</b> — junta os dois lados e, em cada nota, vale a versão mais nova.</label>'+
+    '<label style="display:block;margin:8px 0"><input type="radio" name="mcDriveRestoreMode" value="replace"> '+
+    '<b>Substituir tudo</b> — o caderno fica igual à cópia, mesmo onde o seu está mais novo.</label>'+
+    '<p class="backup-meta">Antes de restaurar, baixo automaticamente uma cópia de segurança do estado atual e guardo outra neste aparelho. '+
+    'Anexos do Drive continuam no Drive; a cópia guarda as referências.</p>',
+    async function(){
+      var mode=(document.querySelector('input[name="mcDriveRestoreMode"]:checked')||{}).value||'merge';
+      var safety=await makeDriveBackupPayload();
+      var blob=new Blob([JSON.stringify(safety,null,2)],{type:'application/json'});
+      downloadBlob('meu-caderno-antes-de-restaurar-'+new Date().toISOString().slice(0,10)+'.json',blob);
+      try{localStorage.setItem('meu-caderno-v2-antes-de-restaurar',JSON.stringify(db));}catch(e){}
+      (data.notes||[]).forEach(function(n){
+        if(n.html&&window.__mcSanitize)n.html=window.__mcSanitize(n.html);
+      });
+      suppressDriveCleanup=true;
+      try{
+        if(mode==='replace'){
+          db=Object.assign({},data);
+          db.settings=Object.assign({},data.settings||{});
+          ['notes','books','tasks','projects','templates','smartFolders','activity','syncDeletedNotes']
+            .forEach(function(k){if(!Array.isArray(db[k]))db[k]=[];});
+          db.bookMeta=db.bookMeta||{};db.tagSettings=db.tagSettings||{};
+        }else{
+          db=mcMergeSnapshot(db,data);
+          db.settings=db.settings||{};
+        }
+        persist();
+      }finally{suppressDriveCleanup=false;}
+      if(typeof render==='function')render();
+      toast('Cópia do Drive restaurada ('+(mode==='replace'?'substituiu tudo':'mesclada, valendo o mais novo')+'). ✓',9000);
+      if(typeof runSyncWithRetry==='function')runSyncWithRetry(false).catch(function(){});
+    });
+}
+async function driveBackupsDialog(){
+  modal('Backups no seu Drive','<p class="backup-meta">⏳ Procurando as cópias na pasta "Meu Caderno" do seu Drive…</p>',function(){});
+  var ok=document.getElementById('ok'),cancel=document.getElementById('cancel');
+  ok.style.display='none';cancel.textContent='Fechar';
+  try{
+    var files=await listDriveBackups();
+    var s=settings();
+    var last=s.lastDriveBackupAt?new Date(s.lastDriveBackupAt).toLocaleString('pt-BR'):'nunca neste aparelho';
+    var rows=files.length?files.map(function(f,i){
+      var when=f.createdTime?new Date(f.createdTime).toLocaleString('pt-BR'):'data não informada';
+      var notes=f.appProperties&&f.appProperties.notes?f.appProperties.notes+' notas · ':'';
+      return '<div class="mc-drive-row"><span class="grow"><b>'+esc(when)+'</b><br>'+
+        '<small class="mc-drive-meta">'+esc(notes+fmtB(f.size)+' · '+f.name)+'</small></span>'+
+        '<button type="button" class="mc-reader-btn" data-mc-backup-check="'+i+'">🩺 Conferir</button>'+
+        '<button type="button" class="mc-reader-btn primary" data-mc-backup-restore="'+i+'">Restaurar</button></div>';
+    }).join(''):'<p class="backup-meta">Ainda não há backup no Drive. Toque em "Fazer backup agora no Drive".</p>';
+    document.getElementById('mbody').innerHTML=
+      '<p class="backup-meta">Último backup no Drive: <b>'+esc(last)+'</b>. Ficam as 5 cópias mais recentes; '+
+      'backup vazio nunca apaga cópia boa.</p>'+rows+
+      '<p style="margin-top:14px"><button type="button" class="mc-reader-btn primary" id="mcDriveBackupNow">☁️ Fazer backup agora no Drive</button></p>';
+    qa('[data-mc-backup-check]').forEach(function(b){
+      b.onclick=function(){checkDriveBackup(files[Number(b.getAttribute('data-mc-backup-check'))]);};
+    });
+    qa('[data-mc-backup-restore]').forEach(function(b){
+      b.onclick=function(){restoreDriveBackup(files[Number(b.getAttribute('data-mc-backup-restore'))]);};
+    });
+    document.getElementById('mcDriveBackupNow').onclick=async function(){
+      try{await manualDriveBackup();driveBackupsDialog();}
+      catch(e){}
+    };
+  }catch(e){
+    document.getElementById('mbody').innerHTML=
+      '<p style="line-height:1.6">⚠️ '+esc(driveMessage(e))+'</p>'+
+      '<p><button type="button" class="mc-reader-btn" id="mcDriveTestRetry">🩺 Testar o Drive agora</button></p>';
+    document.getElementById('mcDriveTestRetry').onclick=async function(){
+      var r=await testDrive();
+      toast(r.message,12000);
+      if(r.ok)driveBackupsDialog();
+    };
+  }
+}
+
+/* ---------- mover embutidos grandes + saúde dos arquivos ---------- */
+function embeddedItems(){
+  var items=[];
+  (db.notes||[]).forEach(function(note){
+    if(note.secret&&note.secret.data)return; /* nota com senha: não mexe sem destrancar */
+    var html=String(note.html||'');
+    if(html.indexOf('data:')<0)return;
+    var doc=new DOMParser().parseFromString(html,'text/html');
+    qa('img[src^="data:"],audio[src^="data:"],video[src^="data:"],a[href^="data:"],.pdf-open[data-pdf^="data:"]',doc)
+      .forEach(function(el){
+        var data=el.getAttribute('data-pdf')||el.getAttribute('src')||el.getAttribute('href')||'';
+        var size=Math.round(data.length*0.75);
+        if(size>EMBED_LIMIT)items.push({note:note,el:el,data:data,size:size});
+      });
+  });
+  return items;
+}
+async function moveEmbeddedToDrive(){
+  var items=embeddedItems();
+  var secretCount=(db.notes||[]).filter(function(n){return n.secret&&n.secret.data;}).length;
+  if(!items.length){
+    toast('Nenhum anexo embutido grande para mover. ✓'+(secretCount?' Notas com senha não foram mexidas.':''),8000);
+    return;
+  }
+  var total=items.reduce(function(a,i){return a+i.size;},0);
+  var okGo=await confirmDialog('Mover anexos para o Drive',
+    '<p style="line-height:1.6">Encontrei <b>'+items.length+' anexo(s) grande(s)</b> dentro das notas ('+esc(fmtB(total))+'). '+
+    'Mover para a pasta "Meu Caderno" do seu Drive? A nota passa a guardar só a referência, sem link público, e o caderno fica leve.</p>'+
+    (secretCount?'<p class="backup-meta">Notas com senha não são mexidas aqui, para nada vazar.</p>':'')+
+    '<p class="backup-meta">Se algum arquivo falhar, ele continua dentro da nota — nada se perde.</p>');
+  if(!okGo)return;
+  var byNote={};
+  items.forEach(function(i){(byNote[i.note.id]=byNote[i.note.id]||{note:i.note,items:[]}).items.push(i);});
+  var moved=0,failed=0,done=0;
+  for(var noteId in byNote){
+    var group=byNote[noteId],note=group.note;
+    var doc=new DOMParser().parseFromString(String(note.html||''),'text/html');
+    var changed=false;
+    /* relê os elementos deste documento, na mesma ordem */
+    var els=qa('img[src^="data:"],audio[src^="data:"],video[src^="data:"],a[href^="data:"],.pdf-open[data-pdf^="data:"]',doc)
+      .filter(function(el){
+        var data=el.getAttribute('data-pdf')||el.getAttribute('src')||el.getAttribute('href')||'';
+        return Math.round(data.length*0.75)>EMBED_LIMIT;
+      });
+    for(var k=0;k<els.length;k++){
+      var el=els[k];
+      var data=el.getAttribute('data-pdf')||el.getAttribute('src')||el.getAttribute('href')||'';
+      var blob;
+      try{blob=dataUrlToBlob(data);}catch(e){failed++;continue;}
+      var name=el.getAttribute('data-pdf-name')||el.getAttribute('download')||
+        el.getAttribute('alt')||('anexo-'+Date.now());
+      if(!/\.[a-z0-9]{2,5}$/i.test(name)){
+        var ext=(blob.type.split('/')[1]||'bin').replace('jpeg','jpg').replace('plain','txt');
+        name=name+'.'+ext;
+      }
+      var kind=kindOf(name,blob.type);
+      done++;
+      toast('☁️ Movendo para o Drive… '+done+' de '+items.length,60000);
+      try{
+        var ref=await uploadToDrive(blob,name,blob.type,kind,{explain:false});
+        cachePut(ref.id,blob);
+        var holder=el.closest&&el.closest('.pdf-attachment,.audio-note-card');
+        var wrap=document.createElement('div');
+        wrap.innerHTML=driveCardHtml(ref);
+        var card=wrap.firstElementChild;
+        if(holder){
+          /* áudio com transcrição: o texto fica na nota, só o arquivo sai */
+          var transcript='';
+          if(holder.classList.contains('audio-note-card')){
+            var ps=holder.querySelectorAll('p');
+            transcript=Array.prototype.map.call(ps,function(x){return x.outerHTML;}).join('');
+          }
+          holder.replaceWith(card);
+          if(transcript){
+            var tw=document.createElement('div');tw.innerHTML=transcript;
+            while(tw.firstChild)card.parentNode.insertBefore(tw.firstChild,card.nextSibling);
+          }
+        }
+        else el.replaceWith(card);
+        changed=true;moved++;
+      }catch(e){
+        failed++;
+        toast('⚠️ Não movi "'+name+'": '+driveMessage(e)+' Ele continua dentro da nota.',10000);
+        break;
+      }
+    }
+    if(changed){
+      note.html=doc.body.innerHTML;
+      note.updated=new Date().toISOString();
+      persist();
+    }
+  }
+  if(typeof render==='function')render();
+  if(current())open(current().id);
+  toast('☁️ Mover para o Drive: '+moved+' movido(s)'+(failed?', '+failed+' ficou(ram) na nota':'')+'. ✓',10000);
+}
+function referencedDriveIds(){
+  var ids=new Set();
+  function scan(html){
+    var re=/data-drive-id="([^"]+)"/g,m;
+    while((m=re.exec(String(html||''))))ids.add(m[1]);
+  }
+  (db.notes||[]).forEach(function(n){
+    scan(n.html);
+    (n.history||[]).forEach(function(h){scan(h.html);});
+  });
+  (db.templates||[]).forEach(function(t){scan(t.html);});
+  return ids;
+}
+async function driveHealthDialog(){
+  modal('Saúde dos arquivos do Drive','<p class="backup-meta">⏳ Conferindo a pasta "Meu Caderno" do seu Drive…</p>',function(){});
+  var ok=document.getElementById('ok'),cancel=document.getElementById('cancel');
+  ok.style.display='none';cancel.textContent='Fechar';
+  try{
+    var files=await listDriveFiles();
+    var refs=referencedDriveIds();
+    var backups=files.filter(function(f){return f.appProperties&&f.appProperties.kind==='backup';});
+    var attachments=files.filter(function(f){return !(f.appProperties&&f.appProperties.kind==='backup');});
+    var orphans=attachments.filter(function(f){return !refs.has(f.id);});
+    var present=new Set(files.map(function(f){return f.id;}));
+    var missing=Array.from(refs).filter(function(id){return !present.has(id);});
+    var total=files.reduce(function(a,f){return a+(Number(f.size)||0);},0);
+    var embedded=embeddedItems();
+    document.getElementById('mbody').innerHTML=
+      '<div class="backup-panel"><b>'+files.length+' arquivo(s) do Meu Caderno no seu Drive</b>'+
+      '<p class="backup-meta">'+attachments.length+' anexo(s) · '+backups.length+' backup(s) · '+esc(fmtB(total))+' no total.</p>'+
+      '<p class="backup-meta">Anexos ligados a notas: '+refs.size+' · órfãos (sem nota): '+orphans.length+
+      ' · referências sem arquivo no Drive: '+missing.length+'.</p>'+
+      '<p class="backup-meta">Anexos grandes ainda dentro das notas: '+embedded.length+
+      (embedded.length?' ('+esc(fmtB(embedded.reduce(function(a,i){return a+i.size;},0)))+')':'')+'.</p></div>'+
+      (missing.length?'<p style="line-height:1.6">⚠️ '+missing.length+' anexo(s) da nota não foram encontrados no Drive. '+
+        'Eles podem ter sido apagados ou movidos por lá. A nota continua, mas esse anexo não abre.</p>':'')+
+      (orphans.length?'<p><button type="button" class="mc-reader-btn" id="mcDriveCleanOrphans">Limpar '+orphans.length+' arquivo(s) órfão(s)</button></p>'+
+        '<p class="backup-meta">Órfão é arquivo que o Meu Caderno criou e nenhuma nota usa mais. Backup nunca é apagado aqui.</p>'
+        :'<p class="backup-meta">✅ Nenhum arquivo órfão: tudo que o aplicativo criou está ligado a uma nota ou é backup.</p>');
+    var clean=document.getElementById('mcDriveCleanOrphans');
+    if(clean)clean.onclick=async function(){
+      var okGo=await confirmDialog('Limpar arquivos órfãos',
+        '<p style="line-height:1.6">Apagar '+orphans.length+' arquivo(s) órfão(s) da pasta "Meu Caderno" do seu Drive? '+
+        'Nenhuma nota usa esses arquivos. Backups não são tocados.</p>');
+      if(!okGo)return;
+      var removed=0,failed=0;
+      for(var i=0;i<orphans.length;i++){
+        try{await deleteFromDrive(orphans[i].id);removed++;}
+        catch(e){failed++;}
+      }
+      toast('Limpeza do Drive: '+removed+' órfão(s) apagado(s)'+(failed?', '+failed+' falhou(aram)':'')+'. ✓',9000);
+      driveHealthDialog();
+    };
+  }catch(e){
+    document.getElementById('mbody').innerHTML='<p style="line-height:1.6">⚠️ '+esc(driveMessage(e))+'</p>';
+  }
+}
+
+/* ---------- painel do Drive nas Preferências e no backup ---------- */
+function drivePanelHtml(){
+  var s=settings();
+  var user=cloudUser();
+  var last=s.lastDriveBackupAt?new Date(s.lastDriveBackupAt).toLocaleString('pt-BR'):'nunca neste aparelho';
+  return '<div class="backup-panel mc-drive-panel" id="mcDrivePanel"><b>☁️ Google Drive (anexos grandes e backup)</b>'+
+    '<p class="backup-meta">Arquivo grande mora na pasta <b>"Meu Caderno"</b> do seu Drive, sem link público; '+
+    'a nota guarda só a referência. Arquivo pequeno continua dentro da nota. '+
+    'O que já foi aberto neste aparelho abre offline (cópia local de até '+fmtB(DRIVE_CACHE_MAX_TOTAL)+').</p>'+
+    '<p class="backup-meta">Conta: <b>'+esc(user?(user.email||'conectada'):'Google não conectado')+'</b> · '+
+    'Último backup no Drive: <b>'+esc(last)+'</b></p>'+
+    '<p class="backup-meta">A permissão do Drive fica só na memória: ao recarregar a página, pode ser preciso tocar num botão do Drive para reconectar. É de propósito.</p>'+
+    '<label style="display:block;margin:8px 0"><input type="checkbox" id="mcDriveAutoBackup"'+
+    (s.driveBackupAuto===false?'':' checked')+'> Backup automático no Drive (após sincronizar, se fizer 7 dias; ficam as 5 cópias mais recentes)</label>'+
+    '<p style="display:flex;gap:6px;flex-wrap:wrap">'+
+    '<button type="button" class="mc-reader-btn primary" id="mcDriveConnect">Conectar ao Drive</button>'+
+    '<button type="button" class="mc-reader-btn" id="mcDriveTest">🩺 Testar o Drive agora</button>'+
+    '<button type="button" class="mc-reader-btn" id="mcDriveBackupNow2">☁️ Fazer backup agora no Drive</button>'+
+    '<button type="button" class="mc-reader-btn" id="mcDriveBackupsList">🕘 Cópias no Drive</button>'+
+    '<button type="button" class="mc-reader-btn" id="mcDriveMoveEmbedded">Mover anexos grandes para o Drive</button>'+
+    '<button type="button" class="mc-reader-btn" id="mcDriveHealth">🩺 Saúde dos arquivos do Drive</button>'+
+    '<button type="button" class="mc-reader-btn" id="mcDriveClearCache">Limpar cópias offline</button></p>'+
+    '<p class="backup-meta" id="mcDrivePanelStatus"></p></div>';
+}
+function bindDrivePanel(root){
+  var panel=(root||document).querySelector('#mcDrivePanel');
+  if(!panel||panel.dataset.mcBound==='1')return;
+  panel.dataset.mcBound='1';
+  var status=panel.querySelector('#mcDrivePanelStatus');
+  function say(msg){if(status)status.textContent=msg;}
+  var auto=panel.querySelector('#mcDriveAutoBackup');
+  if(auto)auto.onchange=function(){
+    settings().driveBackupAuto=auto.checked;persist();
+    toast(auto.checked?'Backup automático no Drive ligado. ☁️':'Backup automático no Drive desligado.');
+  };
+  panel.querySelector('#mcDriveConnect').onclick=async function(){
+    try{say('Abrindo a janela do Google…');await getToken({explain:true});
+      var r=await testDrive();say(r.message);toast(r.message,10000);}
+    catch(e){say(driveMessage(e));toast('⚠️ '+driveMessage(e),10000);}
+  };
+  panel.querySelector('#mcDriveTest').onclick=async function(){
+    say('⏳ Testando o Drive de verdade…');
+    var r=await testDrive();say(r.message);toast(r.message,12000);
+  };
+  panel.querySelector('#mcDriveBackupNow2').onclick=async function(){
+    try{await manualDriveBackup();say('Backup guardado no Drive. ✓');}
+    catch(e){say(driveMessage(e));}
+  };
+  panel.querySelector('#mcDriveBackupsList').onclick=function(){driveBackupsDialog();};
+  panel.querySelector('#mcDriveMoveEmbedded').onclick=function(){moveEmbeddedToDrive();};
+  panel.querySelector('#mcDriveHealth').onclick=function(){driveHealthDialog();};
+  panel.querySelector('#mcDriveClearCache').onclick=async function(){
+    await clearOfflineCopies();
+    say('Cópias offline apagadas deste aparelho. Os arquivos continuam no seu Drive.');
+    toast('Cópias offline limpas. Os arquivos continuam no seu Drive. ✓');
+    hydrateEditor();
+  };
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('#mcPrefsBtn');
+  if(!b)return;
+  setTimeout(function(){
+    var body=document.getElementById('mbody');
+    if(!body||document.getElementById('mcDrivePanel'))return;
+    var wrap=document.createElement('div');
+    wrap.innerHTML=drivePanelHtml();
+    body.appendChild(wrap.firstElementChild);
+    bindDrivePanel(body);
+  },80);
+},true);
+var origDownloadBackupDrive=downloadBackup;
+downloadBackup=function(){
+  var r=origDownloadBackupDrive.apply(this,arguments);
+  setTimeout(function(){
+    var body=document.getElementById('mbody');
+    if(!body||document.getElementById('mcDrivePanel'))return;
+    var wrap=document.createElement('div');
+    wrap.innerHTML=drivePanelHtml();
+    body.appendChild(wrap.firstElementChild);
+    bindDrivePanel(body);
+  },80);
+  return r;
+};
+
+/* ---------- excluir de vez limpa o arquivo do Drive ---------- */
+var suppressDriveCleanup=false;
+var knownDriveRefs=new Map(); /* nota -> ids, para saber o que sumiu */
+function refreshKnownRefs(){
+  knownDriveRefs=new Map();
+  (db.notes||[]).forEach(function(n){
+    var ids=new Set();
+    [n.html].concat((n.history||[]).map(function(h){return h.html;})).forEach(function(html){
+      if(String(html||'').indexOf('data-drive-id')<0)return;
+      var re=/data-drive-id="([^"]+)"/g,m;
+      while((m=re.exec(String(html||''))))ids.add(m[1]);
+    });
+    if(ids.size)knownDriveRefs.set(n.id,ids);
+  });
+}
+refreshKnownRefs();
+var origPersistDrive=persist;
+persist=function(fromSync){
+  var before=new Map(knownDriveRefs);
+  var r=origPersistDrive.apply(this,arguments);
+  refreshKnownRefs();
+  if(!suppressDriveCleanup){
+    var gone=[];
+    before.forEach(function(ids,noteId){
+      if(!knownDriveRefs.has(noteId)&&!(db.notes||[]).some(function(n){return n.id===noteId;})){
+        ids.forEach(function(id){gone.push(id);});
+      }
+    });
+    if(gone.length){
+      var stillUsed=referencedDriveIds();
+      var toDelete=gone.filter(function(id){return !stillUsed.has(id);});
+      if(toDelete.length&&!tokenValid()){
+        setTimeout(function(){
+          toast('☁️ A nota foi excluída, mas '+toDelete.length+' arquivo(s) dela ficaram no Drive porque a permissão não está ativa agora. Limpe em Preferências → Saúde dos arquivos do Drive.',12000);
+        },400);
+      }else if(toDelete.length){
+        setTimeout(async function(){
+          var removed=0,failed=0;
+          for(var i=0;i<toDelete.length;i++){
+            try{await deleteFromDrive(toDelete[i]);removed++;}
+            catch(e){failed++;}
+          }
+          if(removed)toast('☁️ '+removed+' arquivo(s) da nota excluída apagado(s) do seu Drive.',8000);
+          if(failed)toast('⚠️ Não consegui apagar '+failed+' arquivo(s) do Drive da nota excluída. Veja em Preferências → Saúde dos arquivos do Drive.',10000);
+        },400);
+      }
+    }
+  }
+  return r;
+};
+
+/* ---------- biblioteca de anexos: Drive e demais arquivos também ---------- */
+var origRenderAttachmentsDrive=typeof renderAttachments==='function'?renderAttachments:null;
+if(origRenderAttachmentsDrive){
+  renderAttachments=function(){
+    var r=origRenderAttachmentsDrive.apply(this,arguments);
+    try{
+      var items=document.getElementById('items');
+      if(!items)return r;
+      var cards=[];
+      (db.notes||[]).filter(function(n){return !n.deleted&&!(n.secret&&n.secret.data);}).forEach(function(note){
+        var doc=new DOMParser().parseFromString(String(note.html||''),'text/html');
+        qa('.mc-drive-attachment',doc).forEach(function(card){
+          cards.push({note:note,ref:refOfCard(card),drive:true});
+        });
+        qa('img[src^="data:"],audio[src^="data:"],video[src^="data:"],a[href^="data:"]',doc).forEach(function(el){
+          var data=el.getAttribute('src')||el.getAttribute('href')||'';
+          var name=el.getAttribute('download')||el.getAttribute('alt')||'arquivo';
+          cards.push({note:note,drive:false,name:name,data:data,
+            type:(data.match(/^data:([^;,]+)/)||[])[1]||''});
+        });
+      });
+      if(!cards.length)return r;
+      var section=document.createElement('div');
+      section.style.cssText='grid-column:1/-1';
+      section.innerHTML='<h3 style="margin:18px 4px 10px">Anexos no Drive e outros arquivos ('+cards.length+')</h3>';
+      var grid=document.createElement('div');
+      grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px';
+      cards.forEach(function(item){
+        var card=document.createElement('article');
+        card.className='attachment-library-card';
+        var name=item.drive?item.ref.name:item.name;
+        var kind=item.drive?item.ref.kind:kindOf(name,item.type);
+        card.innerHTML='<div class="attachment-library-info"><strong>'+iconOf(kind)+' '+esc(name)+'</strong>'+
+          '<small>Nota: '+esc(item.note.title||'Sem título')+' · '+esc(item.note.book||'Meu Caderno')+'</small>'+
+          '<small>'+(item.drive?'☁️ No seu Drive · '+esc(fmtB(item.ref.size)):'Dentro da nota')+'</small>'+
+          '<div class="attachment-library-actions">'+
+          '<button type="button" class="primary" data-mc-lib-open>Abrir</button>'+
+          '<button type="button" data-mc-lib-note>Abrir nota</button></div></div>';
+        card.querySelector('[data-mc-lib-open]').onclick=function(){
+          if(item.drive)openDriveReader(item.ref);
+          else openEmbeddedReader(name,item.type,item.data);
+        };
+        card.querySelector('[data-mc-lib-note]').onclick=function(){
+          view='all';bookFilter=null;tagFilter=null;tagFilters=[];
+          document.getElementById('app').classList.remove('attachments-mode');
+          open(item.note.id);render();
+        };
+        grid.appendChild(card);
+      });
+      section.appendChild(grid);
+      items.appendChild(section);
+      var count=document.getElementById('count');
+      if(count)count.textContent=count.textContent+' · '+cards.length+' no Drive/outros';
+    }catch(e){}
+    return r;
+  };
+}
+
+/* ---------- início ---------- */
+window.__mcDrive={test:testDrive,backupNow:manualDriveBackup,backups:driveBackupsDialog,
+  health:driveHealthDialog,moveEmbedded:moveEmbeddedToDrive,clearOffline:clearOfflineCopies,
+  openReader:openReader,attach:attachFile};
+setTimeout(hydrateEditor,600);
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('[data-view="attachments"]');
+  if(b)setTimeout(function(){if(view==='attachments')renderAttachments();},120);
+},true);
+})();
+</script>
 </body></html>
