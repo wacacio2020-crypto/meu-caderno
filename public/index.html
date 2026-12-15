@@ -987,7 +987,7 @@ body.dark #items .note-drag-handle:hover {background:#294535;color:#d9f2df}
  <span id="noteFindStatus" style="font-size:11px;color:var(--muted);width:100%"></span>
 </div>
 <div id="noteOutlinePanel" style="display:none;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--panel)"></div>
-<div class="paper"><input id="title" class="title" placeholder="Título da nota"><div class="content" id="content" contenteditable="true"></div><div class="tagsbar"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span>Adicionar etiquetas...</span><input id="tag" placeholder="Digite e pressione Enter"> <span id="taglist"></span><span style="margin-left:auto;color:#87938b" id="editorStats">0 palavras · 0 caracteres</span><button id="wordGoalButton" title="Definir meta de palavras" style="border:0;background:transparent;color:inherit;cursor:pointer">＋ Meta</button><span id="saveState" style="color:#54b982">● Salvo</span></div><div class="note-relations" id="relations"></div></div></div></main></div>
+<div class="paper"><div class="mc-title-row"><input id="title" class="title" placeholder="Título da nota"><span id="editStateBadge" class="mc-edit-badge mc-edit-badge-editing" role="status" aria-live="polite">✏️ Editando</span></div><div class="content" id="content" contenteditable="true"></div><div class="tagsbar"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span>Adicionar etiquetas...</span><input id="tag" placeholder="Digite e pressione Enter"> <span id="taglist"></span><span style="margin-left:auto;color:#87938b" id="editorStats">0 palavras · 0 caracteres</span><button id="wordGoalButton" title="Definir meta de palavras" style="border:0;background:transparent;color:inherit;cursor:pointer">＋ Meta</button><span id="saveState" style="color:#54b982">● Salvo</span></div><div class="note-relations" id="relations"></div></div></div></main></div>
 <section id="taskboard" aria-label="Painel de tarefas">
   <header class="taskhead"><div><h1>Minhas tarefas</h1><p>Organize atividades, prioridades e prazos.</p></div><div class="tasksummary" id="tasksummary"></div></header>
   <form id="taskform" class="taskform">
@@ -2020,18 +2020,41 @@ function applyNoteEditState(){
   if(el.id==='enableNoteEditing'||el.id==='completeNoteEditing')return;
   el.disabled=locked;el.style.opacity=locked?'.45':'';el.style.cursor=locked?'not-allowed':'';
  });
- const toggle=$('#enableNoteEditing');
- toggle.textContent=locked?'✎ Habilitar edição':'🔒 Trancar edição';
- toggle.title=locked?'Permitir alterações nesta nota':'Impedir alterações nesta nota';
- $('#completeNoteEditing').disabled=locked;
- $('#completeNoteEditing').style.opacity=locked?'.45':'';
- $('#saveState').textContent=locked?'● Edição trancada':'● Edição habilitada';
+ const completed=locked&&!!n.editCompletedAt;
+ const toggle=$('#enableNoteEditing'),complete=$('#completeNoteEditing'),badge=$('#editStateBadge');
+ toggle.classList.toggle('mc-state-on',locked&&!completed);
+ complete.classList.toggle('mc-state-on',!locked||completed);
+ if(!locked){
+  toggle.textContent='🔒 Trancar edição';
+  toggle.title='Impedir alterações nesta nota';
+  complete.textContent='✓ Concluir edição';
+  complete.title='Salvar e concluir a edição';
+  complete.disabled=false;complete.style.opacity='';
+  if(badge){badge.textContent='✏️ Editando';badge.className='mc-edit-badge mc-edit-badge-editing'}
+  $('#saveState').textContent='● Edição aberta';
+ }else if(completed){
+  toggle.textContent='✎ Editar de novo';
+  toggle.title='Reabrir a edição desta nota';
+  complete.textContent='✓ Concluída';
+  complete.title='Edição concluída e salva';
+  complete.disabled=true;complete.style.opacity='1';
+  if(badge){badge.textContent='✓ Concluída';badge.className='mc-edit-badge mc-edit-badge-completed'}
+  $('#saveState').textContent='✓ Edição concluída';
+ }else{
+  toggle.textContent='🔒 Edição trancada';
+  toggle.title='Edição trancada — toque para destrancar';
+  complete.textContent='✓ Concluir edição';
+  complete.title='Destrance a edição para concluir';
+  complete.disabled=true;complete.style.opacity='.45';
+  if(badge){badge.textContent='🔒 Trancada';badge.className='mc-edit-badge mc-edit-badge-locked'}
+  $('#saveState').textContent='● Edição trancada';
+ }
 }
 $('#enableNoteEditing').onclick=()=>{
  const n=current();if(!n)return;
- if(n.editLocked){n.editLocked=false;persist();applyNoteEditState();$('#content').focus();return}
+ if(n.editLocked){n.editLocked=false;n.editCompletedAt=null;persist();applyNoteEditState();$('#content').focus();return}
  if(!confirm('Trancar a edição desta nota? Você poderá habilitá-la novamente quando quiser.'))return;
- save();n.editLocked=true;persist();applyNoteEditState();
+ save();n.editLocked=true;n.editCompletedAt=null;persist();applyNoteEditState();
 };
 $('#completeNoteEditing').onclick=()=>{
  const n=current();if(!n||n.editLocked)return;
@@ -3186,4 +3209,20 @@ body.dark #items .item small{color:#93a89a!important}
   }catch(e){/* visual apenas: se algo falhar, o caderno segue como estava */}
 })();
 </script>
+<style id="mc-estado-edicao-style">
+/* Estado da edição visível de relance: botão aceso + selinho ao lado do título */
+.mc-title-row{display:flex;align-items:center;gap:12px}
+.mc-title-row .title{flex:1;min-width:0}
+.mc-edit-badge{flex:none;font-size:12px;font-weight:700;line-height:1;padding:7px 11px;border-radius:999px;border:1px solid;white-space:nowrap}
+.mc-edit-badge-editing{background:#fff3d6;color:#8a5a00;border-color:#ecc97a}
+.mc-edit-badge-locked{background:#fde8e8;color:#9b2c2c;border-color:#f0b4b4}
+.mc-edit-badge-completed{background:#e2f5e9;color:#137333;border-color:#9fd8b4}
+body.dark .mc-edit-badge-editing{background:#4a3a12;color:#ffd97a;border-color:#8a6d1f}
+body.dark .mc-edit-badge-locked{background:#4a1f1f;color:#ffb4b4;border-color:#8a3a3a}
+body.dark .mc-edit-badge-completed{background:#173d26;color:#8fe3ae;border-color:#2c6b44}
+.toolbar button.mc-state-on{background:#16a36a!important;color:#fff!important;font-weight:700;border-radius:8px;box-shadow:0 1px 4px rgba(22,163,106,.45)}
+.toolbar button.mc-state-on:hover{background:#128a5a!important}
+@media(max-width:620px){.mc-edit-badge{font-size:11px;padding:6px 9px}}
+@media print{.mc-edit-badge{display:none}}
+</style>
 </body></html>
