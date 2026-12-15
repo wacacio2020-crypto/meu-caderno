@@ -280,7 +280,14 @@
    }
    if(status) status.textContent=friendlyError({message, code:e.detail?.code});
  });
- window.addEventListener("meu-caderno-cloud-error", showLocal);
+ window.addEventListener("meu-caderno-cloud-error", e => {
+   // Erro da nuvem não é desconexão: mantém a conta como está e só avisa.
+   const user = window.MeuCadernoCloud?.state?.user || null;
+   renderGoogleAccount(user);
+   const message = e.detail?.message || "Algo deu errado ao falar com a nuvem. Confira a internet e tente de novo; seus dados locais não foram alterados.";
+   if(connectionState && user){ connectionState.textContent = "● Conta Google conectada — a nuvem falhou agora"; connectionState.style.color = "#b45309"; }
+   if(status) status.textContent = "● " + message;
+ });
  renderGoogleAccount(window.MeuCadernoCloud?.state?.user || null, !window.MeuCadernoCloud?.state?.ready);
  if(window.MeuCadernoCloud?.state?.ready) {
    if(status) status.textContent=window.MeuCadernoCloud.state.user ? "Sessão Google ativa neste dispositivo." : "Firebase pronto. Nenhuma conta conectada.";

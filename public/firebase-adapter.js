@@ -204,12 +204,8 @@ async function getUnlockPin() {
 // Sem options.replace, recusa se já houver PIN (cadastro inicial). Com
 // replace:true, substitui — só deve ser chamado após prova de identidade
 // (Google) ou na troca de PIN dentro do aplicativo já desbloqueado.
-async function setUnlockPin(pin, options = {}) {
-  const pinText = String(pin ?? "");
-  if (!PIN_PATTERN.test(pinText)) throw makeError("O PIN deve ter de 4 a 12 números.", "pin/invalid-format");
+async function writeUnlockPinRecord(record, options = {}) {
   if (!state.ready || !state.user) throw makeError("Entre com sua conta Google para salvar o PIN na nuvem.");
-  const salt = crypto.getRandomValues(new Uint8Array(16));
-  const verifier = await derivePinVerifier(pinText, salt);
   try {
     const { doc, runTransaction, serverTimestamp } = await firestoreMod();
     const ref = doc(state.db, userCollection("security"), "unlock");
@@ -218,15 +214,36 @@ async function setUnlockPin(pin, options = {}) {
       if (existing.exists() && options?.replace !== true) {
         throw makeError("Já existe um PIN cadastrado para esta conta. Para trocar o PIN, confirme sua identidade com o Google primeiro.", "pin/already-exists");
       }
-      transaction.set(ref, {
-        version:2, salt:pinHex(salt), verifier, iterations:PIN_ITERATIONS,
-        pinLength:pinText.length, updatedAtClient:Date.now(), updatedAt:serverTimestamp()
-      });
+      transaction.set(ref, { ...record, updatedAtClient:Date.now(), updatedAt:serverTimestamp() });
     });
   } catch (error) {
     throw friendlyError(error, "Não consegui salvar o PIN na nuvem. Confira a internet e tente de novo.");
   }
   return true;
+}
+async function setUnlockPin(pin, options = {}) {
+  const pinText = String(pin ?? "");
+  if (!PIN_PATTERN.test(pinText)) throw makeError("O PIN deve ter de 4 a 12 números.", "pin/invalid-format");
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const verifier = await derivePinVerifier(pinText, salt);
+  return writeUnlockPinRecord({
+    version:2, salt:pinHex(salt), verifier, iterations:PIN_ITERATIONS, pinLength:pinText.length
+  }, options);
+}
+// Prova já derivada neste aparelho (PIN pendente guardado sem o PIN puro):
+// só aceita o formato exato que verifyUnlockPin sabe conferir.
+async function setUnlockPinVerifier(record, options = {}) {
+  const salt = record?.salt, verifier = record?.verifier;
+  const iterations = Number(record?.iterations), pinLength = Number(record?.pinLength);
+  if (typeof salt !== "string" || !/^[0-9a-f]{32}$/i.test(salt) ||
+      typeof verifier !== "string" || !/^[0-9a-f]{64}$/i.test(verifier) ||
+      !Number.isFinite(iterations) || iterations < 100000 || iterations > 2000000 ||
+      !Number.isInteger(pinLength) || pinLength < 4 || pinLength > 12) {
+    throw makeError("A prova do PIN guardada neste aparelho está incompleta. Troque o PIN de novo dentro do caderno.", "pin/record-incomplete");
+  }
+  return writeUnlockPinRecord({
+    version:2, salt:salt.toLowerCase(), verifier:verifier.toLowerCase(), iterations, pinLength
+  }, options);
 }
 // Retorna true (PIN certo), false (PIN errado ou fora do formato) ou
 // null (ainda não há PIN na nuvem).
@@ -463,12 +480,32 @@ async function saveSnapshot(snapshot, expectedGeneration = null) {
   const chunksRef = collection(state.db, userCollection("syncChunks"));
   const manifestRef = doc(state.db, userCollection("syncMeta"), "current");
   const versionsRef = doc(state.db, userCollection("syncMeta"), "versions");
-  // Lista o que já existe na nuvem e envia só os blocos que faltam. A lista
-  // também é a base da limpeza depois: só apaga bloco que já existia aqui,
-  // nunca um bloco que outro aparelho esteja enviando neste momento.
+  // O que já existe na nuvem sai dos manifestos (atual + cópias guardadas):
+  // são 2 documentos pequenos, sem baixar todos os blocos inteiros só para
+  // saber o que mudou. Bloco enviado numa tentativa que falhou não está em
+  // manifesto nenhum: ele é reenviado por cima do mesmo id (endereçado pelo
+  // conteúdo, não faz mal) e nunca é apagado pela limpeza, que só apaga
+  // bloco que algum manifesto já referenciou. Só no formato antigo (sem
+  // lista de blocos no manifesto) a lista completa ainda é lida uma vez.
   let existingDocs;
   try {
-    existingDocs = (await getDocs(chunksRef)).docs.map(item => ({ id:item.id, generation:item.data().generation || null, ref:item.ref }));
+    const [currentSnap, versionsSnap] = await Promise.all([getDoc(manifestRef), getDoc(versionsRef)]);
+    const manifests = [];
+    if (currentSnap.exists()) manifests.push(currentSnap.data());
+    if (versionsSnap.exists() && Array.isArray(versionsSnap.data().list)) manifests.push(...versionsSnap.data().list);
+    const knownIds = new Set();
+    let oldFormat = false;
+    for (const raw of manifests) {
+      const manifest = sanitizeManifest(raw);
+      if (!manifest) continue;
+      if (Array.isArray(manifest.chunks)) manifest.chunks.forEach(id => knownIds.add(id));
+      else oldFormat = true;
+    }
+    if (oldFormat) {
+      existingDocs = (await getDocs(chunksRef)).docs.map(item => ({ id:item.id, generation:item.data().generation || null, ref:item.ref }));
+    } else {
+      existingDocs = [...knownIds].map(id => ({ id, generation:null, ref:doc(chunksRef, id) }));
+    }
   } catch (error) {
     throw friendlyError(error, "Não consegui conferir o que já está na nuvem para sincronizar. Confira a internet e tente de novo; seus dados locais não foram alterados.");
   }
@@ -768,5 +805,5 @@ async function uploadAttachment(file, path) {
   }
 }
 
-window.MeuCadernoCloud = { initialize, signInGoogle, signInGoogleForUnlock, reauthenticateGoogle, signOut, saveDocument, readCollection, getUnlockPin, setUnlockPin, verifyUnlockPin, registerDevice, listDevices, setDeviceBio, saveSnapshot, readSnapshot, listCloudVersions, restoreCloudVersion, watchSnapshot, uploadAttachment, get state(){return {...state};} };
+window.MeuCadernoCloud = { initialize, signInGoogle, signInGoogleForUnlock, reauthenticateGoogle, signOut, saveDocument, readCollection, getUnlockPin, setUnlockPin, setUnlockPinVerifier, verifyUnlockPin, registerDevice, listDevices, setDeviceBio, saveSnapshot, readSnapshot, listCloudVersions, restoreCloudVersion, watchSnapshot, uploadAttachment, get state(){return {...state};} };
 initialize().then(result => window.dispatchEvent(new CustomEvent("meu-caderno-cloud-ready",{detail:result})));
