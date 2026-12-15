@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.wacacio2020.meu.caderno",
+    "sha256_cert_fingerprints": ["4C:0B:65:AE:12:F5:B4:27:00:FE:72:4E:BD:28:A6:51:03:93:B4:0D:35:00:D1:7F:67:66:91:3A:7B:72:62:53"]
+  }
+}]
