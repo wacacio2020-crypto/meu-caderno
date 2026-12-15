@@ -972,7 +972,7 @@ body.dark #items .note-drag-handle:hover {background:#294535;color:#d9f2df}
 </div>
 <div class="app" id="app"><aside class="side"><div class="brand"><div class="mark">▤</div><span>Meu Caderno</span></div><div class="profile" id="sideProfile" role="button" tabindex="0" title="Conta Google e sincronização" style="cursor:pointer;display:flex;align-items:center;gap:9px"><img id="sideAvatar" alt="Foto da conta Google" referrerpolicy="no-referrer" style="display:none;width:34px;height:34px;border-radius:50%;object-fit:cover;flex:0 0 auto"><span style="min-width:0"><span id="sideUserName" style="display:block;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Meu espaço pessoal</span><span id="sideUserEmail" style="display:block;font-size:11px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Google não conectado</span><span id="sideSyncState" style="display:block;font-size:10px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">● Modo local — toque para conectar</span></span><span style="margin-left:auto">⌄</span></div><input class="search" id="search" placeholder="⌕  Pesquisar notas..."><button id="advancedSearch" style="background:transparent;border:0;color:#aab4ad;text-align:left;padding:0 4px;cursor:pointer;font-size:11px">⌕ Busca avançada</button><button class="new" id="new">＋ <span>Nova Nota</span></button><button class="new" id="newFromTemplate" style="margin-top:7px;background:#303a34">▧ <span>Usar modelo</span></button><button class="quick-capture-trigger" id="quickCaptureOpen" type="button" title="Captura rápida (Ctrl+Shift+N)">✎ <span>Captura rápida</span><kbd>Ctrl ⇧ N</kbd></button>
 <nav class="nav"><button class="active" data-view="all"><span class="ico">▤</span><span class="txt">Todas as notas</span></button><button data-view="favorites"><span class="ico">★</span><span class="txt">Atalhos</span></button><button data-view="inbox"><span class="ico">⇣</span><span class="txt">Entrada</span></button><button data-view="pinned"><span class="ico">⌖</span><span class="txt">Fixadas</span></button><button data-view="archive"><span class="ico">▤</span><span class="txt">Arquivo</span></button><button data-view="projects"><span class="ico">▦</span><span class="txt">Projetos</span></button><button data-view="calendar"><span class="ico">▦</span><span class="txt">Calendário</span></button><button data-view="stats"><span class="ico">▥</span><span class="txt">Estatísticas</span></button><button data-view="shared"><span class="ico">♧</span><span class="txt">Compartilhadas</span></button><button data-view="tags"><span class="ico">♧</span><span class="txt">Etiquetas</span></button><button data-view="tasks"><span class="ico">☑</span><span class="txt">Tarefas</span></button><button data-view="attachments"><span class="ico">📎</span><span class="txt">Anexos</span></button><button data-view="trash"><span class="ico">▣</span><span class="txt">Lixeira</span></button></nav>
-<div><div class="side-label">CADERNOS <button id="addBook" style="float:right;color:#cbd2ce;background:none;border:0">＋</button></div><div class="books" id="books"></div><div class="side-label" style="margin-top:8px;display:flex;align-items:center;justify-content:space-between">ETIQUETAS <button id="manageTags" title="Gerenciar etiquetas" style="color:#cbd2ce;background:none;border:0;cursor:pointer;font-size:15px">⚙</button></div><div class="books" id="tagcloud"></div></div><div class="sidefoot">MEU CADERNO · WEB<br><span id="mcAppVersion">Versão 2026-12-14-5</span><br><button id="theme" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☼ Tema claro</button><button id="mcSecuritySettings" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">🔒 Segurança e bloqueio</button><button id="cloudAccount" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☁ Conta e sincronização</button><button id="commands" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⌘ Atalhos e comandos</button><button id="backup" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇩ Fazer backup</button><button id="restore" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇧ Restaurar backup</button><input id="restoreFile" type="file" accept="application/json,.json" hidden></div></aside>
+<div><div class="side-label">CADERNOS <button id="addBook" style="float:right;color:#cbd2ce;background:none;border:0">＋</button></div><div class="books" id="books"></div><div class="side-label" style="margin-top:8px;display:flex;align-items:center;justify-content:space-between">ETIQUETAS <button id="manageTags" title="Gerenciar etiquetas" style="color:#cbd2ce;background:none;border:0;cursor:pointer;font-size:15px">⚙</button></div><div class="books" id="tagcloud"></div></div><div class="sidefoot">MEU CADERNO · WEB<br><span id="mcAppVersion">Versão 2026-12-14-6</span><br><button id="theme" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☼ Tema claro</button><button id="mcSecuritySettings" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">🔒 Segurança e bloqueio</button><button id="cloudAccount" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☁ Conta e sincronização</button><button id="commands" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⌘ Atalhos e comandos</button><button id="backup" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇩ Fazer backup</button><button id="restore" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇧ Restaurar backup</button><input id="restoreFile" type="file" accept="application/json,.json" hidden></div></aside>
 <section class="middle"><header class="listhead"><h1 id="heading">Todas as notas</h1><div class="listmeta"><span id="count">0 notas</span><div class="sorts"><button id="sortDate">☷</button><button id="sortTitle">A↕</button></div></div></header><div id="noteOccurrencePanel" class="note-occurrence-panel"></div><div id="bulkToolbar" style="display:none;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--panel);gap:6px;align-items:center;flex-wrap:wrap">
  <strong id="bulkCount" style="font-size:12px;margin-right:auto">0 selecionadas</strong>
  <button id="bulkSelectAll">Selecionar visíveis</button><button id="bulkFavorite">Favoritar</button><button id="bulkArchive">Arquivar</button><button id="bulkMove">Mover</button><button id="bulkDelete">Excluir</button><button id="bulkClear" title="Limpar seleção">×</button>
@@ -3272,7 +3272,7 @@ body.dark .mc-edit-badge-completed{background:#173d26;color:#8fe3ae;border-color
    Ao subir uma alteração nova: avançar MC_VERSION, o texto da lateral
    e o version.json, sempre os três juntos. */
 (function(){
-  var MC_VERSION='2026-12-14-5';
+  var MC_VERSION='2026-12-14-6';
   var dismissed=false, checking=false;
   function bar(){
     var b=document.getElementById('mcUpdateBar');
@@ -3969,6 +3969,691 @@ function initExtras(){
 window.__mcExtras={encrypt:mcSecretEncrypt,decrypt:mcSecretDecrypt,parseEnex:mcParseEnex,makeZip:mcMakeZip,todayKey:todayKey,mergeTags:mergeTags,cleanUnusedTags:cleanUnusedTags,noteHasOpenTask:noteHasOpenTask,isSecret:isSecret};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initExtras);
 else initExtras();
+})();
+</script>
+<style id="mc-12-itens-style">
+/* ===== 12 itens restantes do NotaViva (2026-12-14-6) ===== */
+.toolbar button.mc-fmt-on{background:#16a36a!important;color:#fff!important}
+.mc-pop{position:fixed;z-index:12000;background:var(--panel,#fff);color:var(--text,#252a27);border:1px solid var(--line,#ddd);border-radius:12px;box-shadow:0 18px 50px #0006;padding:10px;max-width:min(340px,92vw);max-height:70vh;overflow:auto}
+.mc-pop button{display:block;width:100%;text-align:left;border:0;background:transparent;color:inherit;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:14px}
+.mc-pop button:hover{background:#16a36a22}
+.mc-emoji-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:2px}
+.mc-emoji-grid button{text-align:center;font-size:19px;padding:5px}
+.mc-callout{background:#e8f6ee;border-left:4px solid #16a36a;border-radius:8px;padding:10px 14px;margin:8px 0}
+body.dark .mc-callout{background:#173327}
+#content table{border-collapse:collapse;margin:8px 0}
+#content td,#content th{border:1px solid var(--line,#ccc);padding:6px 10px;min-width:60px}
+.mc-saved-search{display:flex;align-items:center;gap:4px}
+.mc-saved-search .mc-ss-open{flex:1;text-align:left}
+.mc-saved-search .mc-ss-del{border:0;background:none;color:#cbd2ce;cursor:pointer;padding:4px}
+#mcRefPanel{position:fixed;top:0;right:0;bottom:0;width:min(420px,94vw);z-index:11500;background:var(--panel,#fff);color:var(--text,#252a27);border-left:1px solid var(--line,#ddd);box-shadow:-18px 0 50px #0004;display:none;flex-direction:column}
+#mcRefPanel.open{display:flex}
+#mcRefPanel.floating{top:70px;right:24px;bottom:auto;height:min(520px,80vh);border:1px solid var(--line,#ddd);border-radius:14px;box-shadow:0 24px 70px #0007}
+#mcRefHead{display:flex;gap:6px;align-items:center;padding:10px;border-bottom:1px solid var(--line,#ddd);cursor:move}
+#mcRefHead select{flex:1;min-width:0;padding:8px;border-radius:8px}
+#mcRefBody{flex:1;overflow:auto;padding:16px;line-height:1.65;overflow-wrap:anywhere}
+#mcDrawCanvas{width:100%;height:320px;background:#fff;border:1px solid var(--line,#ccc);border-radius:10px;touch-action:none;cursor:crosshair}
+/* Modo Simples: esconde o excesso, fica só escrever */
+body.mc-simple .toolbar button,body.mc-simple .toolbar select{display:none!important}
+body.mc-simple .toolbar #enableNoteEditing,body.mc-simple .toolbar #completeNoteEditing,body.mc-simple .toolbar [data-cmd="bold"],body.mc-simple .toolbar [data-cmd="italic"],body.mc-simple .toolbar [data-cmd="insertUnorderedList"],body.mc-simple .toolbar #mcSimpleBtn{display:inline-block!important}
+body.mc-simple .side .mc-extra-btn,body.mc-simple #advancedSearch{display:none!important}
+/* Tema sépia */
+body.mc-sepia,body.mc-sepia.light{background:#f3ead8!important;color:#4a3b28!important}
+body.mc-sepia .middle,body.mc-sepia .editor,body.mc-sepia #taskboard{background:#f7efdd!important;color:#4a3b28!important}
+body.mc-sepia .listhead h1,body.mc-sepia .title,body.mc-sepia .content{color:#43331f!important}
+body.mc-sepia .toolbar,body.mc-sepia .topbar,body.mc-sepia .tagsbar,body.mc-sepia .listhead{border-color:#e2d3b4!important}
+body.mc-sepia .item{background:#fbf5e6!important;color:#4a3b28!important}
+body.mc-sepia .modal,body.mc-sepia .mc-pop,body.mc-sepia #mcRefPanel{background:#fbf5e6!important;color:#4a3b28!important}
+/* Tema alto contraste */
+body.mc-contrast,body.mc-contrast.light,body.mc-contrast.dark{background:#000!important;color:#fff!important}
+body.mc-contrast .middle,body.mc-contrast .editor,body.mc-contrast #taskboard,body.mc-contrast .modal,body.mc-contrast .mc-pop,body.mc-contrast #mcRefPanel{background:#000!important;color:#fff!important}
+body.mc-contrast .listhead h1,body.mc-contrast .title,body.mc-contrast .content,body.mc-contrast .item,body.mc-contrast .item p,body.mc-contrast .item small{color:#fff!important}
+body.mc-contrast .item{background:#111!important;border:1px solid #fff!important}
+body.mc-contrast .toolbar button,body.mc-contrast .toolbar select,body.mc-contrast .sorts button{color:#ffff00!important}
+body.mc-contrast a{color:#00e5ff!important}
+body.mc-contrast .title,body.mc-contrast .content{background:#000!important}
+@media(max-width:900px){#mcRefPanel{width:94vw}}
+</style>
+<script id="mc-12-itens-script">
+(function(){
+'use strict';
+var S=db.settings=db.settings||{};
+function toast2(msg,ms){var t=document.getElementById('mcToast');if(!t){t=document.createElement('div');t.id='mcToast';t.setAttribute('role','status');document.body.appendChild(t);}t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},ms||4200);}
+function plain(html){var d=document.createElement('div');d.innerHTML=html||'';var t=(d.innerText||d.textContent||'').trim();return t||String(html||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();}
+function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+function isSecret2(n){return !!(n&&n.secret&&n.secret.data);}
+function noteText(n){return isSecret2(n)?'':plain(n.html);}
+function searchMatch(n,q){
+  var words=norm(q).split(/\s+/).filter(Boolean);if(!words.length)return true;
+  var hay=norm((n.title||'')+' '+noteText(n)+' '+(n.tags||[]).join(' ')+' '+(n.book||''));
+  return words.every(function(w){return hay.indexOf(w)>=0;});
+}
+function nextRecurrence(iso,rule){
+  var d=new Date(iso);if(isNaN(d))return null;
+  if(rule==='weekly'){d.setDate(d.getDate()+7);return d.toISOString();}
+  if(rule==='monthly'){
+    var day=d.getDate(),y=d.getFullYear(),m=d.getMonth()+1;
+    var last=new Date(y,m+1,0).getDate();
+    d.setDate(1);d.setMonth(m);d.setDate(Math.min(day,last));
+    return d.toISOString();
+  }
+  return null;
+}
+function mergeNotesData(notes){
+  var title=(notes[0]&&notes[0].title)||'Notas juntadas';
+  var html=notes.map(function(n){
+    return '<h2>'+esc(n.title||'Sem título')+'</h2>'+(isSecret2(n)?'<p><i>Nota com senha — conteúdo não incluído.</i></p>':(n.html||'<p><br></p>'));
+  }).join('<hr>');
+  var tags=[];notes.forEach(function(n){(n.tags||[]).forEach(function(t){if(tags.indexOf(t)<0)tags.push(t);});});
+  return {title:title,html:html,tags:tags};
+}
+function parseWhatsApp(text){
+  var lines=String(text||'').split(/\r?\n/),msgs=[];
+  lines.forEach(function(line){
+    var m=line.match(/^\[?(\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4})[,\s]+(\d{1,2}:\d{2}(?::\d{2})?)\]?\s*-?\s*([^:]{1,60}):\s*(.*)$/);
+    if(m)msgs.push({when:m[1]+' '+m[2],who:m[3].trim(),text:m[4]});
+    else if(msgs.length&&line.trim())msgs[msgs.length-1].text+='\n'+line;
+  });
+  return msgs;
+}
+function parseKeepJson(obj){
+  if(!obj||typeof obj!=='object')return null;
+  var title=obj.title||'',text=obj.textContent||'';
+  if(Array.isArray(obj.listContent))text=obj.listContent.map(function(i){return (i.isChecked?'☑ ':'☐ ')+(i.text||'');}).join('\n');
+  if(!title&&!text)return null;
+  var tags=(obj.labels||[]).map(function(l){return l&&l.name;}).filter(Boolean);
+  var created=obj.createdTimestampUsec?new Date(obj.createdTimestampUsec/1000).toISOString():null;
+  return {title:title||text.split('\n')[0].slice(0,70),text:text,tags:tags,created:created,archived:!!obj.isArchived,trashed:!!obj.isTrashed};
+}
+function mdToHtml(md){
+  var lines=String(md||'').split(/\r?\n/),out=[],inList=false;
+  function inline(s){return esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\*([^*]+)\*/g,'<i>$1</i>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2">$1</a>');}
+  lines.forEach(function(line){
+    var h=line.match(/^(#{1,3})\s+(.*)/),li=line.match(/^\s*[-*]\s+(.*)/),task=line.match(/^\s*[-*]\s+\[( |x|X)\]\s+(.*)/);
+    if(task){if(!inList){out.push('<ul>');inList=true;}out.push('<li>'+(task[1].toLowerCase()==='x'?'☑ ':'☐ ')+inline(task[2])+'</li>');return;}
+    if(li){if(!inList){out.push('<ul>');inList=true;}out.push('<li>'+inline(li[1])+'</li>');return;}
+    if(inList){out.push('</ul>');inList=false;}
+    if(h)out.push('<h'+h[1].length+'>'+inline(h[2])+'</h'+h[1].length+'>');
+    else if(line.trim())out.push('<p>'+inline(line)+'</p>');
+  });
+  if(inList)out.push('</ul>');
+  return out.join('')||'<p><br></p>';
+}
+function importKey(title,created){return norm(title)+'|'+String(created||'').slice(0,10);}
+function addImported(item,source){
+  if(item.trashed)return 'skip';
+  var key=importKey(item.title,item.created);
+  var exists=db.notes.some(function(n){return importKey(n.title,n.created)===key||(item.importId&&n.importId===item.importId);});
+  if(exists)return 'dup';
+  db.notes.unshift({id:uid(),title:item.title||'Sem título',html:item.html||mdToHtml(item.text||''),book:bookFilter||db.books[0],tags:item.tags||[],favorite:false,deleted:false,created:item.created||date(),updated:date(),reminder:null,pinned:false,archived:!!item.archived,inbox:true,history:[],linkedNoteIds:[],importId:item.importId||undefined,importSource:source});
+  return 'ok';
+}
+/* ZIP mínimo: stored + deflate (DecompressionStream) */
+async function unzipEntries(file){
+  var buf=new Uint8Array(await file.arrayBuffer()),view=new DataView(buf.buffer),entries=[];
+  var eocd=-1;
+  for(var i=buf.length-22;i>=Math.max(0,buf.length-66000);i--){if(view.getUint32(i,true)===0x06054b50){eocd=i;break;}}
+  if(eocd<0)throw new Error('Não parece um arquivo .zip válido.');
+  var count=view.getUint16(eocd+10,true),off=view.getUint32(eocd+16,true);
+  for(var c=0;c<count;c++){
+    if(view.getUint32(off,true)!==0x02014b50)break;
+    var method=view.getUint16(off+10,true),size=view.getUint32(off+20,true),
+        nameLen=view.getUint16(off+28,true),extraLen=view.getUint16(off+30,true),commentLen=view.getUint16(off+32,true),
+        localOff=view.getUint32(off+42,true);
+    var name=new TextDecoder().decode(buf.slice(off+46,off+46+nameLen));
+    var lNameLen=view.getUint16(localOff+26,true),lExtraLen=view.getUint16(localOff+28,true);
+    var dataStart=localOff+30+lNameLen+lExtraLen;
+    entries.push({name:name,method:method,data:buf.slice(dataStart,dataStart+size)});
+    off+=46+nameLen+extraLen+commentLen;
+  }
+  for(var e=0;e<entries.length;e++){
+    var en=entries[e];
+    if(en.method===8){
+      var ds=new DecompressionStream('deflate-raw');
+      var stream=new Blob([en.data]).stream().pipeThrough(ds);
+      en.data=new Uint8Array(await new Response(stream).arrayBuffer());
+    }
+    en.text=new TextDecoder('utf-8',{fatal:false}).decode(en.data);
+  }
+  return entries;
+}
+
+/* ---------- 2. Busca sem acento, várias palavras ---------- */
+var origFiltered=filtered;
+filtered=function(){
+  var q=$('#search').value;
+  if(!q.trim())return origFiltered();
+  var keep=$('#search').value;$('#search').value='';
+  var arr;
+  try{arr=origFiltered();}finally{$('#search').value=keep;}
+  return arr.filter(function(n){return searchMatch(n,q);});
+};
+function renderSavedSearches(){
+  var box=document.getElementById('mcSavedSearches');if(!box)return;
+  var list=S.savedSearches||[];
+  box.innerHTML=list.length?'<div class="side-label" style="margin-top:8px">BUSCAS SALVAS</div>'+list.map(function(q,i){
+    return '<div class="mc-saved-search"><button class="book mc-ss-open" data-ss="'+i+'"><span>⌕</span><span>'+esc(q)+'</span></button><button class="mc-ss-del" data-ss-del="'+i+'" title="Apagar busca salva">×</button></div>';
+  }).join(''):'';
+  box.querySelectorAll('[data-ss]').forEach(function(b){b.onclick=function(){
+    $('#search').value=(S.savedSearches||[])[Number(b.dataset.ss)]||'';view='all';bookFilter=null;render();
+  };});
+  box.querySelectorAll('[data-ss-del]').forEach(function(b){b.onclick=function(){
+    S.savedSearches.splice(Number(b.dataset.ssDel),1);persist();renderSavedSearches();
+  };});
+}
+
+/* ---------- 1. Formatação completa ---------- */
+function exec(cmd,val){$('#content').focus();document.execCommand(cmd,false,val||null);save();refreshFmtState();}
+function insertHtml(html){$('#content').focus();document.execCommand('insertHTML',false,html);save();}
+function popover(anchor,html){
+  closePop();
+  var p=document.createElement('div');p.className='mc-pop';p.id='mcPop';p.innerHTML=html;
+  document.body.appendChild(p);
+  var r=anchor.getBoundingClientRect();
+  p.style.left=Math.max(8,Math.min(r.left,window.innerWidth-p.offsetWidth-8))+'px';
+  p.style.top=(r.bottom+6)+'px';
+  setTimeout(function(){document.addEventListener('pointerdown',popOutside);},0);
+  return p;
+}
+function popOutside(e){var p=document.getElementById('mcPop');if(p&&!p.contains(e.target))closePop();}
+function closePop(){var p=document.getElementById('mcPop');if(p)p.remove();document.removeEventListener('pointerdown',popOutside);}
+var COLORS=['#000000','#c0392b','#e67e22','#b7950b','#16a36a','#2471a3','#7d3c98','#d6336c','#666666','#ffffff'];
+var MARKS=['#fff1a8','#c8f7c5','#bde0fe','#ffc8dd','#e2d4f7','#ffd8a8','transparent'];
+var EMOJIS=['😀','😂','😍','🤔','👍','👏','🙏','💪','❤️','⭐','🔥','✅','❌','⚠️','📌','📅','⏰','💡','📎','📷','🎵','🏠','💼','💰','🛒','🚗','✈️','🎂','☕','🌿','🐶','🎉'];
+function refreshFmtState(){
+  [['bold','[data-cmd="bold"]'],['italic','[data-cmd="italic"]'],['underline','[data-cmd="underline"]'],['strikeThrough','[data-cmd="strikeThrough"]'],['insertUnorderedList','[data-cmd="insertUnorderedList"]'],['insertOrderedList','[data-cmd="insertOrderedList"]'],['justifyLeft','#mcAlignL'],['justifyCenter','#mcAlignC'],['justifyRight','#mcAlignR'],['justifyFull','#mcAlignJ']].forEach(function(pair){
+    var b=document.querySelector('.toolbar '+pair[1]);if(!b)return;
+    var on=false;try{on=document.queryCommandState(pair[0]);}catch(e){}
+    b.classList.toggle('mc-fmt-on',!!on);
+  });
+}
+function slashMenu(anchorRect){
+  var items=[
+    ['Título 1',function(){exec('formatBlock','H1');}],['Título 2',function(){exec('formatBlock','H2');}],
+    ['Lista',function(){exec('insertUnorderedList');}],['Lista numerada',function(){exec('insertOrderedList');}],
+    ['Tarefa',function(){insertHtml('<label><input type="checkbox"> Tarefa</label><br>');}],
+    ['Citação',function(){exec('formatBlock','BLOCKQUOTE');}],
+    ['Bloco de destaque',function(){insertHtml('<div class="mc-callout">💡 Destaque</div><p><br></p>');}],
+    ['Tabela',function(){insertTable();}],['Linha divisória',function(){insertHtml('<hr><p><br></p>');}],
+    ['Data e hora',function(){insertHtml(esc(new Date().toLocaleString('pt-BR'))+' ');}],
+    ['Desenhar à mão',function(){drawDialog();}]
+  ];
+  var fake={getBoundingClientRect:function(){return anchorRect;}};
+  var p=popover(fake,items.map(function(it,i){return '<button data-slash="'+i+'">'+esc(it[0])+'</button>';}).join(''));
+  p.querySelectorAll('[data-slash]').forEach(function(b){b.onclick=function(){
+    closePop();
+    /* apaga a barra digitada */
+    var sel=window.getSelection();
+    if(sel.rangeCount){var r=sel.getRangeAt(0);try{r.setStart(r.startContainer,Math.max(0,r.startOffset-1));r.deleteContents();}catch(e){}}
+    items[Number(b.dataset.slash)][1]();
+  };});
+}
+function insertTable(){
+  modal('Inserir tabela','<label>Linhas <input id="mcTblRows" type="number" min="1" max="20" value="3" style="width:80px"></label> <label>Colunas <input id="mcTblCols" type="number" min="1" max="10" value="3" style="width:80px"></label>',function(){
+    var rows=Math.min(20,Math.max(1,Number(document.getElementById('mcTblRows').value)||3));
+    var cols=Math.min(10,Math.max(1,Number(document.getElementById('mcTblCols').value)||3));
+    var html='<table><tbody>';
+    for(var r=0;r<rows;r++){html+='<tr>';for(var c=0;c<cols;c++)html+='<td> </td>';html+='</tr>';}
+    insertHtml(html+'</tbody></table><p><br></p>');
+  });
+}
+
+/* ---------- 7. Desenhar à mão + OCR de foto ---------- */
+function drawDialog(){
+  if(!current()){toast2('Abra uma nota primeiro.');return;}
+  modal('Desenhar à mão','<canvas id="mcDrawCanvas" width="900" height="520"></canvas><p style="font-size:12px;color:var(--muted)">Desenhe com o dedo ou o mouse. Ao confirmar, o desenho entra na nota como imagem.</p><button id="mcDrawClear" type="button">Limpar</button>',function(){
+    var cv=document.getElementById('mcDrawCanvas');
+    insertHtml('<p><img src="'+cv.toDataURL('image/png')+'" style="max-width:100%"></p><p><br></p>');
+    toast2('Desenho inserido na nota. ✏️');
+  });
+  setTimeout(function(){
+    var cv=document.getElementById('mcDrawCanvas');if(!cv)return;
+    var ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);
+    ctx.strokeStyle='#123528';ctx.lineWidth=4;ctx.lineCap='round';ctx.lineJoin='round';
+    var drawing=false,last=null;
+    function pos(e){var r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height};}
+    cv.addEventListener('pointerdown',function(e){drawing=true;last=pos(e);cv.setPointerCapture(e.pointerId);});
+    cv.addEventListener('pointermove',function(e){if(!drawing)return;var p=pos(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p;});
+    cv.addEventListener('pointerup',function(){drawing=false;});
+    document.getElementById('mcDrawClear').onclick=function(){ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);};
+  },30);
+}
+async function ocrImageFile(file){
+  if(!current()){toast2('Abra uma nota primeiro.');return;}
+  toast2('Lendo o texto da imagem… pode demorar um pouco na primeira vez.',9000);
+  try{
+    var T=await loadTesseract();
+    var worker=await T.createWorker('por');
+    var res=await worker.recognize(file);
+    await worker.terminate();
+    var text=(res&&res.data&&res.data.text||'').trim();
+    if(!text){toast2('Não achei texto nessa imagem. Tente uma foto mais nítida.');return;}
+    insertHtml('<p>'+esc(text).replace(/\n/g,'<br>')+'</p><p><br></p>');
+    toast2('Texto da imagem inserido na nota. 📷');
+  }catch(e){toast2('Não foi possível ler a imagem: '+(e.message||e)+' (precisa de internet na primeira vez).',8000);}
+}
+
+/* ---------- 8. Traduzir (gratuito, MyMemory) ---------- */
+async function translateText(text,from,to){
+  var chunks=[],s=text;
+  while(s.length>450){var cut=s.lastIndexOf(' ',450);if(cut<100)cut=450;chunks.push(s.slice(0,cut));s=s.slice(cut);}
+  chunks.push(s);
+  var out=[];
+  for(var i=0;i<chunks.length;i++){
+    var url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(chunks[i])+'&langpair='+from+'|'+to;
+    var r=await fetch(url);var d=await r.json();
+    if(!d||!d.responseData||!d.responseData.translatedText)throw new Error('serviço de tradução não respondeu');
+    out.push(d.responseData.translatedText);
+  }
+  return out.join(' ');
+}
+function translateDialog(){
+  var n=current();if(!n){toast2('Abra uma nota primeiro.');return;}
+  if(isSecret2(n)){toast2('Destranque a nota antes de traduzir.');return;}
+  var sel=String(window.getSelection()||'').trim();
+  var text=sel||plain(n.html);
+  if(!text){toast2('A nota está vazia.');return;}
+  modal('Traduzir '+(sel?'trecho selecionado':'a nota'),
+    '<label>De <select id="mcTrFrom"><option value="pt">Português</option><option value="en">Inglês</option><option value="es">Espanhol</option></select></label> '+
+    '<label>Para <select id="mcTrTo"><option value="en">Inglês</option><option value="pt">Português</option><option value="es">Espanhol</option></select></label>'+
+    '<p style="font-size:12px;color:var(--muted)">Usa um serviço gratuito de tradução (precisa de internet). O texto traduzido entra no fim da nota, sem apagar o original.</p><div id="mcTrOut" style="white-space:pre-wrap"></div>',
+    async function(){
+      var from=document.getElementById('mcTrFrom').value,to=document.getElementById('mcTrTo').value;
+      toast2('Traduzindo…');
+      try{
+        var translated=await translateText(text,from,to);
+        insertHtml('<hr><p><b>Tradução:</b></p><p>'+esc(translated).replace(/\n/g,'<br>')+'</p><p><br></p>');
+        toast2('Tradução inserida no fim da nota. 🌐');
+      }catch(e){toast2('Não foi possível traduzir: '+(e.message||e),8000);}
+    });
+}
+
+/* ---------- 4. Juntar notas ---------- */
+function mergeSelected(){
+  var notes=db.notes.filter(function(n){return selectedNoteIds.has(n.id)&&!n.deleted;});
+  if(notes.length<2){toast2('Selecione pelo menos duas notas na lista.');return;}
+  if(notes.some(isSecret2)){toast2('Há nota com senha na seleção. Destranque ou tire ela da seleção.');return;}
+  modal('Juntar '+notes.length+' notas',
+    '<p>Será criada <b>uma nota nova</b> com o conteúdo de todas, na ordem da lista.</p>'+
+    '<label style="display:block;margin:10px 0"><input type="checkbox" id="mcMergeTrash"> Depois de juntar, mandar as notas originais para a lixeira</label>'+
+    '<p style="font-size:12px;color:var(--muted)">Sem marcar a caixinha, as originais ficam onde estão.</p>',
+    function(){
+      var data=mergeNotesData(notes);
+      var n={id:uid(),title:data.title,html:data.html,book:notes[0].book,tags:data.tags,favorite:false,deleted:false,created:date(),updated:date(),reminder:null,pinned:false,archived:false,inbox:true,history:[],linkedNoteIds:[]};
+      db.notes.unshift(n);
+      if(document.getElementById('mcMergeTrash').checked)notes.forEach(function(x){x.deleted=true;x.deletedAt=date();x.updated=date();});
+      selectedNoteIds.clear();persist();open(n.id);
+      toast2(notes.length+' notas juntadas numa só. 🧩');
+    });
+}
+
+/* ---------- 5. Importar de outros lugares ---------- */
+async function importAnyFiles(files){
+  var ok=0,dup=0,skip=0;
+  for(var f=0;f<files.length;f++){
+    var file=files[f],name=file.name.toLowerCase();
+    try{
+      if(name.endsWith('.zip')){
+        var entries=await unzipEntries(file);
+        for(var e=0;e<entries.length;e++){
+          var en=entries[e],enName=en.name.toLowerCase();
+          if(enName.endsWith('.json')){
+            try{var keep=parseKeepJson(JSON.parse(en.text));if(keep){var r1=addImported(keep,'keep');r1==='ok'?ok++:r1==='dup'?dup++:skip++;}}catch(err){}
+          }else if(enName.endsWith('.md')||enName.endsWith('.markdown')||enName.endsWith('.txt')){
+            var base=en.name.split('/').pop().replace(/\.(md|markdown|txt)$/i,'');
+            var r2=addImported({title:base,text:en.text,tags:[]},'zip');r2==='ok'?ok++:dup++;
+          }
+        }
+      }else if(name.endsWith('.json')){
+        var keep2=parseKeepJson(JSON.parse(await file.text()));
+        if(keep2){var r3=addImported(keep2,'keep');r3==='ok'?ok++:r3==='dup'?dup++:skip++;}
+        else skip++;
+      }else if(name.endsWith('.txt')||name.endsWith('.md')||name.endsWith('.markdown')){
+        var text=await file.text();
+        var msgs=parseWhatsApp(text);
+        if(msgs.length>=3){
+          var html=msgs.map(function(m){return '<p><b>'+esc(m.who)+'</b> <small>'+esc(m.when)+'</small><br>'+esc(m.text).replace(/\n/g,'<br>')+'</p>';}).join('');
+          var r4=addImported({title:'Conversa do WhatsApp — '+file.name.replace(/\.[^.]+$/,''),html:html,tags:['whatsapp']},'whatsapp');
+          r4==='ok'?ok++:dup++;
+        }else{
+          var title=file.name.replace(/\.[^.]+$/,'');
+          var r5=addImported({title:title,text:text,tags:[]},'arquivo');r5==='ok'?ok++:dup++;
+        }
+      }else skip++;
+    }catch(err){skip++;console.warn('Importação:',file.name,err);}
+  }
+  persist();render();
+  toast2('Importação pronta: '+ok+' nota(s) nova(s)'+(dup?', '+dup+' já existia(m) e não duplicou':'')+(skip?', '+skip+' arquivo(s) ignorado(s)':'')+'. 📥',8000);
+}
+
+/* ---------- 6. Prazo recorrente + Google Agenda ---------- */
+function calendarLink(n){
+  var start=new Date(n.reminder);if(isNaN(start))return '#';
+  var end=new Date(start.getTime()+3600000);
+  function fmt(d){return d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');}
+  var recur=n.reminderRepeat==='weekly'?'&recur=RRULE:FREQ=WEEKLY':n.reminderRepeat==='monthly'?'&recur=RRULE:FREQ=MONTHLY':'';
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Meu Caderno: '+(n.title||'Nota'))+'&dates='+fmt(start)+'/'+fmt(end)+recur;
+}
+function reminderDialog2(){
+  var n=current();if(!n){toast2('Abra uma nota primeiro.');return;}
+  var value=n.reminder?String(n.reminder).slice(0,16):'';
+  modal('Lembrete desta nota',
+    '<label>Data e hora</label><input id="mcRemWhen2" type="datetime-local" value="'+esc(value)+'">'+
+    '<label style="display:block;margin-top:10px">Repetir <select id="mcRemRepeat"><option value="">Não repetir</option><option value="weekly"'+(n.reminderRepeat==='weekly'?' selected':'')+'>Toda semana</option><option value="monthly"'+(n.reminderRepeat==='monthly'?' selected':'')+'>Todo mês</option></select></label>'+
+    (n.reminder?'<p style="margin-top:12px"><a href="'+calendarLink(n)+'" target="_blank" rel="noopener">📅 Mandar para o Google Agenda</a> <small>(abre o evento pronto; não sincroniza de volta)</small></p>':'')+
+    '<p style="font-size:12px;color:var(--muted)">Quando vencer, o caderno avisa com ele aberto. Se repetir, o prazo avança sozinho para a próxima data. Deixe a data vazia e confirme para apagar.</p>',
+    function(){
+      var v=document.getElementById('mcRemWhen2').value;
+      n.reminder=v?new Date(v).toISOString():null;
+      n.reminderRepeat=v?document.getElementById('mcRemRepeat').value||null:null;
+      n.reminderAlerted=false;n.updated=date();persist();render();
+      if(v&&'Notification' in window&&Notification.permission==='default')Notification.requestPermission();
+      toast2(v?'Lembrete marcado para '+new Date(v).toLocaleString('pt-BR')+(n.reminderRepeat?' (repete)':'')+'. ⏰':'Lembrete apagado.');
+    });
+}
+function checkRecurring(){
+  var now=Date.now(),changed=false;
+  db.notes.forEach(function(n){
+    if(n.deleted||!n.reminder||!n.reminderRepeat)return;
+    var guard=0;
+    while(new Date(n.reminder).getTime()<=now&&guard++<60){
+      var next=nextRecurrence(n.reminder,n.reminderRepeat);
+      if(!next)break;
+      n.reminder=next;n.reminderAlerted=false;changed=true;
+    }
+    if(changed)n.updated=date();
+  });
+  if(changed){persist();render();}
+}
+
+/* ---------- 10. Referência lado a lado / flutuante ---------- */
+function refPanel(floating){
+  var panel=document.getElementById('mcRefPanel');
+  if(!panel){
+    panel=document.createElement('aside');panel.id='mcRefPanel';
+    panel.innerHTML='<div id="mcRefHead"><select id="mcRefSelect" aria-label="Nota de referência"></select><button id="mcRefFloat" type="button" title="Janela flutuante">🗔</button><button id="mcRefClose" type="button" title="Fechar referência">×</button></div><div id="mcRefBody"></div>';
+    document.body.appendChild(panel);
+    panel.querySelector('#mcRefClose').onclick=function(){panel.classList.remove('open');};
+    panel.querySelector('#mcRefFloat').onclick=function(){panel.classList.toggle('floating');};
+    panel.querySelector('#mcRefSelect').onchange=function(){showRef(this.value);};
+    var head=panel.querySelector('#mcRefHead'),drag=null;
+    head.addEventListener('pointerdown',function(e){
+      if(!panel.classList.contains('floating')||e.target.closest('button,select'))return;
+      var r=panel.getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top};
+      head.setPointerCapture(e.pointerId);
+    });
+    head.addEventListener('pointermove',function(e){
+      if(!drag)return;
+      panel.style.left=Math.max(0,e.clientX-drag.x)+'px';panel.style.top=Math.max(0,e.clientY-drag.y)+'px';panel.style.right='auto';
+    });
+    head.addEventListener('pointerup',function(){drag=null;});
+  }
+  var notes=db.notes.filter(function(n){return !n.deleted;});
+  var sel=panel.querySelector('#mcRefSelect');
+  sel.innerHTML=notes.map(function(n){return '<option value="'+n.id+'">'+esc(n.title||'Sem título')+(isSecret2(n)?' 🔒':'')+'</option>';}).join('');
+  var other=notes.find(function(n){return n.id!==id;})||notes[0];
+  if(other){sel.value=other.id;showRef(other.id);}
+  panel.classList.toggle('floating',!!floating);
+  panel.classList.add('open');
+}
+function showRef(noteId){
+  var n=db.notes.find(function(x){return x.id===noteId;});
+  var body=document.getElementById('mcRefBody');if(!body)return;
+  if(!n){body.innerHTML='<p>Nota não encontrada.</p>';return;}
+  body.innerHTML='<h2 style="margin-top:0">'+esc(n.title||'Sem título')+'</h2>'+(isSecret2(n)?'<p>🔒 Nota com senha. Abra a nota e destranque para ver o conteúdo.</p>':(n.html||'<p><br></p>'));
+}
+
+/* ---------- 11. Lixeira automática, duplicar caderno ---------- */
+function cleanTrash(){
+  if(!S.trashAutoClean)return 0;
+  var limit=Date.now()-30*86400000,removed=0;
+  db.notes.forEach(function(n){if(n.deleted&&!n.deletedAt)n.deletedAt=date();});
+  var before=db.notes.length;
+  var gone=db.notes.filter(function(n){return n.deleted&&new Date(n.deletedAt).getTime()<limit;});
+  if(gone.length){
+    db.syncDeletedNotes=[...new Set([...(db.syncDeletedNotes||[]),...gone.map(function(n){return n.id;})])];
+    db.notes=db.notes.filter(function(n){return gone.indexOf(n)<0;});
+    removed=before-db.notes.length;
+    persist();render();
+  }
+  return removed;
+}
+function duplicateBookDialog(){
+  var opts=db.books.map(function(b){return '<option value="'+esc(b)+'">'+esc(b)+'</option>';}).join('');
+  modal('Duplicar caderno','<label>Caderno <select id="mcDupBook">'+opts+'</select></label><p style="font-size:12px;color:var(--muted)">Cria um caderno novo com cópia das notas (nota com senha vai cifrada, como está). Cor e ícone você ajusta no ⋯ do caderno, como já fazia.</p>',function(){
+    var name=document.getElementById('mcDupBook').value;
+    var copyName=name+' (cópia)',i=2;
+    while(db.books.includes(copyName))copyName=name+' (cópia '+(i++)+')';
+    db.books.push(copyName);
+    db.bookMeta[copyName]={...(db.bookMeta[name]||{}),parent:''};
+    var count=0;
+    db.notes.filter(function(n){return n.book===name&&!n.deleted;}).forEach(function(n){
+      var c=JSON.parse(JSON.stringify(n));c.id=uid();c.book=copyName;c.created=date();c.updated=date();delete c.dailyKey;delete c.enexGuid;delete c.importId;
+      db.notes.unshift(c);count++;
+    });
+    persist();render();
+    toast2('Caderno "'+copyName+'" criado com '+count+' nota(s). 📚');
+  });
+}
+
+/* ---------- 12. Ortografia, e-mail, cartão PNG ---------- */
+function applySpellcheck(){
+  var c=$('#content');if(!c)return;
+  c.spellcheck=S.spellcheck!==false;c.lang='pt-BR';
+  var t=$('#title');if(t){t.spellcheck=S.spellcheck!==false;t.lang='pt-BR';}
+}
+function exportEmail(){
+  var n=current();if(!n){toast2('Abra uma nota primeiro.');return;}
+  if(isSecret2(n)){toast2('Destranque a nota antes de exportar.');return;}
+  var subject=encodeURIComponent(n.title||'Nota do Meu Caderno');
+  var body=encodeURIComponent(plain(n.html).slice(0,1800));
+  window.location.href='mailto:?subject='+subject+'&body='+body;
+}
+function exportPngCard(){
+  var n=current();if(!n){toast2('Abra uma nota primeiro.');return;}
+  if(isSecret2(n)){toast2('Destranque a nota antes de exportar.');return;}
+  var cv=document.createElement('canvas');cv.width=1080;cv.height=1350;
+  var ctx=cv.getContext('2d');
+  ctx.fillStyle=n.bgColor||'#fffdf8';ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.fillStyle='#123528';ctx.fillRect(0,0,cv.width,110);
+  ctx.fillStyle='#fff';ctx.font='bold 44px system-ui,sans-serif';ctx.fillText('▤ Meu Caderno',56,72);
+  ctx.fillStyle='#26302a';
+  function wrap(text,font,x,y,maxW,lineH,maxLines){
+    ctx.font=font;var words=text.split(/\s+/),line='',lines=0;
+    for(var i=0;i<words.length;i++){
+      var test=line?line+' '+words[i]:words[i];
+      if(ctx.measureText(test).width>maxW&&line){ctx.fillText(line,x,y);y+=lineH;line=words[i];if(++lines>=maxLines)return y;}
+      else line=test;
+    }
+    if(line&&lines<maxLines){ctx.fillText(line,x,y);y+=lineH;}
+    return y;
+  }
+  var y=wrap(n.title||'Sem título','bold 58px system-ui,sans-serif',56,210,cv.width-112,70,3);
+  wrap(plain(n.html),'36px system-ui,sans-serif',56,y+40,cv.width-112,52,16);
+  ctx.font='28px system-ui,sans-serif';ctx.fillStyle='#7a857d';
+  ctx.fillText(new Date(n.updated).toLocaleDateString('pt-BR'),56,cv.height-56);
+  var a=document.createElement('a');
+  a.download=(n.title||'nota').replace(/[\\/:*?"<>|]+/g,'-').slice(0,60)+'.png';
+  a.href=cv.toDataURL('image/png');a.click();
+  toast2('Cartão PNG baixado. 🖼');
+}
+
+/* ---------- 9. Modo Simples e temas ---------- */
+function applyTheme2(){
+  document.body.classList.toggle('mc-sepia',S.theme2==='sepia');
+  document.body.classList.toggle('mc-contrast',S.theme2==='contrast');
+  document.body.classList.toggle('mc-simple',!!S.simpleMode);
+}
+function prefsDialog(){
+  modal('Preferências',
+    '<label style="display:block;margin:8px 0"><input type="checkbox" id="mcPrefSimple"'+(S.simpleMode?' checked':'')+'> Modo Simples (esconde o excesso de botões)</label>'+
+    '<label style="display:block;margin:8px 0">Tema <select id="mcPrefTheme"><option value="">Claro/escuro (botão da lateral)</option><option value="sepia"'+(S.theme2==='sepia'?' selected':'')+'>Sépia</option><option value="contrast"'+(S.theme2==='contrast'?' selected':'')+'>Alto contraste</option></select></label>'+
+    '<label style="display:block;margin:8px 0"><input type="checkbox" id="mcPrefSpell"'+(S.spellcheck!==false?' checked':'')+'> Verificação ortográfica</label>'+
+    '<label style="display:block;margin:8px 0"><input type="checkbox" id="mcPrefTrash"'+(S.trashAutoClean?' checked':'')+'> Lixeira limpa sozinha após 30 dias</label>'+
+    '<p style="font-size:12px;color:var(--muted)">A limpeza da lixeira conta a partir de quando a nota foi para a lixeira; nota antiga sem data começa a contar de hoje.</p>',
+    function(){
+      S.simpleMode=document.getElementById('mcPrefSimple').checked;
+      S.theme2=document.getElementById('mcPrefTheme').value||null;
+      S.spellcheck=document.getElementById('mcPrefSpell').checked;
+      S.trashAutoClean=document.getElementById('mcPrefTrash').checked;
+      persist();applyTheme2();applySpellcheck();
+      var removed=cleanTrash();
+      toast2('Preferências salvas.'+(removed?' Lixeira: '+removed+' nota(s) antiga(s) apagada(s).':''));
+    });
+}
+
+/* ---------- 3. Paleta com notas + guia de atalhos ---------- */
+function shortcutsDialog(){
+  var rows=[['Ctrl+K','Paleta de comandos e notas'],['Ctrl+N','Nova nota'],['Ctrl+Shift+N','Captura rápida'],['Ctrl+S','Salvar'],['Ctrl+H','Localizar e substituir'],['Ctrl+Shift+F','Modo foco'],['Ctrl+Shift+R','Modo leitura'],['Ctrl+Shift+D','Duplicar nota'],['Ctrl+Shift+P','Imprimir nota'],['Ctrl+Shift+T','Temporizador Pomodoro'],['Ctrl+Shift+A','Selecionar notas visíveis'],['/ no começo da linha','Menu de blocos'],['Esc','Fechar janelas']];
+  modal('Guia de atalhos','<table style="width:100%;border-collapse:collapse">'+rows.map(function(r){return '<tr><td style="padding:7px;border-bottom:1px solid var(--line)"><b>'+esc(r[0])+'</b></td><td style="padding:7px;border-bottom:1px solid var(--line)">'+esc(r[1])+'</td></tr>';}).join('')+'</table>',function(){});
+}
+function enhancePalette(){
+  if(typeof COMMANDS!=='undefined'){
+    COMMANDS.push(
+      {name:'Guia de atalhos',hint:'',run:shortcutsDialog},
+      {name:'Nota de hoje',hint:'',run:function(){var b=document.getElementById('mcTodayBtn');if(b)b.click();}},
+      {name:'Juntar notas selecionadas',hint:'',run:mergeSelected},
+      {name:'Nota de referência lado a lado',hint:'',run:function(){refPanel(false);}},
+      {name:'Preferências (Modo Simples e temas)',hint:'',run:prefsDialog},
+      {name:'Duplicar caderno',hint:'',run:duplicateBookDialog}
+    );
+  }
+  renderCommandList=function(query){
+    var q=norm(query||'');
+    var cmds=(typeof COMMANDS!=='undefined'?COMMANDS:[]).filter(function(c){return !q||norm(c.name).indexOf(q)>=0;});
+    var notes=db.notes.filter(function(n){return !n.deleted&&(!q||searchMatch(n,query));}).slice(0,8);
+    $('#commandList').innerHTML=
+      cmds.map(function(c){return '<button class="command-option" data-command="'+COMMANDS.indexOf(c)+'">'+esc(c.name)+'<small>'+esc(c.hint||'Executar comando')+'</small></button>';}).join('')+
+      (notes.length?'<p class="backup-meta" style="margin:10px 0 4px">Notas</p>'+notes.map(function(n){return '<button class="command-option" data-open-note="'+n.id+'">📄 '+esc(n.title||'Sem título')+'<small>'+esc(n.book||'')+'</small></button>';}).join(''):'')+
+      (!cmds.length&&!notes.length?'<p class="backup-meta">Nada encontrado.</p>':'');
+    $('#commandList').querySelectorAll('[data-command]').forEach(function(b){b.onclick=function(){
+      var command=COMMANDS[Number(b.dataset.command)];
+      $('#palette').style.display='none';command.run();
+    };});
+    $('#commandList').querySelectorAll('[data-open-note]').forEach(function(b){b.onclick=function(){
+      $('#palette').style.display='none';open(b.dataset.openNote);
+    };});
+  };
+}
+
+/* ---------- Montagem ---------- */
+function sideBtn(id,label,fn){
+  var foot=document.querySelector('.sidefoot');if(!foot||document.getElementById(id))return null;
+  var b=document.createElement('button');b.type='button';b.id=id;b.className='mc-extra-btn';b.textContent=label;
+  b.addEventListener('click',fn);
+  foot.insertBefore(b,document.getElementById('backup'));
+  return b;
+}
+function toolBtn(id,label,title,fn){
+  var bar=document.querySelector('.toolbar');if(!bar||document.getElementById(id))return null;
+  var b=document.createElement('button');b.type='button';b.id=id;b.textContent=label;b.title=title;
+  b.addEventListener('click',function(){fn(b);});
+  bar.appendChild(b);return b;
+}
+function init12(){
+  /* busca salva */
+  var searchInput=$('#search');
+  if(searchInput&&!document.getElementById('mcSaveSearchBtn')){
+    var ssBox=document.createElement('div');ssBox.id='mcSavedSearches';
+    searchInput.parentNode.insertBefore(ssBox,document.getElementById('new'));
+    var ssBtn=document.createElement('button');ssBtn.type='button';ssBtn.id='mcSaveSearchBtn';
+    ssBtn.textContent='★ Salvar esta busca';
+    ssBtn.style.cssText='background:transparent;border:0;color:#aab4ad;text-align:left;padding:0 4px;cursor:pointer;font-size:11px';
+    searchInput.parentNode.insertBefore(ssBtn,ssBox);
+    ssBtn.onclick=function(){
+      var q=searchInput.value.trim();if(!q){toast2('Digite uma busca primeiro.');return;}
+      S.savedSearches=S.savedSearches||[];
+      if(S.savedSearches.indexOf(q)<0)S.savedSearches.push(q);
+      persist();renderSavedSearches();toast2('Busca salva na lateral. ★');
+    };
+    renderSavedSearches();
+  }
+  /* formatação */
+  toolBtn('mcAlignL','⇤','Alinhar à esquerda',function(){exec('justifyLeft');});
+  toolBtn('mcAlignC','⇔','Centralizar',function(){exec('justifyCenter');});
+  toolBtn('mcAlignR','⇥','Alinhar à direita',function(){exec('justifyRight');});
+  toolBtn('mcAlignJ','☰','Justificar',function(){exec('justifyFull');});
+  toolBtn('mcTextColor','A🎨','Cor do texto',function(b){
+    var p=popover(b,'<b>Cor do texto</b><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px">'+COLORS.map(function(c){return '<button data-color="'+c+'" title="'+c+'" style="background:'+c+';height:30px;border:1px solid #999;border-radius:8px"></button>';}).join('')+'</div>');
+    p.querySelectorAll('[data-color]').forEach(function(x){x.onclick=function(){closePop();exec('foreColor',x.dataset.color);};});
+  });
+  toolBtn('mcMark','🖍','Marca-texto',function(b){
+    var p=popover(b,'<b>Marca-texto</b><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px">'+MARKS.map(function(c){return '<button data-mark="'+c+'" title="'+(c==='transparent'?'Sem marca':c)+'" style="background:'+(c==='transparent'?'#fff':c)+';height:30px;border:1px solid #999;border-radius:8px">'+(c==='transparent'?'✕':'')+'</button>';}).join('')+'</div>');
+    p.querySelectorAll('[data-mark]').forEach(function(x){x.onclick=function(){closePop();exec('hiliteColor',x.dataset.mark);};});
+  });
+  toolBtn('mcClearFmt','🧹','Limpar formatação',function(){exec('removeFormat');});
+  toolBtn('mcIndent','⇥|','Aumentar recuo',function(){exec('indent');});
+  toolBtn('mcOutdent','|⇤','Diminuir recuo',function(){exec('outdent');});
+  toolBtn('mcTable2','▦ Tabela','Inserir tabela',insertTable);
+  toolBtn('mcCallout','💡 Destaque','Bloco de destaque',function(){insertHtml('<div class="mc-callout">💡 Destaque</div><p><br></p>');});
+  toolBtn('mcEmoji','😀','Inserir emoji',function(b){
+    var p=popover(b,'<div class="mc-emoji-grid">'+EMOJIS.map(function(e){return '<button data-emoji="'+e+'">'+e+'</button>';}).join('')+'</div>');
+    p.querySelectorAll('[data-emoji]').forEach(function(x){x.onclick=function(){closePop();insertHtml(x.dataset.emoji);};});
+  });
+  toolBtn('mcDateTime','🕐 Data/hora','Inserir data e hora',function(){insertHtml(esc(new Date().toLocaleString('pt-BR'))+' ');});
+  toolBtn('mcDrawBtn','✏️ Desenhar','Desenhar à mão',drawDialog);
+  var ocrInput=document.createElement('input');ocrInput.type='file';ocrInput.accept='image/*';ocrInput.hidden=true;ocrInput.id='mcOcrFile';
+  document.body.appendChild(ocrInput);
+  ocrInput.addEventListener('change',function(){if(ocrInput.files[0])ocrImageFile(ocrInput.files[0]);ocrInput.value='';});
+  toolBtn('mcOcrBtn','📷 Ler foto','Ler texto de foto ou print (OCR)',function(){ocrInput.click();});
+  toolBtn('mcTranslateBtn','🌐 Traduzir','Traduzir trecho ou nota',translateDialog);
+  toolBtn('mcRefBtn','📖 Referência','Nota de referência lado a lado',function(){refPanel(false);});
+  toolBtn('mcFloatBtn','🗔 Flutuante','Janela flutuante da nota de referência',function(){refPanel(true);});
+  toolBtn('mcEmailBtn','✉ E-mail','Exportar por e-mail',exportEmail);
+  toolBtn('mcPngBtn','🖼 PNG','Exportar como cartão PNG',exportPngCard);
+  var simpleBtn=toolBtn('mcSimpleBtn','','Modo Simples: esconde o excesso de botões',function(){
+    S.simpleMode=!S.simpleMode;persist();applyTheme2();refreshSimpleLabel();
+    toast2(S.simpleMode?'Modo Simples ligado. Só o essencial.':'Modo Simples desligado.');
+  });
+  function refreshSimpleLabel(){if(simpleBtn)simpleBtn.textContent=S.simpleMode?'✨ Simples ✓':'✨ Simples';}
+  refreshSimpleLabel();
+  /* menu "/" e botões acesos */
+  var content=$('#content');
+  if(content){
+    content.addEventListener('keyup',function(e){
+      if(e.key!=='/')return;
+      var sel=window.getSelection();if(!sel.rangeCount)return;
+      var r=sel.getRangeAt(0),node=r.startContainer;
+      var before=node.nodeType===3?node.textContent.slice(0,r.startOffset):'';
+      if(before==='/'||before.endsWith('\n/')||before.trim()==='/'){
+        var rect=r.getBoundingClientRect();
+        slashMenu({left:rect.left,bottom:rect.bottom+4});
+      }
+    });
+    document.addEventListener('selectionchange',function(){
+      var sel=window.getSelection();
+      if(sel.rangeCount&&content.contains(sel.anchorNode))refreshFmtState();
+    });
+  }
+  /* juntar notas na barra de seleção */
+  var bulk=document.getElementById('bulkToolbar');
+  if(bulk&&!document.getElementById('bulkMerge')){
+    var mb=document.createElement('button');mb.type='button';mb.id='bulkMerge';mb.textContent='🧩 Juntar';
+    mb.title='Juntar notas selecionadas numa só';
+    mb.onclick=mergeSelected;
+    bulk.insertBefore(mb,document.getElementById('bulkClear'));
+  }
+  /* importar de outros lugares */
+  var impInput=document.createElement('input');impInput.type='file';impInput.multiple=true;
+  impInput.accept='.zip,.json,.txt,.md,.markdown';impInput.hidden=true;impInput.id='mcImportAnyFile';
+  document.body.appendChild(impInput);
+  impInput.addEventListener('change',function(){if(impInput.files.length)importAnyFiles([...impInput.files]);impInput.value='';});
+  sideBtn('mcImportAnyBtn','📥 Importar (Keep, WhatsApp, Notion…)',function(){impInput.click();});
+  sideBtn('mcDupBookBtn','📚 Duplicar caderno',duplicateBookDialog);
+  sideBtn('mcPrefsBtn','⚙ Preferências',prefsDialog);
+  sideBtn('mcShortcutsBtn','⌨ Guia de atalhos',shortcutsDialog);
+  /* lembrete recorrente substitui o diálogo anterior */
+  var remindBtn=$('#remind');if(remindBtn)remindBtn.onclick=reminderDialog2;
+  setInterval(checkRecurring,30000);setTimeout(checkRecurring,3000);
+  /* lixeira automática */
+  setTimeout(function(){var r=cleanTrash();if(r)toast2('Lixeira limpa: '+r+' nota(s) com mais de 30 dias apagada(s).');},5000);
+  enhancePalette();
+  applyTheme2();applySpellcheck();
+  if(current())open(id);else render();
+}
+window.__mc12={norm:norm,searchMatch:searchMatch,nextRecurrence:nextRecurrence,mergeNotesData:mergeNotesData,parseWhatsApp:parseWhatsApp,parseKeepJson:parseKeepJson,mdToHtml:mdToHtml,importKey:importKey,calendarLink:calendarLink,unzipEntries:unzipEntries};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init12);
+else init12();
 })();
 </script>
 </body></html>
