@@ -2,7 +2,7 @@
    Página principal e version.json: rede primeiro (o aviso de nova
    versão continua funcionando). Arquivos do aplicativo: cache
    primeiro, atualizando em segundo plano. */
-const CACHE = 'meu-caderno-2026-12-14-13';
+const CACHE = 'meu-caderno-2026-12-14-14';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
   './firebase-config.js', './firebase-adapter.js', './cloud-ui.js'];
 
