@@ -845,6 +845,75 @@ body.dark #items .note-drag-handle:hover {background:#294535;color:#d9f2df}
   }
 }
 </style>
+<style id="mc-sidebar-hover-uniforme">
+/* Destaque uniforme ao passar o mouse em todos os itens clicáveis da barra lateral.
+   Antes, só a navegação e os cadernos tinham essa regra; os botões do rodapé
+   (Tema, Segurança, Bloquear agora, Conta, Atalhos, backup) e outros itens
+   ficavam sem destaque. */
+.side .profile,
+.side #advancedSearch,
+.side .nav button,
+.side .book,
+.side .sidefoot button,
+.side #addBook,
+.side #manageTags,
+.side [data-bookmenu]{
+  border-radius:6px!important;
+  cursor:pointer!important;
+  transition:background-color .12s ease,color .12s ease!important;
+}
+.side .profile:hover,
+.side #advancedSearch:hover,
+.side .nav button:hover,
+.side .book:hover,
+.side .sidefoot button:hover,
+.side #addBook:hover,
+.side #manageTags:hover,
+.side [data-bookmenu]:hover{
+  background:#1d4d38!important;
+  color:#fff!important;
+}
+/* Botões do rodapé ocupam a largura toda, igual aos itens da navegação,
+   para o destaque não ficar só em volta do texto. */
+.side .sidefoot button{
+  display:block!important;
+  width:calc(100% + 10px)!important;
+  margin:0 -5px!important;
+  padding:8px 10px!important;
+  text-align:left!important;
+  background:transparent;
+  border:0;
+  font:inherit;
+}
+.side #advancedSearch{
+  width:100%!important;
+  padding:6px 10px!important;
+  text-align:left!important;
+}
+.side .book{width:100%}
+.side .mc-book-row .book{width:auto}
+/* Item ativo continua distinguível do simples passar do mouse:
+   fundo um pouco mais claro e a barrinha verde na esquerda. */
+.side .nav button.active,
+.side .nav button.active:hover{
+  background:#20553e!important;
+  color:#fff!important;
+  box-shadow:inset 3px 0 #00c64a!important;
+}
+/* Botões principais do topo da lateral também respondem ao mouse. */
+.side .new{transition:background-color .12s ease!important}
+.side .new:hover{background:#00bf45!important;color:#fff!important}
+.side #newFromTemplate:hover{background:#3d4a41!important;color:#fff!important}
+.side .profile:focus-visible,
+.side #advancedSearch:focus-visible,
+.side .sidefoot button:focus-visible,
+.side #addBook:focus-visible,
+.side #manageTags:focus-visible,
+.side [data-bookmenu]:focus-visible{
+  outline:2px solid #b6d4bd!important;
+  outline-offset:2px!important;
+}
+</style>
 </head><body>
 <!-- Tela de bloqueio do Meu Caderno: nasce visível, cobrindo tudo, antes de qualquer nota aparecer. -->
 <style id="mc-lock-style">
