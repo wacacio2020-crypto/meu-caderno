@@ -972,7 +972,7 @@ body.dark #items .note-drag-handle:hover {background:#294535;color:#d9f2df}
 </div>
 <div class="app" id="app"><aside class="side"><div class="brand"><div class="mark">▤</div><span>Meu Caderno</span></div><div class="profile" id="sideProfile" role="button" tabindex="0" title="Conta Google e sincronização" style="cursor:pointer;display:flex;align-items:center;gap:9px"><img id="sideAvatar" alt="Foto da conta Google" referrerpolicy="no-referrer" style="display:none;width:34px;height:34px;border-radius:50%;object-fit:cover;flex:0 0 auto"><span style="min-width:0"><span id="sideUserName" style="display:block;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Meu espaço pessoal</span><span id="sideUserEmail" style="display:block;font-size:11px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Google não conectado</span><span id="sideSyncState" style="display:block;font-size:10px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">● Modo local — toque para conectar</span></span><span style="margin-left:auto">⌄</span></div><input class="search" id="search" placeholder="⌕  Pesquisar notas..."><button id="advancedSearch" style="background:transparent;border:0;color:#aab4ad;text-align:left;padding:0 4px;cursor:pointer;font-size:11px">⌕ Busca avançada</button><button class="new" id="new">＋ <span>Nova Nota</span></button><button class="new" id="newFromTemplate" style="margin-top:7px;background:#303a34">▧ <span>Usar modelo</span></button><button class="quick-capture-trigger" id="quickCaptureOpen" type="button" title="Captura rápida (Ctrl+Shift+N)">✎ <span>Captura rápida</span><kbd>Ctrl ⇧ N</kbd></button>
 <nav class="nav"><button class="active" data-view="all"><span class="ico">▤</span><span class="txt">Todas as notas</span></button><button data-view="favorites"><span class="ico">★</span><span class="txt">Atalhos</span></button><button data-view="inbox"><span class="ico">⇣</span><span class="txt">Entrada</span></button><button data-view="pinned"><span class="ico">⌖</span><span class="txt">Fixadas</span></button><button data-view="archive"><span class="ico">▤</span><span class="txt">Arquivo</span></button><button data-view="projects"><span class="ico">▦</span><span class="txt">Projetos</span></button><button data-view="calendar"><span class="ico">▦</span><span class="txt">Calendário</span></button><button data-view="stats"><span class="ico">▥</span><span class="txt">Estatísticas</span></button><button data-view="shared"><span class="ico">♧</span><span class="txt">Compartilhadas</span></button><button data-view="tags"><span class="ico">♧</span><span class="txt">Etiquetas</span></button><button data-view="tasks"><span class="ico">☑</span><span class="txt">Tarefas</span></button><button data-view="attachments"><span class="ico">📎</span><span class="txt">Anexos</span></button><button data-view="trash"><span class="ico">▣</span><span class="txt">Lixeira</span></button></nav>
-<div><div class="side-label">CADERNOS <button id="addBook" style="float:right;color:#cbd2ce;background:none;border:0">＋</button></div><div class="books" id="books"></div><div class="side-label" style="margin-top:8px;display:flex;align-items:center;justify-content:space-between">ETIQUETAS <button id="manageTags" title="Gerenciar etiquetas" style="color:#cbd2ce;background:none;border:0;cursor:pointer;font-size:15px">⚙</button></div><div class="books" id="tagcloud"></div></div><div class="sidefoot">MEU CADERNO · WEB<br><span id="mcAppVersion">Versão 2026-12-14-3</span><br><button id="theme" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☼ Tema claro</button><button id="mcSecuritySettings" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">🔒 Segurança e bloqueio</button><button id="cloudAccount" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☁ Conta e sincronização</button><button id="commands" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⌘ Atalhos e comandos</button><button id="backup" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇩ Fazer backup</button><button id="restore" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇧ Restaurar backup</button><input id="restoreFile" type="file" accept="application/json,.json" hidden></div></aside>
+<div><div class="side-label">CADERNOS <button id="addBook" style="float:right;color:#cbd2ce;background:none;border:0">＋</button></div><div class="books" id="books"></div><div class="side-label" style="margin-top:8px;display:flex;align-items:center;justify-content:space-between">ETIQUETAS <button id="manageTags" title="Gerenciar etiquetas" style="color:#cbd2ce;background:none;border:0;cursor:pointer;font-size:15px">⚙</button></div><div class="books" id="tagcloud"></div></div><div class="sidefoot">MEU CADERNO · WEB<br><span id="mcAppVersion">Versão 2026-12-14-4</span><br><button id="theme" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☼ Tema claro</button><button id="mcSecuritySettings" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">🔒 Segurança e bloqueio</button><button id="cloudAccount" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☁ Conta e sincronização</button><button id="commands" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⌘ Atalhos e comandos</button><button id="backup" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇩ Fazer backup</button><button id="restore" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇧ Restaurar backup</button><input id="restoreFile" type="file" accept="application/json,.json" hidden></div></aside>
 <section class="middle"><header class="listhead"><h1 id="heading">Todas as notas</h1><div class="listmeta"><span id="count">0 notas</span><div class="sorts"><button id="sortDate">☷</button><button id="sortTitle">A↕</button></div></div></header><div id="noteOccurrencePanel" class="note-occurrence-panel"></div><div id="bulkToolbar" style="display:none;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--panel);gap:6px;align-items:center;flex-wrap:wrap">
  <strong id="bulkCount" style="font-size:12px;margin-right:auto">0 selecionadas</strong>
  <button id="bulkSelectAll">Selecionar visíveis</button><button id="bulkFavorite">Favoritar</button><button id="bulkArchive">Arquivar</button><button id="bulkMove">Mover</button><button id="bulkDelete">Excluir</button><button id="bulkClear" title="Limpar seleção">×</button>
@@ -1120,7 +1120,7 @@ function mcMergeSnapshot(localData,cloudData){
   }
  });
  const deleted=new Set(merged.syncDeletedNotes||[]);
- merged.notes=(merged.notes||[]).filter(n=>!deleted.has(n.id));
+ merged.notes=(merged.notes||[]).filter(n=>!deleted.has(n.id));merged.notes.forEach((n,i)=>{if(!Number.isFinite(n.ord))n.ord=(i+1)*10});merged.notes.sort((a,b)=>a.ord-b.ord);
  return merged;
 }
 const MC_SYNC_HISTORY_KEY='meu-caderno-sync-history-v1';
@@ -1255,11 +1255,15 @@ if(changed){
  db.activity=db.activity.slice(-2000);
 }
 n.title=nextTitle;n.html=nextHtml;n.updated=date();persist();$('#saveState').textContent='● Salvo';updateEditorStats();render()}
+function mcEnsureOrd(){let min=Infinity;db.notes.forEach(n=>{if(Number.isFinite(n.ord))min=Math.min(min,n.ord)});if(!Number.isFinite(min))min=10;db.notes.forEach((n,i)=>{if(!Number.isFinite(n.ord)){n.ord=min-(db.notes.length-i)*10}})}
+function mcSortByOrd(){mcEnsureOrd();db.notes.sort((a,b)=>a.ord-b.ord)}
+function mcSetSort(v){sort=v;db.settings=db.settings||{};db.settings.sort=v}
+mcEnsureOrd();if(db.settings&&db.settings.sort)sort=db.settings.sort;
 function filtered(){let q=$('#search').value.toLowerCase();return db.notes.filter(n=>view==='trash'?n.deleted:!n.deleted).filter(n=>view==='favorites'?n.favorite:true)
 .filter(n=>view==='inbox'?(n.inbox&&!n.archived):true)
 .filter(n=>view==='pinned'?n.pinned:true)
 .filter(n=>view==='archive'?n.archived:true)
-.filter(n=>view!=='archive'&&view!=='trash'?!n.archived:true).filter(n=>view==='tags'?n.tags.length>0:true).filter(n=>view==='shared'?false:true).filter(n=>bookFilter?n.book===bookFilter:true).filter(n=>tagFilter?n.tags.includes(tagFilter):true).filter(n=>tagFilters.length?(tagFilterMode==='OR'?tagFilters.some(t=>n.tags.includes(t)):tagFilters.every(t=>n.tags.includes(t))):true).filter(n=>!q||(`${n.title} ${n.html.replace(/<[^>]+>/g,' ')} ${n.tags.join(' ')}`).toLowerCase().includes(q)).filter(n=>advancedSearchMatch(n)).sort((a,b)=>sort==='manual'?db.notes.indexOf(a)-db.notes.indexOf(b):sort==='title'?a.title.localeCompare(b.title):new Date(b.updated)-new Date(a.updated))}
+.filter(n=>view!=='archive'&&view!=='trash'?!n.archived:true).filter(n=>view==='tags'?n.tags.length>0:true).filter(n=>view==='shared'?false:true).filter(n=>bookFilter?n.book===bookFilter:true).filter(n=>tagFilter?n.tags.includes(tagFilter):true).filter(n=>tagFilters.length?(tagFilterMode==='OR'?tagFilters.some(t=>n.tags.includes(t)):tagFilters.every(t=>n.tags.includes(t))):true).filter(n=>!q||(`${n.title} ${n.html.replace(/<[^>]+>/g,' ')} ${n.tags.join(' ')}`).toLowerCase().includes(q)).filter(n=>advancedSearchMatch(n)).sort((a,b)=>sort==='manual'?(Number.isFinite(a.ord)?a.ord:db.notes.indexOf(a)*10)-(Number.isFinite(b.ord)?b.ord:db.notes.indexOf(b)*10):sort==='title'?a.title.localeCompare(b.title):new Date(b.updated)-new Date(a.updated))}
 
 
 
@@ -1889,7 +1893,7 @@ const finishPointerReorder=(e)=>{
  let at=db.notes.indexOf(target);
  if(state.after)at++;
  db.notes.splice(at,0,moving);
- sort='manual';
+ db.notes.forEach((n,i)=>{n.ord=(i+1)*10});moving.updated=date();mcSetSort('manual');
  persist();
  render();
 };
@@ -2009,7 +2013,7 @@ $('#search').addEventListener('keydown',e=>{
  else next=Math.max(0,Math.min(results.length-1,activeSearchOccurrenceIndex+step));
  if(next!==activeSearchOccurrenceIndex)results[next].click();
 });
-$('#sortDate').onclick=()=>{sort='updated';render()};$('#sortTitle').onclick=()=>{sort='title';render()};
+$('#sortDate').onclick=()=>{mcSetSort('updated');persist();render()};$('#sortTitle').onclick=()=>{mcSetSort('title');persist();render()};
 function applyNoteEditState(){
  const n=current();if(!n)return;
  const locked=!!n.editLocked;
@@ -2136,8 +2140,7 @@ $('#items').addEventListener('click',e=>{
   }
   if(type==='up'||type==='down'){
    const visible=filtered(),at=visible.findIndex(n=>n.id===note.id),other=visible[at+(type==='up'?-1:1)];if(!other)return;
-   const a=db.notes.findIndex(n=>n.id===note.id),b=db.notes.findIndex(n=>n.id===other.id);if(a<0||b<0)return;
-   [db.notes[a],db.notes[b]]=[db.notes[b],db.notes[a]];sort='manual';persist();render();return;
+   mcEnsureOrd();const tmp=note.ord;note.ord=other.ord;other.ord=tmp;note.updated=date();other.updated=date();mcSetSort('manual');mcSortByOrd();persist();render();return;
   }
  }
  const docs=window.__mcAttachmentDocs||[];
@@ -3269,7 +3272,7 @@ body.dark .mc-edit-badge-completed{background:#173d26;color:#8fe3ae;border-color
    Ao subir uma alteração nova: avançar MC_VERSION, o texto da lateral
    e o version.json, sempre os três juntos. */
 (function(){
-  var MC_VERSION='2026-12-14-3';
+  var MC_VERSION='2026-12-14-4';
   var dismissed=false, checking=false;
   function bar(){
     var b=document.getElementById('mcUpdateBar');
@@ -3315,4 +3318,14 @@ body.dark .mc-edit-badge-completed{background:#173d26;color:#8fe3ae;border-color
   window.addEventListener('online',check);
 })();
 </script>
+<style id="mc-titulo-sem-vazar-style">
+/* Título longo (com ou sem espaços), trecho e etiquetas ficam dentro do cartão */
+#items .item{overflow:hidden!important}
+#items .item-main{min-width:0!important;overflow:hidden!important}
+#items .item h3,#items .item p,#items .item small{max-width:100%!important;overflow-wrap:anywhere!important;word-break:break-word!important}
+#items .item h3{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden!important;text-overflow:ellipsis!important}
+#items .item p{overflow:hidden!important}
+#items .itemflags{display:flex!important;flex-wrap:wrap!important;gap:4px!important;max-width:100%!important}
+#items .itemflags span{max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;overflow-wrap:anywhere!important}
+</style>
 </body></html>
