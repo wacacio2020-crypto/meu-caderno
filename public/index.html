@@ -972,7 +972,7 @@ body.dark #items .note-drag-handle:hover {background:#294535;color:#d9f2df}
 </div>
 <div class="app" id="app"><aside class="side"><div class="brand"><div class="mark">▤</div><span>Meu Caderno</span></div><div class="profile" id="sideProfile" role="button" tabindex="0" title="Conta Google e sincronização" style="cursor:pointer;display:flex;align-items:center;gap:9px"><img id="sideAvatar" alt="Foto da conta Google" referrerpolicy="no-referrer" style="display:none;width:34px;height:34px;border-radius:50%;object-fit:cover;flex:0 0 auto"><span style="min-width:0"><span id="sideUserName" style="display:block;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Meu espaço pessoal</span><span id="sideUserEmail" style="display:block;font-size:11px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Google não conectado</span><span id="sideSyncState" style="display:block;font-size:10px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">● Modo local — toque para conectar</span></span><span style="margin-left:auto">⌄</span></div><input class="search" id="search" placeholder="⌕  Pesquisar notas..."><button id="advancedSearch" style="background:transparent;border:0;color:#aab4ad;text-align:left;padding:0 4px;cursor:pointer;font-size:11px">⌕ Busca avançada</button><button class="new" id="new">＋ <span>Nova Nota</span></button><button class="new" id="newFromTemplate" style="margin-top:7px;background:#303a34">▧ <span>Usar modelo</span></button><button class="quick-capture-trigger" id="quickCaptureOpen" type="button" title="Captura rápida (Ctrl+Shift+N)">✎ <span>Captura rápida</span><kbd>Ctrl ⇧ N</kbd></button>
 <nav class="nav"><button class="active" data-view="all"><span class="ico">▤</span><span class="txt">Todas as notas</span></button><button data-view="favorites"><span class="ico">★</span><span class="txt">Atalhos</span></button><button data-view="inbox"><span class="ico">⇣</span><span class="txt">Entrada</span></button><button data-view="pinned"><span class="ico">⌖</span><span class="txt">Fixadas</span></button><button data-view="archive"><span class="ico">▤</span><span class="txt">Arquivo</span></button><button data-view="projects"><span class="ico">▦</span><span class="txt">Projetos</span></button><button data-view="calendar"><span class="ico">▦</span><span class="txt">Calendário</span></button><button data-view="stats"><span class="ico">▥</span><span class="txt">Estatísticas</span></button><button data-view="shared"><span class="ico">♧</span><span class="txt">Compartilhadas</span></button><button data-view="tags"><span class="ico">♧</span><span class="txt">Etiquetas</span></button><button data-view="tasks"><span class="ico">☑</span><span class="txt">Tarefas</span></button><button data-view="attachments"><span class="ico">📎</span><span class="txt">Anexos</span></button><button data-view="trash"><span class="ico">▣</span><span class="txt">Lixeira</span></button></nav>
-<div><div class="side-label">CADERNOS <button id="addBook" style="float:right;color:#cbd2ce;background:none;border:0">＋</button></div><div class="books" id="books"></div><div class="side-label" style="margin-top:8px;display:flex;align-items:center;justify-content:space-between">ETIQUETAS <button id="manageTags" title="Gerenciar etiquetas" style="color:#cbd2ce;background:none;border:0;cursor:pointer;font-size:15px">⚙</button></div><div class="books" id="tagcloud"></div></div><div class="sidefoot">MEU CADERNO · WEB · VERSÃO CORRIGIDA<br><button id="theme" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☼ Tema claro</button><button id="mcSecuritySettings" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">🔒 Segurança e bloqueio</button><button id="cloudAccount" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☁ Conta e sincronização</button><button id="commands" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⌘ Atalhos e comandos</button><button id="backup" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇩ Fazer backup</button><button id="restore" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇧ Restaurar backup</button><input id="restoreFile" type="file" accept="application/json,.json" hidden></div></aside>
+<div><div class="side-label">CADERNOS <button id="addBook" style="float:right;color:#cbd2ce;background:none;border:0">＋</button></div><div class="books" id="books"></div><div class="side-label" style="margin-top:8px;display:flex;align-items:center;justify-content:space-between">ETIQUETAS <button id="manageTags" title="Gerenciar etiquetas" style="color:#cbd2ce;background:none;border:0;cursor:pointer;font-size:15px">⚙</button></div><div class="books" id="tagcloud"></div></div><div class="sidefoot">MEU CADERNO · WEB<br><span id="mcAppVersion">Versão 2026-12-14-2</span><br><button id="theme" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☼ Tema claro</button><button id="mcSecuritySettings" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">🔒 Segurança e bloqueio</button><button id="cloudAccount" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☁ Conta e sincronização</button><button id="commands" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⌘ Atalhos e comandos</button><button id="backup" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇩ Fazer backup</button><button id="restore" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇧ Restaurar backup</button><input id="restoreFile" type="file" accept="application/json,.json" hidden></div></aside>
 <section class="middle"><header class="listhead"><h1 id="heading">Todas as notas</h1><div class="listmeta"><span id="count">0 notas</span><div class="sorts"><button id="sortDate">☷</button><button id="sortTitle">A↕</button></div></div></header><div id="noteOccurrencePanel" class="note-occurrence-panel"></div><div id="bulkToolbar" style="display:none;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--panel);gap:6px;align-items:center;flex-wrap:wrap">
  <strong id="bulkCount" style="font-size:12px;margin-right:auto">0 selecionadas</strong>
  <button id="bulkSelectAll">Selecionar visíveis</button><button id="bulkFavorite">Favoritar</button><button id="bulkArchive">Arquivar</button><button id="bulkMove">Mover</button><button id="bulkDelete">Excluir</button><button id="bulkClear" title="Limpar seleção">×</button>
@@ -3234,4 +3234,71 @@ body.dark .mc-edit-badge-completed{background:#173d26;color:#8fe3ae;border-color
   #items .item.no-thumb{grid-template-columns:14px 16px minmax(0,1fr) 30px!important}
 }
 </style>
+
+<style id="mc-nova-versao-style">
+/* Aviso discreto de nova versão: nunca recarrega sozinho */
+#mcUpdateBar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:12px;background:#123528;color:#eaf5ee;border:1px solid #2a5a44;border-radius:999px;padding:10px 12px 10px 18px;box-shadow:0 8px 28px rgba(0,0,0,.35);font-size:14px;max-width:calc(100vw - 24px);box-sizing:border-box}
+#mcUpdateBar.show{display:flex}
+#mcUpdateBar button{border:0;cursor:pointer;font:inherit}
+#mcUpdateNow{background:#16a36a;color:#fff;font-weight:700;border-radius:999px;padding:8px 16px;white-space:nowrap}
+#mcUpdateNow:hover{background:#128a5a}
+#mcUpdateLater{background:none;color:#b9d6c4;padding:6px 8px}
+@media print{#mcUpdateBar{display:none!important}}
+</style>
+<script id="mc-nova-versao-script">
+/* Versão visível + vigia de nova versão.
+   A versão desta página fica em MC_VERSION e também em version.json
+   (arquivo bem pequeno). De tempos em tempos, e ao voltar para a aba,
+   o caderno confere o version.json publicado sem usar cache; se a
+   versão de lá for diferente, mostra a barrinha para atualizar.
+   Nunca recarrega sozinho, para não interromper a digitação.
+   Ao subir uma alteração nova: avançar MC_VERSION, o texto da lateral
+   e o version.json, sempre os três juntos. */
+(function(){
+  var MC_VERSION='2026-12-14-2';
+  var dismissed=false, checking=false;
+  function bar(){
+    var b=document.getElementById('mcUpdateBar');
+    if(b)return b;
+    b=document.createElement('div');
+    b.id='mcUpdateBar';
+    b.setAttribute('role','status');
+    b.innerHTML='<span>Nova versão disponível</span>'+
+      '<button type="button" id="mcUpdateNow">Atualizar agora</button>'+
+      '<button type="button" id="mcUpdateLater" aria-label="Agora não">✕</button>';
+    document.body.appendChild(b);
+    document.getElementById('mcUpdateNow').addEventListener('click',function(){
+      try{
+        var u=new URL(location.href);
+        u.searchParams.set('atualizado',Date.now());
+        location.replace(u.toString());
+      }catch(e){ location.reload(); }
+    });
+    document.getElementById('mcUpdateLater').addEventListener('click',function(){
+      dismissed=true;
+      b.classList.remove('show');
+    });
+    return b;
+  }
+  function check(){
+    if(checking||dismissed||!window.fetch)return;
+    checking=true;
+    fetch('./version.json?t='+Date.now(),{cache:'no-store'})
+      .then(function(r){ return r.ok?r.json():null; })
+      .then(function(d){
+        if(d&&d.version&&d.version!==MC_VERSION)bar().classList.add('show');
+      })
+      .catch(function(){/* sem internet ou arquivo ausente: fica quieto */})
+      .then(function(){ checking=false; });
+  }
+  window.__mcCheckVersion=check;
+  window.__mcVersion=MC_VERSION;
+  setTimeout(check,8000);
+  setInterval(check,5*60*1000);
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState==='visible')check();
+  });
+  window.addEventListener('online',check);
+})();
+</script>
 </body></html>
