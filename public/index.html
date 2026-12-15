@@ -972,7 +972,7 @@ body.dark #items .note-drag-handle:hover {background:#294535;color:#d9f2df}
 </div>
 <div class="app" id="app"><aside class="side"><div class="brand"><div class="mark">▤</div><span>Meu Caderno</span></div><div class="profile" id="sideProfile" role="button" tabindex="0" title="Conta Google e sincronização" style="cursor:pointer;display:flex;align-items:center;gap:9px"><img id="sideAvatar" alt="Foto da conta Google" referrerpolicy="no-referrer" style="display:none;width:34px;height:34px;border-radius:50%;object-fit:cover;flex:0 0 auto"><span style="min-width:0"><span id="sideUserName" style="display:block;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Meu espaço pessoal</span><span id="sideUserEmail" style="display:block;font-size:11px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Google não conectado</span><span id="sideSyncState" style="display:block;font-size:10px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">● Modo local — toque para conectar</span></span><span style="margin-left:auto">⌄</span></div><input class="search" id="search" placeholder="⌕  Pesquisar notas..."><button id="advancedSearch" style="background:transparent;border:0;color:#aab4ad;text-align:left;padding:0 4px;cursor:pointer;font-size:11px">⌕ Busca avançada</button><button class="new" id="new">＋ <span>Nova Nota</span></button><button class="new" id="newFromTemplate" style="margin-top:7px;background:#303a34">▧ <span>Usar modelo</span></button><button class="quick-capture-trigger" id="quickCaptureOpen" type="button" title="Captura rápida (Ctrl+Shift+N)">✎ <span>Captura rápida</span><kbd>Ctrl ⇧ N</kbd></button>
 <nav class="nav"><button class="active" data-view="all"><span class="ico">▤</span><span class="txt">Todas as notas</span></button><button data-view="favorites"><span class="ico">★</span><span class="txt">Favoritas</span></button><button data-view="inbox"><span class="ico">⇣</span><span class="txt">Caixa de entrada</span></button><button data-view="pinned"><span class="ico">⌖</span><span class="txt">Fixadas</span></button><button data-view="archive"><span class="ico">▤</span><span class="txt">Arquivo</span></button><button data-view="projects"><span class="ico">▦</span><span class="txt">Projetos</span></button><button data-view="calendar"><span class="ico">▦</span><span class="txt">Calendário</span></button><button data-view="stats"><span class="ico">▥</span><span class="txt">Estatísticas</span></button><button data-view="tags"><span class="ico">♧</span><span class="txt">Etiquetas</span></button><button data-view="tasks"><span class="ico">☑</span><span class="txt">Tarefas</span></button><button data-view="attachments"><span class="ico">📎</span><span class="txt">Anexos</span></button><button data-view="trash"><span class="ico">▣</span><span class="txt">Lixeira</span></button></nav>
-<div><div class="side-label">CADERNOS <button id="addBook" style="float:right;color:#cbd2ce;background:none;border:0">＋</button></div><div class="books" id="books"></div><div class="side-label" style="margin-top:8px;display:flex;align-items:center;justify-content:space-between">ETIQUETAS <button id="manageTags" title="Gerenciar etiquetas" style="color:#cbd2ce;background:none;border:0;cursor:pointer;font-size:15px">⚙</button></div><div class="books" id="tagcloud"></div></div><div class="sidefoot">MEU CADERNO · WEB<br><span id="mcAppVersion">Versão 2026-12-14-12</span><br><button id="theme" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☼ Tema claro</button><button id="mcSecuritySettings" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">🔒 Segurança e bloqueio</button><button id="cloudAccount" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☁ Conta e sincronização</button><button id="commands" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⌘ Buscar ação ou nota</button><button id="backup" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇩ Fazer backup</button><button id="restore" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇧ Restaurar backup</button><input id="restoreFile" type="file" accept="application/json,.json" hidden></div></aside>
+<div><div class="side-label">CADERNOS <button id="addBook" style="float:right;color:#cbd2ce;background:none;border:0">＋</button></div><div class="books" id="books"></div><div class="side-label" style="margin-top:8px;display:flex;align-items:center;justify-content:space-between">ETIQUETAS <button id="manageTags" title="Gerenciar etiquetas" style="color:#cbd2ce;background:none;border:0;cursor:pointer;font-size:15px">⚙</button></div><div class="books" id="tagcloud"></div></div><div class="sidefoot">MEU CADERNO · WEB<br><span id="mcAppVersion">Versão 2026-12-14-13</span><br><button id="theme" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☼ Tema claro</button><button id="mcSecuritySettings" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">🔒 Segurança e bloqueio</button><button id="cloudAccount" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☁ Conta e sincronização</button><button id="commands" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⌘ Buscar ação ou nota</button><button id="backup" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇩ Fazer backup</button><button id="restore" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇧ Restaurar backup</button><input id="restoreFile" type="file" accept="application/json,.json" hidden></div></aside>
 <section class="middle"><header class="listhead"><h1 id="heading">Todas as notas</h1><div class="listmeta"><span id="count">0 notas</span><div class="sorts"><button id="sortDate">☷</button><button id="sortTitle">A↕</button></div></div></header><div id="noteOccurrencePanel" class="note-occurrence-panel"></div><div id="bulkToolbar" style="display:none;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--panel);gap:6px;align-items:center;flex-wrap:wrap">
  <strong id="bulkCount" style="font-size:12px;margin-right:auto">0 selecionadas</strong>
  <button id="bulkSelectAll">Selecionar visíveis</button><button id="bulkFavorite">Favoritar</button><button id="bulkArchive">Arquivar</button><button id="bulkMove">Mover</button><button id="bulkDelete">Excluir</button><button id="bulkClear" title="Limpar seleção">×</button>
@@ -3335,7 +3335,7 @@ body.dark .mc-edit-badge-completed{background:#173d26;color:#8fe3ae;border-color
    Ao subir uma alteração nova: avançar MC_VERSION, o texto da lateral
    e o version.json, sempre os três juntos. */
 (function(){
-  var MC_VERSION='2026-12-14-12';
+  var MC_VERSION='2026-12-14-13';
   var dismissed=false, checking=false;
   function bar(){
     var b=document.getElementById('mcUpdateBar');
@@ -8683,7 +8683,7 @@ body.mc-simple .toolbar #mcSimpleBtn{display:inline-block!important}
 })();
 </script>
 <style id="mc-sidebar-organizada-style">
-/* ===== Barra lateral organizada (versão 2026-12-14-12) =====
+/* ===== Barra lateral organizada (versão 2026-12-14-13) =====
    Só reorganiza os botões que já existiam, com grupos e nomes claros.
    As cores vêm das variáveis dos 50 temas, com reserva verde. */
 .side .mc-org-hidden{display:none!important}
@@ -9159,7 +9159,7 @@ function buildMoreContent(sheet){
   moreProxy(sheet,cleanLabel(byId('theme')),byId('theme'));
   moreProxy(sheet,'⌘ Buscar ação ou nota',byId('commands'));
   moreProxy(sheet,'⌨ Guia de atalhos',byId('mcShortcutsBtn'));
-  sheet.appendChild(make('div','mc-more-meta','Meu Caderno · Versão 2026-12-14-12'));
+  sheet.appendChild(make('div','mc-more-meta','Meu Caderno · Versão 2026-12-14-13'));
 }
 function openMore(){
   var panel=byId('mcMorePanel'),sheet=byId('mcMoreSheet');
@@ -9343,10 +9343,10 @@ function organizeSidebar(){
   var versionBox=make('div','mc-side-version');
   versionBox.textContent='Meu Caderno · Web · ';
   if(version){
-    version.textContent='Versão 2026-12-14-12';
+    version.textContent='Versão 2026-12-14-13';
     versionBox.appendChild(version);
   }else{
-    versionBox.appendChild(document.createTextNode('Versão 2026-12-14-12'));
+    versionBox.appendChild(document.createTextNode('Versão 2026-12-14-13'));
   }
   foot.appendChild(versionBox);
   if(restoreFile)foot.appendChild(restoreFile);
@@ -9418,4 +9418,51 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 else organizeSidebar();
 })();
 </script>
+
+<style id="mc-pill-nao-cobre-style">
+/* ===== Pílula de sincronização sem cobrir a lateral (versão 2026-12-14-13) =====
+   Antes ela ficava fixa no canto inferior esquerdo, por cima do fim da
+   barra lateral (versão e últimos botões escondidos atrás dela).
+   Agora fica no canto inferior direito, sobre a área da nota, e as áreas
+   que rolam ganham espaço reservado embaixo: dá para rolar a lateral, a
+   lista e a nota até o fim sem nada ficar atrás da pílula. Os outros
+   avisos de baixo (nova versão, Desfazer, recados) empilham acima dela,
+   um por vez, sem um cobrir o outro. Vale em todos os temas: só posição
+   e espaço mudam, as cores continuam as do tema. */
+#mcSyncPill{
+  left:auto!important;
+  right:calc(14px + env(safe-area-inset-right,0px))!important;
+  bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;
+  max-width:min(420px,calc(100vw - 28px))!important;
+  box-sizing:border-box!important;
+  text-align:center!important;
+  line-height:1.35!important;
+}
+/* Botão "Bloquear agora" de reserva (só nasce solto se faltar a âncora
+   na lateral): também sai de cima da lateral e fica acima da pílula. */
+body>#mcLockNowBtn{
+  left:auto!important;
+  right:calc(14px + env(safe-area-inset-right,0px))!important;
+  bottom:calc(80px + env(safe-area-inset-bottom,0px))!important;
+}
+/* Avisos de baixo empilhados acima da pílula, sem se cobrirem. */
+#mcUpdateBar{bottom:calc(80px + env(safe-area-inset-bottom,0px))!important}
+#mcUndoBar{bottom:calc(80px + env(safe-area-inset-bottom,0px))!important}
+#mcToast{bottom:calc(80px + env(safe-area-inset-bottom,0px))!important}
+body:has(#mcUpdateBar.show) #mcUndoBar,
+body:has(#mcUpdateBar.show) #mcToast{bottom:calc(142px + env(safe-area-inset-bottom,0px))!important}
+body:has(#mcUndoBar.show) #mcToast{bottom:calc(142px + env(safe-area-inset-bottom,0px))!important}
+body:has(#mcUpdateBar.show):has(#mcUndoBar.show) #mcToast{bottom:calc(204px + env(safe-area-inset-bottom,0px))!important}
+/* Espaço reservado embaixo das áreas que rolam. */
+#items{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}
+.editor>.paper{scroll-padding-bottom:88px!important}
+.editor .tagsbar{margin-bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}
+#mcMoreSheet{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}
+@media(min-width:621px){
+  .side{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}
+}
+/* Diálogos por cima da pílula e dos avisos, nunca atrás deles. */
+.modalbg{z-index:10003!important}
+@media print{#mcSyncPill,#mcUndoBar,#mcToast,#mcUpdateBar{display:none!important}}
+</style>
 </body></html>
