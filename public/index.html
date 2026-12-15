@@ -972,7 +972,7 @@ body.dark #items .note-drag-handle:hover {background:#294535;color:#d9f2df}
 </div>
 <div class="app" id="app"><aside class="side"><div class="brand"><div class="mark">▤</div><span>Meu Caderno</span></div><div class="profile" id="sideProfile" role="button" tabindex="0" title="Conta Google e sincronização" style="cursor:pointer;display:flex;align-items:center;gap:9px"><img id="sideAvatar" alt="Foto da conta Google" referrerpolicy="no-referrer" style="display:none;width:34px;height:34px;border-radius:50%;object-fit:cover;flex:0 0 auto"><span style="min-width:0"><span id="sideUserName" style="display:block;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Meu espaço pessoal</span><span id="sideUserEmail" style="display:block;font-size:11px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Google não conectado</span><span id="sideSyncState" style="display:block;font-size:10px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">● Modo local — toque para conectar</span></span><span style="margin-left:auto">⌄</span></div><input class="search" id="search" placeholder="⌕  Pesquisar notas..."><button id="advancedSearch" style="background:transparent;border:0;color:#aab4ad;text-align:left;padding:0 4px;cursor:pointer;font-size:11px">⌕ Busca avançada</button><button class="new" id="new">＋ <span>Nova Nota</span></button><button class="new" id="newFromTemplate" style="margin-top:7px;background:#303a34">▧ <span>Usar modelo</span></button><button class="quick-capture-trigger" id="quickCaptureOpen" type="button" title="Captura rápida (Ctrl+Shift+N)">✎ <span>Captura rápida</span><kbd>Ctrl ⇧ N</kbd></button>
 <nav class="nav"><button class="active" data-view="all"><span class="ico">▤</span><span class="txt">Todas as notas</span></button><button data-view="favorites"><span class="ico">★</span><span class="txt">Atalhos</span></button><button data-view="inbox"><span class="ico">⇣</span><span class="txt">Entrada</span></button><button data-view="pinned"><span class="ico">⌖</span><span class="txt">Fixadas</span></button><button data-view="archive"><span class="ico">▤</span><span class="txt">Arquivo</span></button><button data-view="projects"><span class="ico">▦</span><span class="txt">Projetos</span></button><button data-view="calendar"><span class="ico">▦</span><span class="txt">Calendário</span></button><button data-view="stats"><span class="ico">▥</span><span class="txt">Estatísticas</span></button><button data-view="shared"><span class="ico">♧</span><span class="txt">Compartilhadas</span></button><button data-view="tags"><span class="ico">♧</span><span class="txt">Etiquetas</span></button><button data-view="tasks"><span class="ico">☑</span><span class="txt">Tarefas</span></button><button data-view="attachments"><span class="ico">📎</span><span class="txt">Anexos</span></button><button data-view="trash"><span class="ico">▣</span><span class="txt">Lixeira</span></button></nav>
-<div><div class="side-label">CADERNOS <button id="addBook" style="float:right;color:#cbd2ce;background:none;border:0">＋</button></div><div class="books" id="books"></div><div class="side-label" style="margin-top:8px;display:flex;align-items:center;justify-content:space-between">ETIQUETAS <button id="manageTags" title="Gerenciar etiquetas" style="color:#cbd2ce;background:none;border:0;cursor:pointer;font-size:15px">⚙</button></div><div class="books" id="tagcloud"></div></div><div class="sidefoot">MEU CADERNO · WEB<br><span id="mcAppVersion">Versão 2026-12-14-6</span><br><button id="theme" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☼ Tema claro</button><button id="mcSecuritySettings" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">🔒 Segurança e bloqueio</button><button id="cloudAccount" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☁ Conta e sincronização</button><button id="commands" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⌘ Atalhos e comandos</button><button id="backup" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇩ Fazer backup</button><button id="restore" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇧ Restaurar backup</button><input id="restoreFile" type="file" accept="application/json,.json" hidden></div></aside>
+<div><div class="side-label">CADERNOS <button id="addBook" style="float:right;color:#cbd2ce;background:none;border:0">＋</button></div><div class="books" id="books"></div><div class="side-label" style="margin-top:8px;display:flex;align-items:center;justify-content:space-between">ETIQUETAS <button id="manageTags" title="Gerenciar etiquetas" style="color:#cbd2ce;background:none;border:0;cursor:pointer;font-size:15px">⚙</button></div><div class="books" id="tagcloud"></div></div><div class="sidefoot">MEU CADERNO · WEB<br><span id="mcAppVersion">Versão 2026-12-14-7</span><br><button id="theme" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☼ Tema claro</button><button id="mcSecuritySettings" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">🔒 Segurança e bloqueio</button><button id="cloudAccount" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☁ Conta e sincronização</button><button id="commands" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⌘ Atalhos e comandos</button><button id="backup" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇩ Fazer backup</button><button id="restore" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇧ Restaurar backup</button><input id="restoreFile" type="file" accept="application/json,.json" hidden></div></aside>
 <section class="middle"><header class="listhead"><h1 id="heading">Todas as notas</h1><div class="listmeta"><span id="count">0 notas</span><div class="sorts"><button id="sortDate">☷</button><button id="sortTitle">A↕</button></div></div></header><div id="noteOccurrencePanel" class="note-occurrence-panel"></div><div id="bulkToolbar" style="display:none;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--panel);gap:6px;align-items:center;flex-wrap:wrap">
  <strong id="bulkCount" style="font-size:12px;margin-right:auto">0 selecionadas</strong>
  <button id="bulkSelectAll">Selecionar visíveis</button><button id="bulkFavorite">Favoritar</button><button id="bulkArchive">Arquivar</button><button id="bulkMove">Mover</button><button id="bulkDelete">Excluir</button><button id="bulkClear" title="Limpar seleção">×</button>
@@ -1035,7 +1035,7 @@ body.dark #items .note-drag-handle:hover {background:#294535;color:#d9f2df}
   <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px"><button id="mcSecuritySettingsCloud" style="border:1px solid var(--line);background:transparent;color:inherit;border-radius:9px;padding:9px 12px">Segurança</button><button id="syncNow" style="border:0;background:var(--green);color:white;border-radius:9px;padding:9px 12px">Sincronizar agora</button><button id="syncHistory" style="border:1px solid var(--line);background:transparent;color:inherit;border-radius:9px;padding:9px 12px">Histórico</button><button id="googleSignIn" style="border:1px solid var(--line);background:transparent;color:inherit;border-radius:9px;padding:9px 12px">Conectar Google para sincronizar</button><button id="googleSignOut" style="display:none;border:1px solid #d66;background:transparent;color:inherit;border-radius:9px;padding:9px 12px">Desconectar conta</button><button id="cloudHelp" style="border:1px solid var(--line);background:transparent;color:inherit;border-radius:9px;padding:9px 12px">Ver instruções</button><button id="closeCloud2" style="background:var(--green);color:white;border:0;border-radius:9px;padding:9px 14px">Entendi</button></div>
  </section>
 </div>
-<div id="mcIdleLock" role="dialog" aria-modal="true" aria-labelledby="mcIdleTitle" style="display:none;position:fixed;inset:0;z-index:2147483646;background:rgba(4,20,14,.96);color:#f3fff7;place-items:center;padding:22px"><section style="width:min(420px,100%);padding:28px;border:1px solid #327553;border-radius:18px;background:#123527;text-align:center;box-shadow:0 24px 80px #0008"><div style="font-size:34px;margin-bottom:12px">🔒</div><h2 id="mcIdleTitle" style="margin:0 0 8px">Meu Caderno bloqueado</h2><p style="color:#c5d8cc;line-height:1.5">Desbloqueie com seu PIN ou autentique novamente sua conta Google.</p><div id="mcIdleAccount" style="font-size:12px;color:#a9cbb6;margin:10px 0"></div><label for="mcIdlePin" style="display:block;text-align:left;font-size:12px;margin:12px 0 5px;color:#d7e9dd">PIN de 6 números</label><input id="mcIdlePin" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="Digite seu PIN" style="width:100%;padding:13px;border:1px solid #4c8062;border-radius:9px;background:#0b2a1e;color:#fff;text-align:center;font-size:20px;letter-spacing:8px"><button id="mcIdlePinUnlock" type="button" style="width:100%;margin-top:9px;padding:12px;border:0;border-radius:9px;background:#00a83b;color:white;font-weight:700;cursor:pointer">Desbloquear com PIN</button><div style="display:flex;align-items:center;gap:10px;margin:15px 0;color:#a9cbb6;font-size:11px"><span style="height:1px;background:#47705a;flex:1"></span>OU<span style="height:1px;background:#47705a;flex:1"></span></div><button id="mcIdleUnlock" type="button" style="width:100%;padding:12px;border:1px solid #70a783;border-radius:9px;background:#214c37;color:white;font-weight:700;cursor:pointer">Entrar com Google (nova autenticação)</button><div id="mcPinSetup" style="display:none;margin-top:16px;padding-top:14px;border-top:1px solid #47705a;text-align:left"><b style="display:block;margin-bottom:8px">Cadastre seu PIN na nuvem</b><p style="font-size:12px;color:#c5d8cc">Este PIN será usado nos dispositivos vinculados à mesma conta.</p><input id="mcNewPin" type="password" inputmode="numeric" maxlength="6" placeholder="Novo PIN (6 números)" style="width:100%;padding:11px;margin:5px 0;border:1px solid #4c8062;border-radius:8px;background:#0b2a1e;color:#fff"><input id="mcConfirmPin" type="password" inputmode="numeric" maxlength="6" placeholder="Confirme o PIN" style="width:100%;padding:11px;margin:5px 0;border:1px solid #4c8062;border-radius:8px;background:#0b2a1e;color:#fff"><button id="mcSavePin" type="button" style="width:100%;padding:11px;margin-top:7px;border:0;border-radius:9px;background:#00a83b;color:white;font-weight:700">Salvar PIN na nuvem</button></div><p id="mcIdleError" role="status" style="min-height:18px;color:#ffd2c9;font-size:12px"></p></section></div><div id="pomodoroPanel" style="display:none">
+<div id="mcIdleLock" role="dialog" aria-modal="true" aria-labelledby="mcIdleTitle" style="display:none;position:fixed;inset:0;z-index:2147483646;background:rgba(4,20,14,.96);color:#f3fff7;place-items:center;padding:22px"><section style="width:min(420px,100%);padding:28px;border:1px solid #327553;border-radius:18px;background:#123527;text-align:center;box-shadow:0 24px 80px #0008"><div style="font-size:34px;margin-bottom:12px">🔒</div><h2 id="mcIdleTitle" style="margin:0 0 8px">Meu Caderno bloqueado</h2><p style="color:#c5d8cc;line-height:1.5">Desbloqueie com seu PIN ou autentique novamente sua conta Google.</p><div id="mcIdleAccount" style="font-size:12px;color:#a9cbb6;margin:10px 0"></div><label for="mcIdlePin" style="display:block;text-align:left;font-size:12px;margin:12px 0 5px;color:#d7e9dd">PIN</label><input id="mcIdlePin" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="Digite seu PIN" style="width:100%;padding:13px;border:1px solid #4c8062;border-radius:9px;background:#0b2a1e;color:#fff;text-align:center;font-size:20px;letter-spacing:8px"><button id="mcIdlePinUnlock" type="button" style="width:100%;margin-top:9px;padding:12px;border:0;border-radius:9px;background:#00a83b;color:white;font-weight:700;cursor:pointer">Desbloquear com PIN</button><div style="display:flex;align-items:center;gap:10px;margin:15px 0;color:#a9cbb6;font-size:11px"><span style="height:1px;background:#47705a;flex:1"></span>OU<span style="height:1px;background:#47705a;flex:1"></span></div><button id="mcIdleUnlock" type="button" style="width:100%;padding:12px;border:1px solid #70a783;border-radius:9px;background:#214c37;color:white;font-weight:700;cursor:pointer">Entrar com Google (nova autenticação)</button><div id="mcPinSetup" style="display:none;margin-top:16px;padding-top:14px;border-top:1px solid #47705a;text-align:left"><b style="display:block;margin-bottom:8px">Cadastre seu PIN na nuvem</b><p style="font-size:12px;color:#c5d8cc">Este PIN será usado nos dispositivos vinculados à mesma conta.</p><input id="mcNewPin" type="password" inputmode="numeric" maxlength="12" placeholder="Novo PIN (4 a 12 números)" style="width:100%;padding:11px;margin:5px 0;border:1px solid #4c8062;border-radius:8px;background:#0b2a1e;color:#fff"><input id="mcConfirmPin" type="password" inputmode="numeric" maxlength="12" placeholder="Confirme o PIN" style="width:100%;padding:11px;margin:5px 0;border:1px solid #4c8062;border-radius:8px;background:#0b2a1e;color:#fff"><button id="mcSavePin" type="button" style="width:100%;padding:11px;margin-top:7px;border:0;border-radius:9px;background:#00a83b;color:white;font-weight:700">Salvar PIN na nuvem</button></div><p id="mcIdleError" role="status" style="min-height:18px;color:#ffd2c9;font-size:12px"></p></section></div><div id="pomodoroPanel" style="display:none">
  <div style="display:flex;align-items:center;justify-content:space-between"><b>Temporizador de foco</b><button id="pomodoroClose" aria-label="Fechar">×</button></div>
  <div id="pomodoroMode" style="text-align:center;color:var(--muted);font-size:12px;margin-top:12px">SESSÃO DE FOCO</div>
  <div id="pomodoroTime">25:00</div>
@@ -1051,7 +1051,14 @@ body.dark #items .note-drag-handle:hover {background:#294535;color:#d9f2df}
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],K='meu-caderno-v2';
 const uid=()=>Math.random().toString(36).slice(2,10),date=()=>new Date().toISOString(),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let db;try{db=JSON.parse(localStorage.getItem(K)||'null')}catch(error){console.error('Não foi possível ler o armazenamento local do Meu Caderno:',error);db=null}
+let db;const __mcRawLocal=(()=>{try{return localStorage.getItem(K)}catch(e){return null}})();
+try{db=JSON.parse(__mcRawLocal||'null')}catch(error){console.error('Não foi possível ler o armazenamento local do Meu Caderno:',error);db=null}
+if((!db||typeof db!=='object'||Array.isArray(db))&&__mcRawLocal&&__mcRawLocal.length>2){
+ /* Dado local corrompido: guarda o que restava numa copia de resgate antes
+    de qualquer gravacao, para nunca sobrescrever o que ainda pode ser salvo. */
+ try{localStorage.setItem(K+'-resgate-'+Date.now(),__mcRawLocal)}catch(e){}
+ window.__mcLocalRescue=true;
+}
 if(!db||typeof db!=='object'||Array.isArray(db))db={};
 db.notes=Array.isArray(db.notes)?db.notes:[];db.books=Array.isArray(db.books)&&db.books.length?db.books:['Meu Caderno','Pessoal','Trabalho','Ideias'];
 let id=null,view='all',bookFilter=null,tagFilter=null,tagFilters=[],tagFilterMode='AND',sort='updated',modalFn=null;let selectedNoteIds=new Set();let advancedSearchCriteria=null;
@@ -1224,7 +1231,7 @@ document.getElementById('mcSecuritySettingsCloud')?.addEventListener('click',()=
 function mcUnlockSuccess(){mcIdleLocked=false;document.getElementById('mcIdleLock').style.display='none';document.getElementById('mcIdleUnlock').disabled=false;document.getElementById('mcIdleUnlock').textContent='Entrar com Google (nova autenticação)';document.getElementById('mcIdlePinUnlock').disabled=false;document.getElementById('mcIdlePinUnlock').textContent='Desbloquear com PIN';document.getElementById('mcPinSetup').style.display='none';mcResetIdleTimer()}
 document.getElementById('mcIdlePinUnlock')?.addEventListener('click',async()=>{const button=document.getElementById('mcIdlePinUnlock'),error=document.getElementById('mcIdleError'),pin=document.getElementById('mcIdlePin').value.trim();button.disabled=true;button.textContent='Verificando PIN…';error.textContent='';try{const valid=await window.MeuCadernoCloud.verifyUnlockPin(pin);if(valid===null){document.getElementById('mcPinSetup').style.display='block';error.textContent='Esta conta ainda não tem PIN cadastrado. Cadastre um PIN após entrar com Google.';}else if(valid){mcUnlockSuccess()}else{error.textContent='PIN incorreto. Tente novamente.';document.getElementById('mcIdlePin').select();}}catch(e){error.textContent=e.message||'Não foi possível verificar o PIN.'}finally{button.disabled=false;button.textContent='Desbloquear com PIN'}});
 document.getElementById('mcIdleUnlock')?.addEventListener('click',async()=>{const button=document.getElementById('mcIdleUnlock'),error=document.getElementById('mcIdleError');button.disabled=true;button.textContent='Aguardando autenticação Google…';error.textContent='';try{await window.MeuCadernoCloud.signInGoogleForUnlock();const record=await window.MeuCadernoCloud.getUnlockPin();document.getElementById('mcIdleAccount').textContent=window.MeuCadernoCloud.state.user?.email||'';if(record){mcUnlockSuccess()}else{document.getElementById('mcPinSetup').style.display='block';error.textContent='Conta autenticada. Cadastre seu PIN para usar nos próximos acessos.';}}catch(e){error.textContent='Não foi possível autenticar: '+(e.message||e)}finally{button.disabled=false;button.textContent='Entrar com Google (nova autenticação)'}});
-document.getElementById('mcSavePin')?.addEventListener('click',async()=>{const button=document.getElementById('mcSavePin'),error=document.getElementById('mcIdleError'),pin=document.getElementById('mcNewPin').value,confirm=document.getElementById('mcConfirmPin').value;error.textContent='';if(!/^\d{6}$/.test(pin)||pin!==confirm){error.textContent='Informe o mesmo PIN de 6 números nos dois campos.';return}button.disabled=true;button.textContent='Salvando PIN…';try{await window.MeuCadernoCloud.setUnlockPin(pin);mcUnlockSuccess()}catch(e){error.textContent=e.message||'Não foi possível salvar o PIN.'}finally{button.disabled=false;button.textContent='Salvar PIN na nuvem'}});
+document.getElementById('mcSavePin')?.addEventListener('click',async()=>{const button=document.getElementById('mcSavePin'),error=document.getElementById('mcIdleError'),pin=document.getElementById('mcNewPin').value,confirm=document.getElementById('mcConfirmPin').value;error.textContent='';if(!/^\d{4,12}$/.test(pin)||pin!==confirm){error.textContent='Informe o mesmo PIN de 4 a 12 números nos dois campos.';return}button.disabled=true;button.textContent='Salvando PIN…';try{await window.MeuCadernoCloud.setUnlockPin(pin);mcUnlockSuccess()}catch(e){error.textContent=e.message||'Não foi possível salvar o PIN.'}finally{button.disabled=false;button.textContent='Salvar PIN na nuvem'}});
 
 mcStartIdleProtection();
 function openQuickCapture(){const m=$('#quickCaptureModal');m.classList.add('open');$('#quickCaptureTitleInput').value='';$('#quickCaptureBody').value='';setTimeout(()=>$('#quickCaptureTitleInput').focus(),30)}
@@ -1482,10 +1489,12 @@ function manageTagDialog(){
     };
    }
    if(del){
-    if(!confirm(`Excluir a etiqueta "${del}" de todas as notas? As notas serão mantidas.`))return;
-    db.notes.forEach(n=>{n.tags=(n.tags||[]).filter(x=>x!==del)});
-    delete db.tagSettings[del];tagFilters=tagFilters.filter(x=>x!==del);if(tagFilter===del)tagFilter=null;
-    persist();$('#modal').style.display='none';$('#ok').style.display='';$('#cancel').textContent='Cancelar';render();if(current())open(id);
+    modal('Excluir etiqueta',`<p>Excluir a etiqueta "${esc(del)}" de todas as notas? As notas serão mantidas.</p>`,()=>{
+     db.notes.forEach(n=>{n.tags=(n.tags||[]).filter(x=>x!==del);n.updated=date()});
+     delete db.tagSettings[del];tagFilters=tagFilters.filter(x=>x!==del);if(tagFilter===del)tagFilter=null;
+     persist();render();if(current())open(id);
+    });
+    return;
    }
   };
   $('#applyTagFilters').onclick=()=>{tagFilters=$$('[data-tag-check]:checked').map(x=>x.dataset.tagCheck);tagFilterMode=$('#tagMode').value;tagFilter=null;bookFilter=null;view='all';$$('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view==='all'));$('#modal').style.display='none';$('#ok').style.display='';$('#cancel').textContent='Cancelar';render()};
@@ -1576,7 +1585,7 @@ function manageTemplates(){
   const remove=e.target.closest('[data-remove-template]')?.dataset.removeTemplate;
   if(edit!==undefined){editTemplate(Number(edit));return}
   if(copy!==undefined){const t=db.templates[Number(copy)];db.templates.push({...t,name:t.name+' — cópia'});persist();manageTemplates();return}
-  if(remove!==undefined){const t=db.templates[Number(remove)];if(!confirm(`Excluir o modelo "${t.name}"?`))return;db.templates.splice(Number(remove),1);persist();manageTemplates()}
+  if(remove!==undefined){const t=db.templates[Number(remove)];modal('Excluir modelo',`<p>Excluir o modelo "${esc(t.name)}"?</p>`,()=>{db.templates.splice(Number(remove),1);persist();manageTemplates()});return}
  };
 }
 function editTemplate(index){
@@ -1828,10 +1837,10 @@ function renderStats(){
  <section class="project-card" style="margin-top:14px"><b>Organização</b><div class="stat-grid" style="margin-top:10px"><div><small class="muted">Cadernos usados</small><strong>${books}</strong></div><div><small class="muted">Notas fixadas</small><strong>${pinned}</strong></div><div><small class="muted">Tarefas concluídas</small><strong>${done}</strong></div><div><small class="muted">Conclusão de tarefas</small><strong>${tasks.length?Math.round(done/tasks.length*100):0}%</strong></div></div></section>
  <p class="muted" style="font-size:11px;margin-top:12px">Os registros de atividade começam nesta etapa. A contagem semanal considera palavras adicionadas entre salvamentos; não reconstrói atividades anteriores.</p>`;
  $('#weeklyGoalEdit').onclick=()=>{
-   const value=prompt('Meta semanal de palavras:',String(goal));
-   if(value===null)return;
-   const n=Math.max(100,Math.min(100000,parseInt(value,10)||1000));
-   db.settings.weeklyWordGoal=n;persist();renderStats();
+   modal('Meta semanal de palavras',`<label>Palavras por semana</label><input id="weeklyGoalInput" type="number" min="100" max="100000" value="${goal}">`,()=>{
+    const n=Math.max(100,Math.min(100000,parseInt($('#weeklyGoalInput').value,10)||1000));
+    db.settings.weeklyWordGoal=n;persist();renderStats();
+   });
  };
 }
 function linkCurrentNoteToProject(projectId){
@@ -2057,8 +2066,8 @@ function applyNoteEditState(){
 $('#enableNoteEditing').onclick=()=>{
  const n=current();if(!n)return;
  if(n.editLocked){n.editLocked=false;n.editCompletedAt=null;persist();applyNoteEditState();$('#content').focus();return}
- if(!confirm('Trancar a edição desta nota? Você poderá habilitá-la novamente quando quiser.'))return;
- save();n.editLocked=true;n.editCompletedAt=null;persist();applyNoteEditState();
+ modal('Trancar edição','<p>Trancar a edição desta nota? Você poderá habilitá-la novamente quando quiser.</p>',()=>{save();n.editLocked=true;n.editCompletedAt=null;persist();applyNoteEditState()});
+ return;
 };
 $('#completeNoteEditing').onclick=()=>{
  const n=current();if(!n||n.editLocked)return;
@@ -2837,6 +2846,7 @@ function registerFail(){
 function unlock(){
   st.fails=0;st.lockUntil=0;save(st);
   lock.hidden=true;
+  try{window.dispatchEvent(new CustomEvent('mc-unlocked'))}catch(e){}
   try{mcIdleLocked=false}catch(e){}
   var old=$('mcIdleLock');if(old)old.style.display='none';
   try{if(typeof mcResetIdleTimer==='function')mcResetIdleTimer()}catch(e){}
@@ -2858,6 +2868,7 @@ function addLockButton(){
   b.addEventListener('click',function(){lockNow()});
 }
 function lockNow(){
+  try{window.dispatchEvent(new CustomEvent('mc-locking'))}catch(e){}
   try{mcIdleLocked=true}catch(e){}
   var old=$('mcIdleLock');if(old)old.style.display='none';
   $('mcLockPin').value='';setErr('');
@@ -2874,11 +2885,15 @@ async function syncPinWithCloud(){
   try{
     if(c.state.user.email&&st.email!==c.state.user.email){st.email=c.state.user.email;save(st)}
     var record=await c.getUnlockPin();
-    if(!record&&st.verifier&&window.__mcLockPinJustSet){
-      await c.setUnlockPin(window.__mcLockPinJustSet);
+    if(st.verifier&&window.__mcLockPinJustSet){
+      await c.setUnlockPin(window.__mcLockPinJustSet,{replace:!!window.__mcPinFromForgot});
+      window.__mcLockPinJustSet=null;window.__mcPinFromForgot=false;
     }
-  }catch(e){/* sem nuvem agora: o PIN local continua valendo */}
-  window.__mcLockPinJustSet=null;
+  }catch(e){
+    /* Falha nunca silenciosa: avisa e tenta de novo ao conectar/desbloquear. */
+    window.__mcPinSyncPending=true;
+    setTimeout(function(){alert('O PIN novo ainda não chegou à nuvem ('+((e&&e.message)||e)+'). Ele vale neste aparelho; conecte o Google dentro do caderno para valer em todos.')},300);
+  }
 }
 async function tryCloudPin(pin){
   var c=cloud();if(!c||!c.verifyUnlockPin)return null;
@@ -2918,7 +2933,8 @@ async function createPin(fromForgot){
     window.__mcLockPinJustSet=pin;
     var c=cloud();
     if(c&&c.state&&c.state.user&&c.setUnlockPin){
-      try{await c.setUnlockPin(pin);window.__mcLockPinJustSet=null}catch(e){}
+      try{await c.setUnlockPin(pin,{replace:!!window.__mcPinFromForgot});window.__mcLockPinJustSet=null;window.__mcPinFromForgot=false;}
+      catch(e){window.__mcPinSyncPending=true;setErr('PIN criado neste aparelho, mas ainda não chegou à nuvem: '+((e&&e.message)||e));}
     }
     $('mcLockNewPin').value='';$('mcLockConfirmPin').value='';
     if(!st.credentialId&&window.PublicKeyCredential){
@@ -2946,6 +2962,7 @@ $('mcLockProve').addEventListener('click',async function(){
       return;
     }
     st.email=email;st.fails=0;st.lockUntil=0;save(st);
+    window.__mcPinFromForgot=true;
     text.textContent='Identidade confirmada. Crie um PIN novo.';
     show('mcLockCreateBox');
   }catch(e){
@@ -2993,6 +3010,7 @@ $('mcLockBio').addEventListener('click',async function(){
    sem o botão de entrar com Google que havia na tela antiga. */
 try{mcLockNow=function(){lockNow()}}catch(e){}
 window.mcLockNow=lockNow;
+window.__mcLockApi={lockNow:lockNow,getState:function(){return st},saveState:function(){save(st)},setLocalPin:setLocalPin,checkLocalPin:checkLocalPin,isLocked:function(){return !lock.hidden}};
 /* Estado inicial: a tela já nasceu visível no HTML; aqui só ajusta o modo. */
 (function init(){
   if(st.verifier){
@@ -3272,7 +3290,7 @@ body.dark .mc-edit-badge-completed{background:#173d26;color:#8fe3ae;border-color
    Ao subir uma alteração nova: avançar MC_VERSION, o texto da lateral
    e o version.json, sempre os três juntos. */
 (function(){
-  var MC_VERSION='2026-12-14-6';
+  var MC_VERSION='2026-12-14-7';
   var dismissed=false, checking=false;
   function bar(){
     var b=document.getElementById('mcUpdateBar');
@@ -3394,15 +3412,31 @@ async function reEncrypt(n,entry){
   var data=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},entry.key,new TextEncoder().encode(JSON.stringify({html:entry.html,image:entry.image||null})));
   n.secret={v:1,salt:n.secret.salt,iv:b64(iv),data:b64(data)};
 }
-var encryptTimer=null;
+var encryptTimers=new Map(); /* um temporizador por nota: editar duas notas com senha em seguida nao perde a primeira */
 function scheduleReEncrypt(n){
-  clearTimeout(encryptTimer);
-  encryptTimer=setTimeout(async function(){
-    var entry=unlocked.get(n.id);if(!entry)return;
-    try{await reEncrypt(n,entry);n.updated=date();persist();$('#saveState').textContent='● Salvo (cifrado)';render();}
-    catch(e){$('#saveState').textContent='● Não foi possível cifrar e salvar';}
-  },350);
+  clearTimeout(encryptTimers.get(n.id));
+  encryptTimers.set(n.id,setTimeout(function(){flushSecret(n.id);},350));
 }
+async function flushSecret(noteId){
+  clearTimeout(encryptTimers.get(noteId));encryptTimers.delete(noteId);
+  var n=db.notes.find(function(x){return x.id===noteId});
+  var entry=unlocked.get(noteId);if(!n||!entry)return;
+  try{await reEncrypt(n,entry);n.updated=date();n.secretAt=n.updated;persist();
+    if(current()&&current().id===noteId)$('#saveState').textContent='● Salvo (cifrado)';render();}
+  catch(e){$('#saveState').textContent='● Não foi possível cifrar e salvar';}
+}
+async function flushAllSecrets(){
+  var ids=[...encryptTimers.keys()];
+  for(var i=0;i<ids.length;i++)await flushSecret(ids[i]);
+}
+function lockAllSecrets(){
+  unlocked.clear();
+  var n=current();
+  if(n&&isSecret(n))open(n.id);else render();
+}
+window.__mcSecret={flushAll:flushAllSecrets,lockAll:lockAllSecrets,isUnlocked:function(id){return unlocked.has(id)}};
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flushAllSecrets();});
+window.addEventListener('pagehide',function(){flushAllSecrets();});
 function lockPanel(){
   var p=document.getElementById('mcLockedPanel');
   if(p)return p;
@@ -3454,7 +3488,7 @@ function secretDialog(){
         save(); /* garante o texto atual antes de cifrar */
         var payload={html:n.html||'',image:n.image||null};
         var r=await mcSecretEncrypt(p1,payload);
-        n.secret=r.secret;n.html='';n.image=null;n.history=[];n.updated=date();
+        n.secret=r.secret;n.html='';n.image=null;n.history=[];n.updated=date();n.secretAt=n.updated;delete n.secretRemovedAt;
         unlocked.set(n.id,{key:r.key,html:payload.html,image:payload.image});
         persist();open(n.id);toast('Nota protegida com senha. 🔐');
       });
@@ -3465,7 +3499,7 @@ function secretDialog(){
       function(){
         if(document.getElementById('mcSecretRemove').checked){
           var entry=unlocked.get(n.id);
-          n.html=entry.html;n.image=entry.image;delete n.secret;unlocked.delete(n.id);
+          n.html=entry.html;n.image=entry.image;delete n.secret;n.secretRemovedAt=date();unlocked.delete(n.id);
           n.updated=date();persist();open(n.id);toast('Senha da nota removida.');
         }else{
           unlocked.delete(n.id);open(n.id);toast('Nota trancada de novo. 🔐');
@@ -4256,7 +4290,8 @@ function translateDialog(){
   modal('Traduzir '+(sel?'trecho selecionado':'a nota'),
     '<label>De <select id="mcTrFrom"><option value="pt">Português</option><option value="en">Inglês</option><option value="es">Espanhol</option></select></label> '+
     '<label>Para <select id="mcTrTo"><option value="en">Inglês</option><option value="pt">Português</option><option value="es">Espanhol</option></select></label>'+
-    '<p style="font-size:12px;color:var(--muted)">Usa um serviço gratuito de tradução (precisa de internet). O texto traduzido entra no fim da nota, sem apagar o original.</p><div id="mcTrOut" style="white-space:pre-wrap"></div>',
+    '<p style="font-size:12px;color:#b45309"><b>⚠️ Aviso de privacidade:</b> o texto sai do caderno e vai para um serviço gratuito de tradução na internet (MyMemory). Não traduza senhas nem dados pessoais. Nota com senha não é traduzida.</p>'+
+    '<p style="font-size:12px;color:var(--muted)">Precisa de internet. O texto traduzido entra no fim da nota, sem apagar o original.</p><div id="mcTrOut" style="white-space:pre-wrap"></div>',
     async function(){
       var from=document.getElementById('mcTrFrom').value,to=document.getElementById('mcTrTo').value;
       toast2('Traduzindo…');
@@ -4656,4 +4691,1267 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 else init12();
 })();
 </script>
+<style id="mc-firmeza-style">
+/* ===== Rodada de firmeza (versão 2026-12-14-7) ===== */
+#mcSyncPill{position:fixed;left:14px;bottom:14px;z-index:9998;border:1px solid #2a5a44;border-radius:999px;background:#123528;color:#eaf5ee;padding:8px 14px;font-size:12.5px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.3);max-width:calc(100vw - 28px)}
+#mcSyncPill.mc-pill-error{background:#5a1f16;border-color:#a34a3a}
+#mcSyncPill.mc-pill-pending{background:#4a3a12;border-color:#a3823a}
+#mcSaveBanner{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:10001;display:none;background:#5a1f16;color:#ffe9e4;border:1px solid #a34a3a;border-radius:12px;padding:12px 16px;box-shadow:0 8px 28px rgba(0,0,0,.4);font-size:14px;max-width:calc(100vw - 24px);text-align:center}
+#mcSaveBanner.show{display:block}
+#mcSaveBanner button{margin:6px 4px 0;border:0;border-radius:8px;background:#00a83b;color:#fff;padding:8px 12px;font-weight:700;cursor:pointer}
+#mcUndoBar{position:fixed;left:50%;bottom:74px;transform:translateX(-50%);z-index:10002;display:none;align-items:center;gap:14px;background:#123528;color:#eaf5ee;border:1px solid #2a5a44;border-radius:12px;padding:12px 16px;box-shadow:0 8px 28px rgba(0,0,0,.35);font-size:14px;max-width:calc(100vw - 24px)}
+#mcUndoBar.show{display:flex}
+#mcUndoBar button{border:0;border-radius:8px;background:#00a83b;color:#fff;padding:8px 14px;font-weight:700;cursor:pointer}
+body.mc-away-blur #app,body.mc-away-blur .paper{filter:blur(14px)}
+.mc-health-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.mc-meter{height:10px;border-radius:99px;background:var(--soft,#e5e5e5);overflow:hidden;margin:6px 0}
+.mc-meter i{display:block;height:100%;background:#00a83b}
+.mc-meter.warn i{background:#d97706}.mc-meter.full i{background:#d9534f}
+.mc-book-pick{display:block;width:100%;text-align:left;margin:5px 0;padding:11px;border:1px solid var(--line);border-radius:9px;background:transparent;color:inherit;cursor:pointer;font:inherit}
+.mc-book-pick:hover{background:rgba(22,163,106,.14)}
+@media print{#mcSyncPill,#mcSaveBanner,#mcUndoBar{display:none!important}}
+</style>
+<script id="mc-firmeza-script">
+/* ===== Rodada de firmeza (versão 2026-12-14-7) =====
+   Corrige na raiz: ações desfeitas pela sincronização, backup que não
+   restaurava, "salvo" sem salvar, anexo grande, PIN que não sincronizava,
+   conflito perdendo texto, nota com senha vazando pelas bordas, dados
+   locais frágeis, HTML importado sem limpeza — e os acabamentos.
+   Bloco acrescentado no fim, reaproveitando as funções existentes. */
+(function(){
+'use strict';
+var S=db.settings=db.settings||{};
+db.syncDeleted=db.syncDeleted&&typeof db.syncDeleted==='object'?db.syncDeleted:{};
+['tasks','projects','templates','smartFolders'].forEach(function(k){if(!db.syncDeleted[k]||typeof db.syncDeleted[k]!=='object')db.syncDeleted[k]={};});
+db.syncDeletedBooks=db.syncDeletedBooks&&typeof db.syncDeletedBooks==='object'?db.syncDeletedBooks:{};
+db.bookStamps=db.bookStamps&&typeof db.bookStamps==='object'?db.bookStamps:{};
+db.bookMetaStamps=db.bookMetaStamps&&typeof db.bookMetaStamps==='object'?db.bookMetaStamps:{};
+
+function toast(msg,ms){var t=document.getElementById('mcToast');if(!t){t=document.createElement('div');t.id='mcToast';t.setAttribute('role','status');document.body.appendChild(t);}t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},ms||4600);}
+window.__mcToastMsg=toast;
+function fmtBytes(n){if(n<1024)return n+' B';if(n<1048576)return (n/1024).toFixed(0)+' KB';return (n/1048576).toFixed(1).replace('.',',')+' MB';}
+function dbBytes(){try{return new Blob([JSON.stringify(db)]).size}catch(e){return JSON.stringify(db).length}}
+function noteBytes(n){try{return JSON.stringify(n).length}catch(e){return 0}}
+function isSecretN(n){return !!(n&&n.secret&&n.secret.data);}
+function stable(v){if(Array.isArray(v))return v.map(stable);if(v&&typeof v==='object'){var o={};Object.keys(v).sort().forEach(function(k){o[k]=stable(v[k])});return o;}return v;}
+function hashStr(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36);}
+function recHash(r){var c={};Object.keys(r||{}).forEach(function(k){if(k!=='updated'&&k!=='modified')c[k]=r[k];});return hashStr(JSON.stringify(stable(c)));}
+async function sha256Hex(text){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}
+function b64(buf){var b=new Uint8Array(buf),s='';for(var i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(s);}
+function unb64(s){var bin=atob(s),b=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);return b;}
+
+/* ---------- 20. alert cru vira janelinha do aplicativo ---------- */
+var nativeAlert=window.alert.bind(window);
+window.alert=function(msg){
+  try{
+    if(typeof modal==='function'&&document.getElementById('modal')){
+      modal('Meu Caderno','<p style="line-height:1.6">'+esc(String(msg)).replace(/\n/g,'<br>')+'</p>',function(){});
+      var ok=document.getElementById('ok'),cancel=document.getElementById('cancel');
+      if(ok)ok.style.display='none';if(cancel)cancel.textContent='Entendi';
+      var restore=function(){if(ok)ok.style.display='';if(cancel)cancel.textContent='Cancelar';};
+      if(cancel)cancel.addEventListener('click',restore,{once:true});
+      return;
+    }
+  }catch(e){}
+  toast(String(msg),7000);
+};
+
+/* ---------- 12. Limpeza de HTML importado/colado/backup ---------- */
+function sanitizeHtml(html){
+  if(typeof html!=='string'||!html)return html||'';
+  var doc=new DOMParser().parseFromString(html,'text/html');
+  doc.querySelectorAll('script,object,embed,form,link,meta,base,title,frame,frameset,applet,math,svg').forEach(function(el){el.remove();});
+  doc.querySelectorAll('iframe').forEach(function(el){
+    var src=el.getAttribute('src')||'';
+    var isPdf=el.closest&&false;
+    if(!/^data:application\/pdf/i.test(src)&&src!=='about:blank'&&src!=='')el.remove();
+    else{el.removeAttribute('srcdoc');}
+  });
+  doc.querySelectorAll('*').forEach(function(el){
+    Array.from(el.attributes||[]).forEach(function(attr){
+      var name=attr.name.toLowerCase(),val=attr.value||'';
+      if(name.indexOf('on')===0||name==='formaction'||name==='xlink:href')el.removeAttribute(attr.name);
+      else if((name==='href'||name==='src'||name==='action')&&/^\s*(javascript:|vbscript:|data:text\/html)/i.test(val))el.removeAttribute(attr.name);
+      else if(name==='style'&&/expression|javascript:/i.test(val))el.removeAttribute(attr.name);
+    });
+  });
+  return doc.body.innerHTML;
+}
+window.__mcSanitize=sanitizeHtml;
+function sanitizeDbNotes(target){
+  var changed=0;
+  (target.notes||[]).forEach(function(n){
+    if(n.html){var clean=sanitizeHtml(n.html);if(clean!==n.html){n.html=clean;changed++;}}
+    (n.history||[]).forEach(function(h){if(h.html)h.html=sanitizeHtml(h.html);});
+  });
+  (target.templates||[]).forEach(function(t){if(t.html)t.html=sanitizeHtml(t.html);});
+  return changed;
+}
+/* Colar: limpa o HTML colado antes de entrar na nota */
+document.addEventListener('paste',function(e){
+  var content=document.getElementById('content');
+  if(!content||!content.contains(e.target))return;
+  var html=e.clipboardData&&e.clipboardData.getData('text/html');
+  if(!html)return;
+  e.preventDefault();
+  document.execCommand('insertHTML',false,sanitizeHtml(html));
+  if(typeof save==='function')save();
+},true);
+
+/* ---------- 5/17. Histórico com limite de tamanho + PDF uma vez só ---------- */
+function trimHistory(n){
+  if(!Array.isArray(n.history))n.history=[];
+  n.history=n.history.slice(-20);
+  var total=n.history.reduce(function(a,h){return a+(h.html?h.html.length:0)},0);
+  while(n.history.length>1&&total>300000){total-=(n.history[0].html||'').length;n.history.shift();}
+}
+function dedupePdfHtml(html){
+  if(typeof html!=='string'||html.indexOf('pdf-attachment')<0)return html;
+  var doc=new DOMParser().parseFromString(html,'text/html');
+  doc.querySelectorAll('.pdf-attachment').forEach(function(card){
+    var open=card.querySelector('.pdf-open'),dl=card.querySelector('.pdf-download'),frame=card.querySelector('iframe');
+    var data=(open&&open.getAttribute('data-pdf'))||(dl&&dl.getAttribute('data-pdf'))||(frame&&frame.getAttribute('src'))||'';
+    if(open&&data)open.setAttribute('data-pdf',data);
+    if(dl){dl.removeAttribute('data-pdf');if(open)dl.setAttribute('data-pdf-ref','1');}
+    if(frame){frame.removeAttribute('src');frame.setAttribute('data-pdf-lazy','1');frame.setAttribute('title',frame.getAttribute('title')||'Documento PDF');}
+  });
+  return doc.body.innerHTML;
+}
+function migrateAttachments(){
+  var changed=0;
+  db.notes.forEach(function(n){
+    if(n.html){var d=dedupePdfHtml(n.html);if(d!==n.html){n.html=d;changed++;}}
+    (n.history||[]).forEach(function(h){
+      if(h.html&&h.html.indexOf('data:application/pdf')>=0){
+        h.html=h.html.replace(/data:application\/pdf[^"'\s]*/g,'');
+      }
+    });
+    trimHistory(n);
+  });
+  return changed;
+}
+
+/* ---------- 1/4/11/14. persist novo: carimba toda ação, erro fica visível,
+   cópia anterior de resgate, indicador de envio ---------- */
+var RECORD_KEYS=['notes','tasks','projects','templates','smartFolders'];
+var baseline=null; /* id -> hash, do último estado gravado/sincronizado */
+function snapshotBaseline(){
+  baseline={};
+  RECORD_KEYS.forEach(function(k){
+    baseline[k]={};
+    (db[k]||[]).forEach(function(r){if(r&&r.id)baseline[k][r.id]=recHash(r);});
+  });
+  baseline.books=(db.books||[]).slice();
+  baseline.bookMeta={};Object.keys(db.bookMeta||{}).forEach(function(k){baseline.bookMeta[k]=hashStr(JSON.stringify(stable(db.bookMeta[k])));});
+}
+function stampChanges(){
+  if(!baseline){snapshotBaseline();return;}
+  var now=Date.now(),tick=0;
+  function stamp(){return new Date(now+(tick++)).toISOString();}
+  RECORD_KEYS.forEach(function(k){
+    var seen={};
+    (db[k]||[]).forEach(function(r){
+      if(!r||!r.id)return;seen[r.id]=1;
+      var h=recHash(r);
+      if(baseline[k][r.id]!==h){r.updated=stamp();if(k==='notes'&&r.deleted&&!r.deletedAt)r.deletedAt=r.updated;}
+    });
+    Object.keys(baseline[k]).forEach(function(rid){
+      if(!seen[rid]){
+        if(k==='notes'){if(!db.syncDeletedNotes.includes(rid))db.syncDeletedNotes.push(rid);}
+        else db.syncDeleted[k][rid]=stamp();
+      }
+    });
+  });
+  (db.books||[]).forEach(function(b){
+    if(!baseline.books.includes(b)){db.bookStamps[b]=stamp();delete db.syncDeletedBooks[b];}
+  });
+  baseline.books.forEach(function(b){
+    if(!(db.books||[]).includes(b))db.syncDeletedBooks[b]=stamp();
+  });
+  Object.keys(db.bookMeta||{}).forEach(function(k){
+    var h=hashStr(JSON.stringify(stable(db.bookMeta[k])));
+    if(baseline.bookMeta[k]!==h)db.bookMetaStamps[k]=stamp();
+  });
+}
+var saveError=null,lastLocalSaveAt=null,dirtySinceSync=false;
+function showSaveBanner(msg){
+  var b=document.getElementById('mcSaveBanner');
+  if(!b){
+    b=document.createElement('div');b.id='mcSaveBanner';b.setAttribute('role','alert');
+    b.innerHTML='<span id="mcSaveBannerText"></span><br>'+
+      '<button type="button" id="mcSaveBannerBackup">Fazer backup agora</button>'+
+      '<button type="button" id="mcSaveBannerHealth">Ver espaço e saúde</button>';
+    document.body.appendChild(b);
+    document.getElementById('mcSaveBannerBackup').onclick=function(){downloadBackup();};
+    document.getElementById('mcSaveBannerHealth').onclick=function(){healthDialog();};
+  }
+  document.getElementById('mcSaveBannerText').textContent=msg;
+  b.classList.add('show');
+}
+function hideSaveBanner(){var b=document.getElementById('mcSaveBanner');if(b)b.classList.remove('show');}
+var prevGoodTimer=0;
+var origPersist=persist;
+persist=function(fromSync){
+  if(!fromSync)stampChanges();
+  var payload;
+  try{payload=JSON.stringify(db);}catch(e){payload=null;}
+  try{
+    if(!payload)throw new Error('Não foi possível preparar os dados para salvar.');
+    /* cópia anterior de resgate (só se couber folgado) */
+    if(payload.length<1800000&&Date.now()-prevGoodTimer>60000){
+      try{var prev=localStorage.getItem(K);if(prev&&prev!==payload)localStorage.setItem(K+'-anterior',prev);prevGoodTimer=Date.now();}catch(e){}
+    }
+    localStorage.setItem(K,payload);
+    saveError=null;lastLocalSaveAt=new Date();hideSaveBanner();
+    snapshotBaseline();
+    if(!fromSync){dirtySinceSync=true;mcScheduleSync();}
+    updateSyncPill();
+    checkSpaceSoon(payload.length);
+    return true;
+  }catch(error){
+    console.error('Falha ao salvar os dados do Meu Caderno:',error);
+    saveError=error;
+    var state=document.getElementById('saveState');
+    if(state)state.textContent='● NÃO salvou neste aparelho — toque em Fazer backup';
+    showSaveBanner('⚠️ Não foi possível salvar neste aparelho (espaço cheio?). Seu texto continua na tela: faça um backup agora para não perder.');
+    updateSyncPill();
+    return false;
+  }
+};
+var spaceWarnedAt=0;
+function checkSpaceSoon(len){
+  if(len>4200000&&Date.now()-spaceWarnedAt>3600000){
+    spaceWarnedAt=Date.now();
+    toast('⚠️ O caderno está quase cheio neste aparelho ('+fmtBytes(len)+'). Veja em Saúde do caderno o que ocupa mais espaço.',9000);
+  }
+}
+/* "Salvo" nunca aparece se não salvou */
+var origSaveF=save;
+save=function(){
+  origSaveF();
+  var n=current();
+  if(n)trimHistory(n);
+  if(saveError){
+    var state=document.getElementById('saveState');
+    if(state)state.textContent='● NÃO salvou neste aparelho — toque em Fazer backup';
+  }
+};
+var origOpenF=open;
+open=function(key){
+  var n=db.notes.find(function(x){return x.id===key});
+  if(n&&n.html)n.html=sanitizeHtml(n.html);
+  origOpenF(key);
+  if(saveError){
+    var state=document.getElementById('saveState');
+    if(state)state.textContent='● NÃO salvou neste aparelho';
+  }
+};
+
+/* ---------- 14. Indicador de envio sempre visível ---------- */
+var syncState={kind:'local',text:'● Salvo neste aparelho'};
+function updateSyncPill(){
+  var pill=document.getElementById('mcSyncPill');
+  if(!pill){
+    pill=document.createElement('button');pill.id='mcSyncPill';pill.type='button';
+    pill.title='Estado da sincronização — toque para sincronizar ou ver a conta';
+    document.body.appendChild(pill);
+    pill.onclick=function(){
+      if(saveError){downloadBackup();return;}
+      if(window.MeuCadernoCloud&&window.MeuCadernoCloud.state&&window.MeuCadernoCloud.state.user){
+        runSyncWithRetry(true).catch(function(e){toast('Não foi possível sincronizar: '+((e&&e.message)||e),8000);});
+      }else{
+        var panel=document.getElementById('cloudPanel');if(panel)panel.style.display='grid';
+      }
+    };
+  }
+  var user=window.MeuCadernoCloud&&window.MeuCadernoCloud.state&&window.MeuCadernoCloud.state.user;
+  var text,kind='ok';
+  if(saveError){text='⚠️ Não salvou — toque para fazer backup';kind='error';}
+  else if(syncState.kind==='sending'){text='● Enviando para a nuvem…';}
+  else if(syncState.kind==='error'){text='● Pendente — toque para tentar de novo';kind='pending';}
+  else if(!user){text='● Salvo neste aparelho (Google não conectado)';}
+  else if(dirtySinceSync){text='● Salvo neste aparelho · enviando em seguida…';kind='pending';}
+  else if(syncState.at){text='● Sincronizado às '+syncState.at;}
+  else{text='● Salvo neste aparelho';}
+  pill.textContent=text;
+  pill.className=kind==='error'?'mc-pill-error':(kind==='pending'?'mc-pill-pending':'');
+  pill.id='mcSyncPill';
+}
+var origSyncStatus=mcSyncStatus;
+mcSyncStatus=function(message){
+  origSyncStatus(message);
+  var m=String(message||'');
+  if(/Sincronizado|Já estava sincronizado/.test(m)){syncState={kind:'ok',at:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})};dirtySinceSync=false;}
+  else if(/Conferindo|tentando novamente|Sincronizando/.test(m)){syncState={kind:'sending'};}
+  else if(/pendente|Não foi possível|falha/i.test(m)){syncState={kind:'error'};}
+  updateSyncPill();
+};
+
+/* ---------- 7/8. Mesclagem sem perder texto e sem ressuscitar apagado ---------- */
+var SYNCED_HASH_KEY='meu-caderno-synced-hashes-v1';
+function loadSyncedHashes(){try{return JSON.parse(localStorage.getItem(SYNCED_HASH_KEY)||'{}')}catch(e){return{}}}
+function saveSyncedHashes(){
+  try{
+    var out={};
+    RECORD_KEYS.forEach(function(k){out[k]={};(db[k]||[]).forEach(function(r){if(r&&r.id)out[k][r.id]=recHash(r);});});
+    localStorage.setItem(SYNCED_HASH_KEY,JSON.stringify(out));
+  }catch(e){}
+}
+function recTime(r){var v=(r&&(r.updated||r.modified||r.created))||0;var t=Date.parse(v);return isFinite(t)?t:0;}
+var conflictWarnings=[];
+function mergeRecordsF(localRows,cloudRows,key,tombstones){
+  var synced=(loadSyncedHashes()[key])||{};
+  var localMap={},cloudMap={};
+  (localRows||[]).forEach(function(r){if(r&&r.id)localMap[r.id]=r;});
+  (cloudRows||[]).forEach(function(r){if(r&&r.id)cloudMap[r.id]=r;});
+  var out=[];
+  var ids={};Object.keys(localMap).forEach(function(i){ids[i]=1});Object.keys(cloudMap).forEach(function(i){ids[i]=1});
+  Object.keys(ids).forEach(function(rid){
+    var L=localMap[rid],C=cloudMap[rid];
+    var tomb=tombstones&&tombstones[rid]?Date.parse(tombstones[rid]):0;
+    var newest=Math.max(L?recTime(L):0,C?recTime(C):0);
+    if(tomb&&tomb>=newest)return; /* apagado de vez não ressuscita */
+    if(L&&!C){out.push(L);return;}
+    if(C&&!L){out.push(C);return;}
+    if(recHash(L)===recHash(C)){out.push(recTime(L)>=recTime(C)?L:C);return;}
+    /* Nota com senha: versão cifrada vence versão aberta antiga */
+    if(key==='notes'&&(isSecretN(L)!==isSecretN(C))){
+      var sec=isSecretN(L)?L:C,plain=isSecretN(L)?C:L;
+      var removedAt=plain.secretRemovedAt?Date.parse(plain.secretRemovedAt):0;
+      var secretAt=sec.secretAt?Date.parse(sec.secretAt):recTime(sec);
+      out.push(removedAt>secretAt?plain:sec);
+      return;
+    }
+    var base=synced[rid];
+    var localChanged=base?recHash(L)!==base:true;
+    var cloudChanged=base?recHash(C)!==base:true;
+    var winner=recTime(L)>=recTime(C)?L:C;
+    var loser=winner===L?C:L;
+    out.push(winner);
+    /* Os dois lados mudaram desde a última sincronização: guarda cópia do
+       lado não escolhido e avisa — nunca perde texto em silêncio. */
+    if(key==='notes'&&localChanged&&cloudChanged&&base){
+      var copy=JSON.parse(JSON.stringify(loser));
+      copy.id=uid();copy.title=(loser.title||'Sem título')+' (cópia em conflito)';
+      copy.conflictCopy=true;copy.conflictOf=rid;copy.created=date();copy.updated=date();
+      delete copy.secret; /* cópia nunca carrega segredo de outra nota */
+      if(isSecretN(loser)){copy.html='';copy.image=null;copy.secret=loser.secret;}
+      out.push(copy);
+      conflictWarnings.push(loser.title||'Sem título');
+    }
+  });
+  return out;
+}
+mcMergeSnapshot=function(localData,cloudData){
+  var local=localData&&typeof localData==='object'?localData:{};
+  var remote=cloudData&&typeof cloudData==='object'?cloudData:{};
+  var merged=Object.assign({},remote,local);
+  /* registros de apagados: união, carimbo mais recente vence */
+  merged.syncDeleted={};
+  RECORD_KEYS.slice(1).forEach(function(k){
+    merged.syncDeleted[k]=Object.assign({},(remote.syncDeleted||{})[k]||{},(local.syncDeleted||{})[k]||{});
+  });
+  merged.syncDeletedNotes=[...new Set([].concat(remote.syncDeletedNotes||[],local.syncDeletedNotes||[]))];
+  merged.syncDeletedBooks={};
+  [remote.syncDeletedBooks||{},local.syncDeletedBooks||{}].forEach(function(src){
+    Object.keys(src).forEach(function(b){
+      if(!merged.syncDeletedBooks[b]||Date.parse(src[b])>Date.parse(merged.syncDeletedBooks[b]))merged.syncDeletedBooks[b]=src[b];
+    });
+  });
+  merged.bookStamps={};
+  [remote.bookStamps||{},local.bookStamps||{}].forEach(function(src){
+    Object.keys(src).forEach(function(b){
+      if(!merged.bookStamps[b]||Date.parse(src[b])>Date.parse(merged.bookStamps[b]))merged.bookStamps[b]=src[b];
+    });
+  });
+  /* cadernos: união menos apagados (renomeado/apagado não volta) */
+  var bookSet=[...new Set([].concat(remote.books||[],local.books||[]))];
+  merged.books=bookSet.filter(function(b){
+    var tomb=merged.syncDeletedBooks[b]?Date.parse(merged.syncDeletedBooks[b]):0;
+    var stamp=merged.bookStamps[b]?Date.parse(merged.bookStamps[b]):0;
+    return !tomb||stamp>tomb;
+  });
+  if(!merged.books.length)merged.books=['Meu Caderno'];
+  /* bookMeta por caderno, carimbo mais recente; caderno apagado sai */
+  merged.bookMeta={};merged.bookMetaStamps={};
+  [remote,local].forEach(function(src){
+    Object.keys(src.bookMeta||{}).forEach(function(b){
+      var t=(src.bookMetaStamps||{})[b]?Date.parse(src.bookMetaStamps[b]):0;
+      var cur=merged.bookMetaStamps[b]?Date.parse(merged.bookMetaStamps[b]):-1;
+      if(t>=cur){merged.bookMeta[b]=src.bookMeta[b];merged.bookMetaStamps[b]=(src.bookMetaStamps||{})[b]||merged.bookMetaStamps[b];}
+    });
+  });
+  Object.keys(merged.bookMeta).forEach(function(b){if(!merged.books.includes(b))delete merged.bookMeta[b];});
+  ['settings','tagSettings'].forEach(function(key){
+    merged[key]=Object.assign({},remote[key]||{},local[key]||{});
+  });
+  conflictWarnings=[];
+  RECORD_KEYS.forEach(function(k){
+    var tombs=k==='notes'?null:(merged.syncDeleted[k]||{});
+    merged[k]=mergeRecordsF(local[k],remote[k],k,tombs);
+  });
+  var deletedNotes=new Set(merged.syncDeletedNotes);
+  merged.notes=(merged.notes||[]).filter(function(n){return !deletedNotes.has(n.id);});
+  merged.notes.forEach(function(n,i){if(!isFinite(n.ord))n.ord=(i+1)*10;});
+  merged.notes.sort(function(a,b){return a.ord-b.ord;});
+  /* atividade: união por id, últimas 2000 */
+  var actMap={};
+  [].concat(remote.activity||[],local.activity||[]).forEach(function(a){if(a&&a.id)actMap[a.id]=a;});
+  merged.activity=Object.values(actMap).sort(function(a,b){return String(a.at).localeCompare(String(b.at));}).slice(-2000);
+  sanitizeDbNotes(merged);
+  merged.notes.forEach(trimHistory);
+  if(conflictWarnings.length){
+    setTimeout(function(){
+      toast('⚠️ A mesma nota foi editada em dois aparelhos. Guardei a versão mais nova e uma "cópia em conflito" com a outra, para você não perder nada.',12000);
+    },600);
+  }
+  return merged;
+};
+
+/* ---------- 9. Sincronização leve, em tempo real, com nova tentativa ---------- */
+var syncRetryTimer=null,syncRetryDelay=15000,watchStop=null;
+async function runSyncWithRetry(manual){
+  try{
+    var r=await mcRunSync();
+    syncRetryDelay=15000;clearTimeout(syncRetryTimer);
+    saveSyncedHashes();
+    return r;
+  }catch(e){
+    if(window.MeuCadernoCloud&&window.MeuCadernoCloud.state&&window.MeuCadernoCloud.state.user&&navigator.onLine){
+      clearTimeout(syncRetryTimer);
+      syncRetryTimer=setTimeout(function(){runSyncWithRetry(false).catch(function(){});},syncRetryDelay);
+      syncRetryDelay=Math.min(300000,syncRetryDelay*2);
+    }
+    if(manual)throw e;
+    return null;
+  }
+}
+var origRunSync=mcRunSync;
+mcRunSync=async function(){
+  var cloud=window.MeuCadernoCloud;
+  if(!cloud||!cloud.state||!cloud.state.ready||!cloud.state.user)throw new Error('Entre com sua conta Google para sincronizar.');
+  if(mcSyncBusy)throw new Error('Já existe uma sincronização em andamento. Aguarde alguns segundos e tente novamente.');
+  mcSyncBusy=true;
+  mcSyncStatus('● Conferindo os dados deste dispositivo e da nuvem…');
+  var lastError=null;
+  try{
+    for(var attempt=0;attempt<3;attempt++){
+      try{
+        var remote=await cloud.readSnapshot();
+        if(remote){
+          mcCloudGeneration=remote.generation;
+          var before=JSON.stringify(stable(db));
+          db=mcMergeSnapshot(db,remote.snapshot);
+          if(!Array.isArray(db.notes))db.notes=[];
+          if(JSON.stringify(stable(db))!==before){persist(true);if(typeof render==='function')render();}
+        }
+        if(remote&&mcSameData(db,remote.snapshot)){
+          mcCloudGeneration=remote.generation;mcSyncEnabled=true;dirtySinceSync=false;
+          mcSyncStatus('● Já estava sincronizado · '+new Date().toLocaleString('pt-BR'));
+          mcLogSyncHistory('success','Dados já estavam sincronizados.',{generation:remote.generation});
+          saveSyncedHashes();snapshotBaseline();
+          return {generation:remote.generation,unchanged:true};
+        }
+        var size=dbBytes();
+        if(size>23*1024*1024)throw new Error('O caderno passou de 23 MB e não cabe na sincronização. Veja em Saúde do caderno os anexos maiores e faça um backup.');
+        var result=await cloud.saveSnapshot(db,remote?remote.generation:null);
+        mcCloudGeneration=result.generation;mcSyncEnabled=true;dirtySinceSync=false;
+        mcSyncStatus('● Sincronizado agora · '+new Date().toLocaleString('pt-BR'));
+        mcLogSyncHistory('success','Sincronização concluída e verificada.',{generation:result.generation});
+        saveSyncedHashes();snapshotBaseline();
+        return result;
+      }catch(error){
+        lastError=error;
+        var retryable=error&&(error.code==='sync/generation-conflict'||error.code==='unavailable'||error.code==='deadline-exceeded'||error.code==='resource-exhausted'||error.code==='network-request-failed')||error instanceof TypeError;
+        if(!retryable||attempt===2)throw error;
+        mcSyncStatus('● Conexão ou versão alterada · tentando novamente ('+(attempt+2)+'/3)…');
+        await new Promise(function(r){setTimeout(r,700*Math.pow(2,attempt));});
+      }
+    }
+    throw lastError||new Error('Não foi possível concluir a sincronização.');
+  }catch(error){
+    mcLogSyncHistory('error',(error&&error.message)||'Falha desconhecida na sincronização.');
+    mcSyncStatus('● Sincronização pendente: '+((error&&error.message)||'verifique a conexão'));
+    throw error;
+  }finally{mcSyncBusy=false;updateSyncPill();}
+};
+mcScheduleSync=function(){
+  if(!window.MeuCadernoCloud||!window.MeuCadernoCloud.state||!window.MeuCadernoCloud.state.user)return;
+  clearTimeout(mcSyncTimer);
+  mcSyncTimer=setTimeout(function(){
+    mcSyncQueue=mcSyncQueue.then(function(){return runSyncWithRetry(false);}).catch(function(){});
+  },2500);
+};
+function startWatch(){
+  var cloud=window.MeuCadernoCloud;
+  if(!cloud||!cloud.watchSnapshot||watchStop)return;
+  try{
+    watchStop=cloud.watchSnapshot(function(info){
+      if(info&&info.generation&&info.generation!==mcCloudGeneration&&!mcSyncBusy){
+        mcSyncQueue=mcSyncQueue.then(function(){return runSyncWithRetry(false);}).catch(function(){});
+      }
+    });
+  }catch(e){}
+}
+window.addEventListener('meu-caderno-auth',function(e){
+  if(e.detail&&e.detail.signedIn){startWatch();setTimeout(updateSyncPill,800);}
+  else{if(watchStop){try{watchStop()}catch(err){}watchStop=null;}updateSyncPill();}
+});
+window.addEventListener('online',function(){
+  toast('Internet voltou. Sincronizando…');
+  runSyncWithRetry(false).catch(function(){});
+  if(window.__mcPinSyncPending)retryPinSync();
+});
+window.addEventListener('offline',function(){syncState={kind:'error'};updateSyncPill();});
+document.addEventListener('visibilitychange',function(){
+  if(document.visibilityState==='visible'&&navigator.onLine)runSyncWithRetry(false).catch(function(){});
+});
+
+/* ---------- 2/3/15. Backup completo, conferível, com senha, prévia ---------- */
+function backupData(){
+  var data=JSON.parse(JSON.stringify(db));
+  return data;
+}
+async function makeBackupPayload(password){
+  var data=backupData();
+  var checksum=await sha256Hex(JSON.stringify(stable(data)));
+  var payload={app:'Meu Caderno',backupVersion:3,exportedAt:new Date().toISOString(),checksum:checksum,data:data};
+  if(password){
+    var salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+    var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);
+    var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:210000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt']);
+    var enc=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,new TextEncoder().encode(JSON.stringify(payload)));
+    return {app:'Meu Caderno',backupVersion:3,exportedAt:payload.exportedAt,encrypted:true,salt:b64(salt),iv:b64(iv),data:b64(enc)};
+  }
+  return payload;
+}
+async function openBackupPayload(parsed,password){
+  if(parsed&&parsed.encrypted){
+    if(!password)throw new Error('senha-necessaria');
+    var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);
+    var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:unb64(parsed.salt),iterations:210000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+    var plain;
+    try{plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(parsed.iv)},key,unb64(parsed.data));}
+    catch(e){throw new Error('Senha do backup incorreta. Confira e tente de novo.');}
+    parsed=JSON.parse(new TextDecoder().decode(plain));
+  }
+  var data=parsed&&parsed.data?parsed.data:parsed;
+  if(!data||!Array.isArray(data.notes))throw new Error('O arquivo não parece ser um backup válido do Meu Caderno.');
+  if(!Array.isArray(data.books))data.books=['Meu Caderno'];
+  if(!Array.isArray(data.activity))data.activity=[];
+  var integrity='sem selo (backup antigo)';
+  if(parsed&&parsed.checksum){
+    var calc=await sha256Hex(JSON.stringify(stable(data)));
+    integrity=calc===parsed.checksum?'✓ selo de integridade confere':'⚠️ selo NÃO confere — arquivo pode estar danificado ou alterado';
+  }
+  return {payload:parsed,data:data,integrity:integrity};
+}
+function backupCounts(data){
+  return (data.notes||[]).length+' notas · '+(data.books||[]).length+' cadernos · '+
+    (data.tasks||[]).length+' tarefas · '+(data.templates||[]).length+' modelos · '+
+    (data.smartFolders||[]).length+' pastas inteligentes · '+
+    (data.syncDeletedNotes||[]).length+' registros de apagadas';
+}
+function downloadJson(payload,name){
+  var blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  var url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(url)},1500);
+}
+makeBackup=function(){return {app:'Meu Caderno',backupVersion:3,exportedAt:new Date().toISOString(),data:backupData()};};
+downloadBackup=function(){
+  var last=S.lastBackupAt?new Date(S.lastBackupAt).toLocaleString('pt-BR'):'nunca neste aparelho';
+  modal('Central de backup',
+    '<p class="backup-meta">Cópia completa: notas, cadernos e subcadernos (cor e ícone), pastas inteligentes, tarefas, modelos, etiquetas, preferências e registro de notas apagadas. Último backup: <b>'+esc(last)+'</b>.</p>'+
+    '<div class="backup-panel"><b>'+esc(backupCounts(db))+'</b><p class="backup-meta">Tamanho aproximado: '+fmtBytes(dbBytes())+'</p></div>'+
+    '<label>Senha do backup (opcional, protege o arquivo)</label><input id="mcBackupPw" type="password" autocomplete="new-password" placeholder="Deixe vazio para backup sem senha">'+
+    '<p class="backup-meta">Com senha, só abre com ela. Se esquecer, o backup não abre — guarde a senha em lugar seguro.</p>'+
+    '<button id="mcBackupFull" class="green">⇩ Baixar backup completo</button> '+
+    '<button id="mcBackupCheck">🩺 Conferir um backup</button>',
+    function(){});
+  var ok=document.getElementById('ok'),cancel=document.getElementById('cancel');
+  ok.style.display='none';cancel.textContent='Fechar';
+  document.getElementById('mcBackupFull').onclick=async function(){
+    var pw=document.getElementById('mcBackupPw').value;
+    var payload=await makeBackupPayload(pw||null);
+    downloadJson(payload,'meu-caderno-backup-completo-'+new Date().toISOString().slice(0,10)+'.json');
+    S.lastBackupAt=new Date().toISOString();persist();
+    document.getElementById('modal').style.display='none';ok.style.display='';cancel.textContent='Cancelar';
+    toast('Backup completo baixado'+(pw?' com senha':'')+'. ✓ Guarde o arquivo fora do celular também.');
+  };
+  document.getElementById('mcBackupCheck').onclick=function(){pickBackupFile(true);};
+};
+var checkInput=document.createElement('input');
+checkInput.type='file';checkInput.accept='application/json,.json';checkInput.hidden=true;
+document.body.appendChild(checkInput);
+function pickBackupFile(checkOnly){
+  checkInput.onchange=function(){var f=checkInput.files&&checkInput.files[0];checkInput.value='';if(f)handleBackupFile(f,checkOnly);};
+  checkInput.click();
+}
+async function readBackupFile(file){
+  if(file.size>40*1024*1024)throw new Error('O arquivo passa de 40 MB e não parece um backup do Meu Caderno.');
+  var text=await file.text();
+  var parsed;
+  try{parsed=JSON.parse(text);}catch(e){throw new Error('O arquivo não é um backup válido (não é JSON).');}
+  if(parsed&&parsed.encrypted){
+    var pw=await askPasswordDialog('Backup com senha','Este backup está protegido com senha. Digite a senha para abrir.');
+    if(pw===null)throw new Error('cancelado');
+    return openBackupPayload(parsed,pw);
+  }
+  return openBackupPayload(parsed,null);
+}
+function askPasswordDialog(title,text){
+  return new Promise(function(resolve){
+    modal(title,'<p class="backup-meta">'+esc(text)+'</p><label>Senha</label><input id="mcAskPw" type="password" autocomplete="current-password">',
+      function(){resolve(document.getElementById('mcAskPw').value);});
+    var cancel=document.getElementById('cancel');
+    var old=cancel.onclick;
+    cancel.onclick=function(){document.getElementById('modal').style.display='none';resolve(null);};
+    setTimeout(function(){var i=document.getElementById('mcAskPw');if(i)i.focus();},60);
+  });
+}
+async function handleBackupFile(file,checkOnly){
+  var opened;
+  try{opened=await readBackupFile(file);}
+  catch(e){if(e.message!=='cancelado')toast('Não foi possível abrir o backup: '+e.message,9000);return;}
+  var data=opened.data;
+  var exported=opened.payload&&opened.payload.exportedAt?new Date(opened.payload.exportedAt).toLocaleString('pt-BR'):'data não informada';
+  if(checkOnly){
+    modal('Conferir backup',
+      '<div class="backup-panel"><b>Arquivo reconhecido ✓</b>'+
+      '<p class="backup-meta">Feito em: '+esc(exported)+'</p>'+
+      '<p class="backup-meta">'+esc(backupCounts(data))+'</p>'+
+      '<p class="backup-meta">Integridade: '+esc(opened.integrity)+'</p></div>'+
+      '<p class="backup-meta">Nada foi importado — isto foi só uma conferência. Para restaurar, use "Restaurar backup".</p>',
+      function(){});
+    var ok=document.getElementById('ok'),cancel=document.getElementById('cancel');
+    ok.style.display='none';cancel.textContent='Fechar';
+    return;
+  }
+  /* prévia: o que muda, e edições locais mais novas que o backup */
+  var localById={};db.notes.forEach(function(n){localById[n.id]=n;});
+  var newerLocal=0,onlyInBackup=0;
+  (data.notes||[]).forEach(function(n){
+    var L=localById[n.id];
+    if(!L)onlyInBackup++;
+    else if(recTime(L)>recTime(n)&&recHash(L)!==recHash(n))newerLocal++;
+  });
+  modal('Restaurar backup — prévia',
+    '<div class="backup-panel"><b>Backup de '+esc(exported)+'</b>'+
+    '<p class="backup-meta">'+esc(backupCounts(data))+'</p>'+
+    '<p class="backup-meta">Integridade: '+esc(opened.integrity)+'</p>'+
+    '<p class="backup-meta">'+onlyInBackup+' nota(s) só existem no backup · '+newerLocal+' nota(s) suas estão <b>mais novas</b> que o backup.</p></div>'+
+    '<label style="display:block;margin:8px 0"><input type="radio" name="mcRestoreMode" value="merge" checked> <b>Mesclar (recomendado)</b> — junta os dois lados e, em cada nota, vale a versão mais nova. Nada mais novo é sobrescrito.</label>'+
+    '<label style="display:block;margin:8px 0"><input type="radio" name="mcRestoreMode" value="replace"> <b>Substituir tudo</b> — o caderno fica igual ao backup, mesmo onde o seu está mais novo.</label>'+
+    '<p class="backup-meta">Antes de restaurar, baixo automaticamente uma cópia de segurança do estado atual e guardo outra neste aparelho.</p>',
+    async function(){
+      var mode=(document.querySelector('input[name="mcRestoreMode"]:checked')||{}).value||'merge';
+      var safety=await makeBackupPayload(null);
+      downloadJson(safety,'meu-caderno-antes-de-restaurar-'+new Date().toISOString().slice(0,10)+'.json');
+      try{localStorage.setItem(K+'-antes-de-restaurar',JSON.stringify(db));}catch(e){}
+      sanitizeDbNotes(data);
+      if(mode==='replace'){
+        var keepSettings=S;
+        db=Object.assign({},data);
+        db.settings=Object.assign({},data.settings||{});
+        ['notes','books','tasks','projects','templates','smartFolders','activity','syncDeletedNotes'].forEach(function(k){if(!Array.isArray(db[k]))db[k]=[];});
+        db.bookMeta=db.bookMeta||{};db.tagSettings=db.tagSettings||{};
+        S=db.settings;
+      }else{
+        db=mcMergeSnapshot(db,data);
+        S=db.settings=db.settings||{};
+      }
+      db.notes.forEach(trimHistory);
+      persist();snapshotBaseline();
+      if(typeof render==='function')render();
+      toast('Backup restaurado ('+(mode==='replace'?'substituiu tudo':'mesclado, valendo o mais novo')+'). ✓');
+      runSyncWithRetry(false).catch(function(){});
+    });
+}
+restoreBackupFile=function(file){if(file)handleBackupFile(file,false);};
+var backupBtn=document.getElementById('backup');if(backupBtn)backupBtn.onclick=function(){downloadBackup();};
+var restoreBtn=document.getElementById('restore');if(restoreBtn)restoreBtn.onclick=function(){pickBackupFile(false);};
+/* lembrete gentil de backup */
+setTimeout(function(){
+  var last=S.lastBackupAt?Date.parse(S.lastBackupAt):0;
+  if(!last||Date.now()-last>14*86400000){
+    if(db.notes.length)toast('💾 Faz tempo que você não faz backup'+(last?' (último em '+new Date(last).toLocaleDateString('pt-BR')+')':'')+'. Toque em "Fazer backup" na lateral quando puder.',10000);
+  }
+},9000);
+
+/* ---------- 5. Anexo grande: aviso antes, foto reduzida, PDF uma vez ---------- */
+var LOCAL_SOFT_LIMIT=4200000,SYNC_LIMIT=23*1024*1024;
+function confirmDialog(title,bodyHtml){
+  return new Promise(function(resolve){
+    modal(title,bodyHtml,function(){resolve(true);});
+    var cancel=document.getElementById('cancel');
+    cancel.onclick=function(){document.getElementById('modal').style.display='none';resolve(false);};
+  });
+}
+async function shrinkImage(file){
+  try{
+    var bmp=await createImageBitmap(file);
+    var max=1600,scale=Math.min(1,max/Math.max(bmp.width,bmp.height));
+    if(scale>=1&&file.size<600000)return null;
+    var canvas=document.createElement('canvas');
+    canvas.width=Math.round(bmp.width*scale);canvas.height=Math.round(bmp.height*scale);
+    canvas.getContext('2d').drawImage(bmp,0,0,canvas.width,canvas.height);
+    return canvas.toDataURL('image/jpeg',0.85);
+  }catch(e){return null;}
+}
+function readAsDataUrl(file){
+  return new Promise(function(resolve,reject){
+    var r=new FileReader();r.onload=function(){resolve(r.result);};r.onerror=reject;r.readAsDataURL(file);
+  });
+}
+var fileInput=document.getElementById('file');
+if(fileInput){
+  fileInput.onchange=async function(e){
+    var f=e.target.files&&e.target.files[0];e.target.value='';
+    if(!f)return;
+    var isPdf=f.type==='application/pdf'||/\.pdf$/i.test(f.name);
+    var isImage=f.type.indexOf('image/')===0;
+    var projected=dbBytes()+Math.round(f.size*1.37);
+    if(projected>SYNC_LIMIT){
+      toast('⚠️ Este arquivo ('+fmtBytes(f.size)+') faria o caderno passar do limite de sincronização. Ele NÃO foi anexado e sua nota está intacta. Guarde o arquivo no seu Drive e cole o link na nota.',12000);
+      return;
+    }
+    if(f.size>5*1024*1024||projected>LOCAL_SOFT_LIMIT){
+      var okGo=await confirmDialog('Arquivo grande',
+        '<p style="line-height:1.6">Este arquivo tem <b>'+fmtBytes(f.size)+'</b> e fica guardado dentro da nota. '+
+        'O caderno passaria a ocupar cerca de <b>'+fmtBytes(projected)+'</b> neste aparelho, perto do limite do navegador — '+
+        'se encher, o caderno pode parar de salvar.</p>'+
+        '<p style="line-height:1.6">Quer anexar mesmo assim? A alternativa segura é guardar no seu Google Drive e colar o link na nota.</p>');
+      if(!okGo){toast('Arquivo não anexado. Sua nota continua como estava.');return;}
+    }
+    try{
+      if(isImage){
+        var shrunk=await shrinkImage(f);
+        var src=shrunk||await readAsDataUrl(f);
+        document.execCommand('insertImage',false,src);
+        if(shrunk)toast('Foto reduzida para caber bem no caderno. 📷');
+      }else if(isPdf){
+        var data=await readAsDataUrl(f);
+        var safeName=esc(f.name),size=fmtBytes(f.size);
+        var htmlPdf='<div class="pdf-attachment" contenteditable="false"><div class="pdf-attachment-head"><span>📕 '+safeName+'</span><span class="pdf-meta">'+size+'</span><span class="pdf-actions"><button type="button" class="pdf-open" data-pdf="'+data+'" data-pdf-name="'+safeName+'">Abrir leitor</button><button type="button" class="pdf-secondary pdf-download" data-pdf-ref="1" data-pdf-name="'+safeName+'">Baixar</button><button type="button" class="pdf-secondary pdf-toggle">Recolher</button><button type="button" class="pdf-danger pdf-remove">Remover</button></span></div><iframe title="'+safeName+'" data-pdf-lazy="1"></iframe></div><p><br></p>';
+        document.execCommand('insertHTML',false,htmlPdf);
+      }else{
+        if(f.size>5*1024*1024){toast('Arquivo grande demais para guardar dentro da nota. Guarde no Drive e cole o link.',9000);return;}
+        var data2=await readAsDataUrl(f);
+        document.execCommand('insertHTML',false,'<p><a download="'+esc(f.name)+'" href="'+data2+'">📎 '+esc(f.name)+'</a></p>');
+      }
+      save();
+    }catch(err){
+      toast('Não foi possível anexar: '+((err&&err.message)||err)+'. Sua nota não foi alterada.',9000);
+    }
+  };
+}
+/* Baixar/ler PDF novo (dado guardado uma vez só, no botão Abrir) */
+document.addEventListener('click',function(e){
+  var dl=e.target.closest('.pdf-download[data-pdf-ref]');
+  if(dl){
+    var card=dl.closest('.pdf-attachment');
+    var open=card&&card.querySelector('.pdf-open');
+    var data=open&&open.getAttribute('data-pdf');
+    if(data){var a=document.createElement('a');a.href=data;a.download=dl.getAttribute('data-pdf-name')||'documento.pdf';document.body.appendChild(a);a.click();a.remove();}
+    e.preventDefault();e.stopPropagation();
+    return;
+  }
+  var toggle=e.target.closest('.pdf-toggle');
+  if(toggle){
+    var card2=toggle.closest('.pdf-attachment');
+    var frame=card2&&card2.querySelector('iframe[data-pdf-lazy]');
+    if(frame&&!frame.getAttribute('src')){
+      var open2=card2.querySelector('.pdf-open');
+      var data2=open2&&open2.getAttribute('data-pdf');
+      if(data2)frame.setAttribute('src',data2);
+    }
+  }
+},true);
+
+/* ---------- 19/20. Desfazer ao excluir + mover sem prompt ---------- */
+var undoState=null,undoTimer=null;
+function showUndo(msg,undoFn){
+  var bar=document.getElementById('mcUndoBar');
+  if(!bar){
+    bar=document.createElement('div');bar.id='mcUndoBar';
+    bar.innerHTML='<span id="mcUndoText"></span><button type="button" id="mcUndoBtn">Desfazer</button>';
+    document.body.appendChild(bar);
+    document.getElementById('mcUndoBtn').onclick=function(){
+      if(undoState){var fn=undoState;undoState=null;bar.classList.remove('show');clearTimeout(undoTimer);fn();}
+    };
+  }
+  document.getElementById('mcUndoText').textContent=msg;
+  undoState=undoFn;
+  bar.classList.add('show');
+  clearTimeout(undoTimer);
+  undoTimer=setTimeout(function(){bar.classList.remove('show');undoState=null;},8000);
+}
+function trashNotesWithUndo(notes){
+  var prev=notes.map(function(n){return {n:n,deleted:n.deleted,deletedAt:n.deletedAt};});
+  notes.forEach(function(n){n.deleted=true;n.deletedAt=date();});
+  if(notes.some(function(n){return n.id===id})){id=null;document.getElementById('app').classList.remove('editing');}
+  persist();render();
+  showUndo(notes.length===1?'Nota movida para a lixeira.':notes.length+' notas movidas para a lixeira.',function(){
+    prev.forEach(function(p){p.n.deleted=p.deleted;p.n.deletedAt=p.deletedAt;});
+    persist();render();toast('Exclusão desfeita. ✓');
+  });
+}
+var deleteBtn=document.getElementById('deleteNote');
+if(deleteBtn){
+  deleteBtn.onclick=async function(){
+    var n=current();if(!n)return;
+    if(n.deleted){
+      var okGo=await confirmDialog('Excluir definitivamente','<p>Excluir esta nota <b>definitivamente</b>? Esta ação não pode ser desfeita.</p>');
+      if(!okGo)return;
+      if(!db.syncDeletedNotes.includes(n.id))db.syncDeletedNotes.push(n.id);
+      db.notes=db.notes.filter(function(x){return x.id!==n.id;});
+      persist();id=null;render();
+    }else{
+      trashNotesWithUndo([n]);
+    }
+  };
+}
+var bulkDeleteBtn=document.getElementById('bulkDelete');
+if(bulkDeleteBtn){
+  bulkDeleteBtn.onclick=function(){
+    var notes=db.notes.filter(function(n){return selectedNoteIds.has(n.id)&&!n.deleted;});
+    if(!notes.length)return;
+    selectedNoteIds.clear();
+    trashNotesWithUndo(notes);
+  };
+}
+function pickBookDialog(title,onPick){
+  var rows=db.books.map(function(b){
+    var depth=typeof bookDepth==='function'?bookDepth(b):0;
+    return '<button type="button" class="mc-book-pick" data-pick-book="'+esc(b)+'">'+'— '.repeat(depth)+'📗 '+esc(b)+'</button>';
+  }).join('');
+  modal(title,'<p class="backup-meta">Toque no caderno de destino:</p>'+rows,function(){});
+  var ok=document.getElementById('ok'),cancel=document.getElementById('cancel');
+  ok.style.display='none';cancel.textContent='Cancelar';
+  document.getElementById('mbody').querySelectorAll('[data-pick-book]').forEach(function(btn){
+    btn.onclick=function(){
+      document.getElementById('modal').style.display='none';
+      ok.style.display='';cancel.textContent='Cancelar';
+      onPick(btn.getAttribute('data-pick-book'));
+    };
+  });
+}
+var bulkMoveBtn=document.getElementById('bulkMove');
+if(bulkMoveBtn){
+  bulkMoveBtn.onclick=function(){
+    var notes=db.notes.filter(function(n){return selectedNoteIds.has(n.id);});
+    if(!notes.length)return;
+    pickBookDialog('Mover '+notes.length+' nota(s) para…',function(book){
+      notes.forEach(function(n){n.book=book;n.inbox=false;});
+      selectedNoteIds.clear();persist();render();
+      toast('Notas movidas para '+book+'. ✓');
+    });
+  };
+}
+var itemsEl=document.getElementById('items');
+if(itemsEl){
+  itemsEl.addEventListener('click',function(e){
+    var action=e.target.closest('[data-note-action="move"]');
+    if(!action)return;
+    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+    var card=action.closest('.item');
+    var note=db.notes.find(function(n){return card&&n.id===card.dataset.id;});
+    if(!note)return;
+    pickBookDialog('Mover nota para…',function(book){
+      note.book=book;note.inbox=false;persist();render();
+      toast('Nota movida para '+book+'. ✓');
+    });
+  },true);
+  /* remover PDF sem confirm cru */
+  document.addEventListener('click',async function(e){
+    var remove=e.target.closest('.pdf-remove');
+    if(!remove)return;
+    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+    var okGo=await confirmDialog('Remover PDF','<p>Remover este PDF desta nota?</p>');
+    if(!okGo)return;
+    var card=remove.closest('.pdf-attachment');
+    if(card)card.remove();
+    save();
+  },true);
+}
+var linkBtn=document.getElementById('link');
+if(linkBtn){
+  linkBtn.onclick=function(){
+    modal('Inserir link','<label>Endereço do link</label><input id="mcLinkUrl" type="url" placeholder="https://…">',function(){
+      var u=document.getElementById('mcLinkUrl').value.trim();
+      if(u){if(!/^https?:\/\//i.test(u))u='https://'+u;document.execCommand('createLink',false,u);save();}
+    });
+    setTimeout(function(){var i=document.getElementById('mcLinkUrl');if(i)i.focus();},60);
+  };
+}
+var wordGoalBtn=document.getElementById('wordGoalButton');
+if(wordGoalBtn){
+  wordGoalBtn.onclick=function(){
+    var n=current();if(!n){toast('Abra uma nota primeiro.');return;}
+    modal('Meta de palavras','<label>Palavras nesta nota (0 = sem meta)</label><input id="mcWordGoal" type="number" min="0" max="100000" value="'+(n.wordGoal||500)+'">',function(){
+      var goal=Math.max(0,Math.min(100000,parseInt(document.getElementById('mcWordGoal').value,10)||0));
+      n.wordGoal=goal||null;persist();updateEditorStats();
+    });
+  };
+}
+
+/* ---------- 8. Nota com senha tranca ao bloquear o caderno ---------- */
+window.addEventListener('mc-locking',async function(){
+  try{if(window.__mcSecret)await window.__mcSecret.flushAll();}catch(e){}
+  try{if(window.__mcSecret)window.__mcSecret.lockAll();}catch(e){}
+  var content=document.getElementById('content');
+  var n=current();
+  if(content&&n&&isSecretN(n))content.innerHTML='';
+});
+document.addEventListener('visibilitychange',function(){
+  if(document.visibilityState==='hidden'){
+    try{save();}catch(e){}
+  }
+});
+window.addEventListener('pagehide',function(){try{save();}catch(e){}});
+
+/* ---------- 21. Embaçar ao sair do aplicativo ---------- */
+document.addEventListener('visibilitychange',function(){
+  if(document.visibilityState==='hidden')document.body.classList.add('mc-away-blur');
+  else setTimeout(function(){document.body.classList.remove('mc-away-blur');},120);
+});
+window.addEventListener('blur',function(){document.body.classList.add('mc-away-blur');});
+window.addEventListener('focus',function(){setTimeout(function(){document.body.classList.remove('mc-away-blur');},120);});
+
+/* ---------- 6. Trocar PIN + aparelhos com digital ---------- */
+function deviceId(){
+  var k='meu-caderno-device-id',v=null;
+  try{v=localStorage.getItem(k);}catch(e){}
+  if(!v){v='dev-'+Math.random().toString(36).slice(2,10);try{localStorage.setItem(k,v);}catch(e){}}
+  return v;
+}
+function deviceName(){
+  var ua=navigator.userAgent||'';
+  if(/Android/i.test(ua))return 'Celular Android';
+  if(/iPhone|iPad/i.test(ua))return 'iPhone/iPad';
+  if(/Windows/i.test(ua))return 'Computador Windows';
+  if(/Mac/i.test(ua))return 'Computador Mac';
+  return 'Este aparelho';
+}
+async function registerThisDevice(){
+  var cloud=window.MeuCadernoCloud;
+  if(!cloud||!cloud.state||!cloud.state.user||!cloud.registerDevice)return;
+  var st=window.__mcLockApi?window.__mcLockApi.getState():{};
+  try{
+    var devices=await cloud.listDevices();
+    var mine=(devices||[]).find(function(d){return d.id===deviceId();});
+    if(mine&&mine.disabled&&st.credentialId){
+      delete st.credentialId;window.__mcLockApi.saveState();
+      toast('A digital deste aparelho foi desligada em outro aparelho. Você entra com o PIN.',9000);
+    }
+    await cloud.registerDevice({id:deviceId(),name:deviceName(),bio:!!st.credentialId});
+  }catch(e){console.warn('Não foi possível registrar o aparelho:',e);}
+}
+async function retryPinSync(){
+  var cloud=window.MeuCadernoCloud;
+  if(!window.__mcLockPinJustSet||!cloud||!cloud.state||!cloud.state.user)return;
+  try{
+    await cloud.setUnlockPin(window.__mcLockPinJustSet,{replace:!!window.__mcPinFromForgot});
+    window.__mcLockPinJustSet=null;window.__mcPinFromForgot=false;window.__mcPinSyncPending=false;
+    toast('PIN sincronizado com a nuvem. ✓ Vale em todos os aparelhos.');
+  }catch(e){
+    toast('O PIN ainda não chegou à nuvem: '+((e&&e.message)||e),9000);
+  }
+}
+window.addEventListener('mc-unlocked',function(){
+  setTimeout(function(){registerThisDevice();retryPinSync();updateSyncPill();},600);
+});
+window.addEventListener('meu-caderno-auth',function(e){
+  if(e.detail&&e.detail.signedIn)setTimeout(function(){registerThisDevice();retryPinSync();},1200);
+});
+async function pinAndDevicesDialog(){
+  var cloud=window.MeuCadernoCloud;
+  var connected=!!(cloud&&cloud.state&&cloud.state.user);
+  var devicesHtml='<p class="backup-meta">'+(connected?'Carregando aparelhos…':'Conecte o Google dentro do caderno para ver os aparelhos e sincronizar o PIN.')+'</p>';
+  modal('PIN e aparelhos',
+    '<p class="backup-meta">O mesmo PIN (de 4 a 12 números) vale em todos os seus aparelhos. A digital/rosto é de cada aparelho.</p>'+
+    '<div class="backup-panel"><b>Trocar o PIN</b>'+
+    '<label>PIN atual</label><input id="mcPinCurrent" type="password" inputmode="numeric" maxlength="12" autocomplete="current-password">'+
+    '<label>PIN novo (4 a 12 números)</label><input id="mcPinNew" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password">'+
+    '<label>Confirme o PIN novo</label><input id="mcPinNew2" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password">'+
+    '<p class="backup-meta" id="mcPinChangeMsg"></p>'+
+    '<button id="mcPinChange" class="green">Trocar PIN</button></div>'+
+    '<div class="backup-panel"><b>Aparelhos com digital/rosto</b><div id="mcDevicesList">'+devicesHtml+'</div></div>',
+    function(){});
+  var ok=document.getElementById('ok'),cancel=document.getElementById('cancel');
+  ok.style.display='none';cancel.textContent='Fechar';
+  document.getElementById('mcPinChange').onclick=async function(){
+    var msg=document.getElementById('mcPinChangeMsg');
+    var cur=document.getElementById('mcPinCurrent').value.trim();
+    var next=document.getElementById('mcPinNew').value.trim();
+    var next2=document.getElementById('mcPinNew2').value.trim();
+    if(!/^\d{4,12}$/.test(next)){msg.textContent='O PIN novo precisa ter de 4 a 12 números.';return;}
+    if(next!==next2){msg.textContent='Os dois PINs novos não são iguais.';return;}
+    msg.textContent='Conferindo o PIN atual…';
+    try{
+      var valid=window.__mcLockApi?await window.__mcLockApi.checkLocalPin(cur):null;
+      if(valid!==true&&cloud&&cloud.state&&cloud.state.user){
+        try{valid=await cloud.verifyUnlockPin(cur);}catch(e){}
+      }
+      if(valid!==true){msg.textContent='PIN atual incorreto.';return;}
+      await window.__mcLockApi.setLocalPin(next);
+      window.__mcLockPinJustSet=next;window.__mcPinFromForgot=true;
+      if(connected){
+        await cloud.setUnlockPin(next,{replace:true});
+        window.__mcLockPinJustSet=null;window.__mcPinFromForgot=false;window.__mcPinSyncPending=false;
+        msg.textContent='PIN trocado e sincronizado. ✓ Já vale nos outros aparelhos.';
+        toast('PIN trocado. ✓ Vale em todos os aparelhos.');
+      }else{
+        window.__mcPinSyncPending=true;
+        msg.textContent='PIN trocado neste aparelho. Conecte o Google para valer nos outros.';
+        toast('PIN trocado neste aparelho. Conecte o Google para sincronizar.',9000);
+      }
+    }catch(e){
+      msg.textContent='Não foi possível trocar o PIN: '+((e&&e.message)||e);
+    }
+  };
+  if(connected&&cloud.listDevices){
+    try{
+      await registerThisDevice();
+      var devices=await cloud.listDevices();
+      var box=document.getElementById('mcDevicesList');
+      if(!box)return;
+      if(!devices||!devices.length){box.innerHTML='<p class="backup-meta">Nenhum aparelho registrado ainda.</p>';return;}
+      box.innerHTML=devices.map(function(d){
+        var mine=d.id===deviceId();
+        return '<div class="mc-health-row"><span>'+(d.bio&&!d.disabled?'👆':'📱')+' '+esc(d.name||'Aparelho')+(mine?' (este)':'')+'<br><small style="color:var(--muted)">'+(d.disabled?'digital desligada':(d.bio?'digital ativada':'sem digital'))+'</small></span>'+
+          (d.bio&&!d.disabled?'<button data-device-off="'+esc(d.id)+'">Desligar digital</button>':'')+'</div>';
+      }).join('');
+      box.querySelectorAll('[data-device-off]').forEach(function(btn){
+        btn.onclick=async function(){
+          try{
+            await cloud.setDeviceBio(btn.getAttribute('data-device-off'),false);
+            if(btn.getAttribute('data-device-off')===deviceId()){
+              var st=window.__mcLockApi.getState();delete st.credentialId;window.__mcLockApi.saveState();
+            }
+            toast('Digital desligada nesse aparelho. Ele entra com o PIN.');
+            pinAndDevicesDialog();
+          }catch(e){toast('Não foi possível desligar: '+((e&&e.message)||e),8000);}
+        };
+      });
+    }catch(e){
+      var box2=document.getElementById('mcDevicesList');
+      if(box2)box2.innerHTML='<p class="backup-meta">Não foi possível carregar os aparelhos: '+esc((e&&e.message)||e)+'</p>';
+    }
+  }
+}
+
+/* ---------- 10. Cópias anteriores na nuvem ---------- */
+async function cloudVersionsDialog(){
+  var cloud=window.MeuCadernoCloud;
+  if(!cloud||!cloud.state||!cloud.state.user){toast('Conecte o Google dentro do caderno para ver as cópias da nuvem.');return;}
+  if(!cloud.listCloudVersions){toast('Esta versão ainda não lista cópias anteriores.');return;}
+  modal('Cópias anteriores na nuvem','<p class="backup-meta">Carregando…</p>',function(){});
+  var ok=document.getElementById('ok'),cancel=document.getElementById('cancel');
+  ok.style.display='none';cancel.textContent='Fechar';
+  try{
+    var versions=await cloud.listCloudVersions();
+    var body=document.getElementById('mbody');
+    if(!versions||!versions.length){body.innerHTML='<p class="backup-meta">Ainda não há cópias guardadas na nuvem.</p>';return;}
+    body.innerHTML='<p class="backup-meta">Guardamos as últimas cópias sincronizadas. Voltar para uma cópia antiga substitui a atual na nuvem e neste aparelho — faça um backup antes, por segurança.</p>'+
+      versions.map(function(v,i){
+        var when=v.at?new Date(v.at).toLocaleString('pt-BR'):'data não informada';
+        return '<div class="mc-health-row"><span>'+(i===0?'● Atual':'Cópia '+(i))+'<br><small style="color:var(--muted)">'+esc(when)+' · '+fmtBytes(v.byteLength||0)+'</small></span>'+
+          (i===0?'':'<button data-restore-version="'+esc(v.generation)+'">Voltar para esta</button>')+'</div>';
+      }).join('');
+    body.querySelectorAll('[data-restore-version]').forEach(function(btn){
+      btn.onclick=async function(){
+        var okGo=await confirmDialog('Voltar para cópia antiga','<p>Voltar para essa cópia? O caderno fica como estava nela. Baixo antes um backup do estado atual.</p>');
+        if(!okGo)return;
+        try{
+          var safety=await makeBackupPayload(null);
+          downloadJson(safety,'meu-caderno-antes-de-voltar-copia-'+new Date().toISOString().slice(0,10)+'.json');
+          await cloud.restoreCloudVersion(btn.getAttribute('data-restore-version'));
+          mcCloudGeneration=null;
+          await runSyncWithRetry(true);
+          document.getElementById('modal').style.display='none';
+          toast('Cópia anterior restaurada. ✓');
+        }catch(e){toast('Não foi possível voltar: '+((e&&e.message)||e),9000);}
+      };
+    });
+  }catch(e){
+    document.getElementById('mbody').innerHTML='<p class="backup-meta">Não foi possível carregar: '+esc((e&&e.message)||e)+'</p>';
+  }
+}
+
+/* ---------- 17. Versões da nota com prévia e cópia da atual ---------- */
+var historyBtn=document.getElementById('historyNote');
+if(historyBtn){
+  historyBtn.onclick=function(){
+    var n=current();if(!n)return;
+    if(isSecretN(n)){toast('Nota com senha: o histórico fica apagado por segurança.');return;}
+    var rows=(n.history||[]).slice().reverse();
+    modal('Histórico de versões',
+      rows.length?rows.map(function(h,i){
+        var plain=String(h.html||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,160);
+        return '<div class="history-row"><div><b>Versão '+(rows.length-i)+'</b> · <small>'+new Date(h.at).toLocaleString('pt-BR')+'</small>'+
+          '<br><small style="color:var(--muted)">'+esc(h.title||'Sem título')+' — '+esc(plain||'(vazia)')+'</small></div>'+
+          '<button data-restore-history="'+(rows.length-1-i)+'">Restaurar</button></div>';
+      }).join(''):'<p>As versões anteriores aparecerão aqui conforme você editar e salvar a nota.</p>',
+      function(){});
+    var ok=document.getElementById('ok'),cancel=document.getElementById('cancel');
+    ok.style.display='none';cancel.textContent='Fechar';
+    document.getElementById('mbody').onclick=async function(e){
+      var b=e.target.closest('[data-restore-history]');if(!b)return;
+      var h=n.history[Number(b.getAttribute('data-restore-history'))];if(!h)return;
+      var okGo=await confirmDialog('Restaurar versão antiga',
+        '<p>Voltar para a versão de <b>'+new Date(h.at).toLocaleString('pt-BR')+'</b>?</p>'+
+        '<p class="backup-meta">A versão atual fica guardada no histórico, então dá para voltar atrás.</p>');
+      if(!okGo)return;
+      n.history.push({title:n.title,html:n.html,at:date()});
+      trimHistory(n);
+      n.title=h.title;n.html=sanitizeHtml(h.html);n.updated=date();
+      persist();
+      document.getElementById('modal').style.display='none';
+      ok.style.display='';cancel.textContent='Cancelar';
+      open(n.id);
+      toast('Versão antiga restaurada. A atual ficou no histórico. ✓');
+    };
+  };
+}
+
+/* ---------- 18/11. Saúde do caderno ---------- */
+function healthDialog(){
+  var total=dbBytes();
+  var limit=5000000;
+  var pct=Math.min(100,Math.round(total/limit*100));
+  var biggest=db.notes.slice().sort(function(a,b){return noteBytes(b)-noteBytes(a);}).slice(0,5);
+  var seen={},dups=0;
+  db.notes.filter(function(n){return !n.deleted&&!isSecretN(n);}).forEach(function(n){
+    var k=(n.title||'').trim().toLowerCase()+'|'+String(n.html||'').replace(/<[^>]+>/g,' ').trim().slice(0,200);
+    if(k.length>3){if(seen[k])dups++;else seen[k]=1;}
+  });
+  var lastSync=syncState.at?('hoje às '+syncState.at):'não sincronizou nesta sessão';
+  var lastBackup=S.lastBackupAt?new Date(S.lastBackupAt).toLocaleString('pt-BR'):'nunca neste aparelho';
+  var rescueKeys=[];
+  try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&(k.indexOf(K+'-resgate')===0||k===K+'-anterior'||k===K+'-antes-de-restaurar'))rescueKeys.push(k);}}catch(e){}
+  modal('Saúde do caderno',
+    '<div class="backup-panel"><b>Espaço neste aparelho</b>'+
+    '<div class="mc-meter '+(pct>90?'full':pct>70?'warn':'')+'"><i style="width:'+pct+'%"></i></div>'+
+    '<p class="backup-meta">'+fmtBytes(total)+' de cerca de '+fmtBytes(limit)+' do navegador ('+pct+'%). Na nuvem, o limite de sincronização é 24 MB.</p></div>'+
+    '<div class="mc-health-row"><span>Notas</span><b>'+db.notes.filter(function(n){return !n.deleted}).length+' ativas · '+db.notes.filter(function(n){return n.deleted}).length+' na lixeira</b></div>'+
+    '<div class="mc-health-row"><span>Notas duplicadas (mesmo título e começo)</span><b>'+dups+'</b></div>'+
+    '<div class="mc-health-row"><span>Última sincronização</span><b>'+esc(lastSync)+'</b></div>'+
+    '<div class="mc-health-row"><span>Último backup</span><b>'+esc(lastBackup)+'</b></div>'+
+    '<div class="backup-panel"><b>Notas que ocupam mais espaço</b>'+
+    (biggest.length?biggest.map(function(n){
+      return '<div class="mc-health-row"><span>'+esc(n.title||'Sem título')+'</span><b>'+fmtBytes(noteBytes(n))+'</b></div>';
+    }).join(''):'<p class="backup-meta">Nenhuma nota ainda.</p>')+'</div>'+
+    (rescueKeys.length?'<div class="backup-panel"><b>Cópias de resgate neste aparelho</b><p class="backup-meta">Guardadas automaticamente para nunca perder o que restava: '+rescueKeys.length+' cópia(s).</p><button id="mcRescueDownload">Baixar cópia de resgate</button></div>':'')+
+    '<p class="backup-meta">Se o espaço apertar, os maiores vilões costumam ser PDFs e fotos dentro das notas.</p>',
+    function(){});
+  var ok=document.getElementById('ok'),cancel=document.getElementById('cancel');
+  ok.style.display='none';cancel.textContent='Fechar';
+  var rd=document.getElementById('mcRescueDownload');
+  if(rd)rd.onclick=function(){
+    try{
+      var raw=localStorage.getItem(rescueKeys[rescueKeys.length-1])||'';
+      var blob=new Blob([raw],{type:'application/json'});
+      var url=URL.createObjectURL(blob),a=document.createElement('a');
+      a.href=url;a.download='meu-caderno-resgate.json';a.click();
+      setTimeout(function(){URL.revokeObjectURL(url)},1500);
+    }catch(e){toast('Não foi possível baixar a cópia de resgate.',8000);}
+  };
+}
+
+/* ---------- 16. Desempenho: lista em lotes + busca com índice ---------- */
+var listBatch=60,listShown=60;
+var origRenderF=render;
+render=function(){
+  origRenderF();
+  var items=document.getElementById('items');
+  if(!items)return;
+  var cards=items.querySelectorAll('.item');
+  if(cards.length>listShown){
+    cards.forEach(function(card,i){if(i>=listShown)card.style.display='none';});
+    var more=document.createElement('button');
+    more.type='button';more.className='mc-book-pick';more.style.textAlign='center';
+    more.textContent='Mostrar mais notas ('+(cards.length-listShown)+' escondidas para abrir rápido)';
+    more.onclick=function(){listShown+=listBatch;render();};
+    items.appendChild(more);
+  }
+};
+['search'].forEach(function(id){
+  var el=document.getElementById(id);
+  if(el)el.addEventListener('input',function(){listShown=listBatch;});
+});
+var searchIndex=new Map();
+function indexedText(n){
+  var key=n.id+'|'+(n.updated||'');
+  var hit=searchIndex.get(key);
+  if(hit)return hit;
+  var text=isSecretN(n)?'':String(n.html||'').replace(/<[^>]+>/g,' ');
+  var norm=function(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');};
+  hit=norm((n.title||'')+' '+text+' '+(n.tags||[]).join(' '));
+  if(searchIndex.size>3000)searchIndex.clear();
+  searchIndex.set(key,hit);
+  return hit;
+}
+window.__mcIndexedText=indexedText;
+/* digitar não regrava/redesenha tudo a cada tecla */
+var titleEl=document.getElementById('title'),contentEl=document.getElementById('content');
+var typeTimer=null;
+function debouncedSave(){
+  var state=document.getElementById('saveState');
+  if(state&&!saveError)state.textContent='● Salvando…';
+  clearTimeout(typeTimer);
+  typeTimer=setTimeout(function(){save();},450);
+}
+if(titleEl)titleEl.oninput=debouncedSave;
+if(contentEl)contentEl.oninput=debouncedSave;
+document.addEventListener('visibilitychange',function(){
+  if(document.visibilityState==='hidden'&&typeTimer){clearTimeout(typeTimer);save();}
+});
+
+/* ---------- Botões novos na lateral ---------- */
+function sideButton(id,label,fn){
+  if(document.getElementById(id))return;
+  var anchor=document.getElementById('backup');
+  var b=document.createElement('button');
+  b.id=id;b.type='button';b.textContent=label;
+  b.setAttribute('style',anchor?anchor.getAttribute('style')||'':'');
+  b.onclick=fn;
+  if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(b,anchor);
+}
+sideButton('mcPinDevicesBtn','🔐 PIN e aparelhos',pinAndDevicesDialog);
+sideButton('mcHealthBtn','🩺 Saúde do caderno',healthDialog);
+sideButton('mcCloudVersionsBtn','🕘 Cópias anteriores na nuvem',cloudVersionsDialog);
+sideButton('mcCheckBackupBtn','🩺 Conferir backup',function(){pickBackupFile(true);});
+
+/* ---------- Início: migração segura, sem perder nota ---------- */
+(function initFirmeza(){
+  try{
+    var changed=0;
+    changed+=sanitizeDbNotes(db);
+    changed+=migrateAttachments();
+    db.notes.forEach(trimHistory);
+    if(window.__mcLocalRescue){
+      setTimeout(function(){
+        toast('⚠️ Os dados locais estavam danificados e guardei uma cópia de resgate. Se faltar alguma nota, veja em Saúde do caderno ou restaure um backup.',14000);
+      },1500);
+    }
+    snapshotBaseline();
+    if(changed>0)persist();
+    updateSyncPill();
+    startWatch();
+    if(typeof render==='function')render();
+  }catch(e){
+    console.error('Firmeza: falha na inicialização',e);
+  }
+})();
+window.__mcFirmeza={
+  sanitizeHtml:sanitizeHtml,mergeSnapshot:mcMergeSnapshot,makeBackupPayload:makeBackupPayload,
+  openBackupPayload:openBackupPayload,backupCounts:backupCounts,trimHistory:trimHistory,
+  dedupePdfHtml:dedupePdfHtml,healthDialog:healthDialog,pinAndDevicesDialog:pinAndDevicesDialog,
+  stampChanges:stampChanges,snapshotBaseline:snapshotBaseline,saveSyncedHashes:saveSyncedHashes,indexedText:indexedText,
+  getSaveError:function(){return saveError;}
+};
+})();
+</script>
 </body></html>
+

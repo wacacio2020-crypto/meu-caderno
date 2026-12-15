@@ -7,8 +7,104 @@
  document.getElementById("cloudAccount")?.addEventListener("click", open);
  ["closeCloud","closeCloud2"].forEach(id => document.getElementById(id)?.addEventListener("click",close));
  panel?.addEventListener("click", e => { if(e.target===panel) close(); });
+ // Janelinhas próprias do aplicativo (nunca as caixas cruas do navegador).
+ function escaparHtml(texto){
+   return String(texto ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ }
+ function textoParaHtml(texto){
+   return escaparHtml(texto).replace(/\n/g, "<br>");
+ }
+ // Reserva elegante, só usada se a janelinha global do aplicativo não existir.
+ function janelinhaPropria(titulo, corpoHtml, aoConfirmar){
+   const fundo = document.createElement("div");
+   fundo.style.cssText = "position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.45);box-sizing:border-box;";
+   const caixa = document.createElement("div");
+   caixa.setAttribute("role", "dialog");
+   caixa.setAttribute("aria-modal", "true");
+   caixa.setAttribute("aria-label", titulo);
+   caixa.style.cssText = "width:min(520px,100%);max-height:min(85vh,720px);overflow:auto;border-radius:16px;padding:20px;box-sizing:border-box;background:var(--card,var(--panel,#fff));color:var(--text,#17201a);box-shadow:0 18px 50px rgba(0,0,0,.28);font:inherit;";
+   const cabecalho = document.createElement("h2");
+   cabecalho.textContent = titulo;
+   cabecalho.style.cssText = "margin:0 0 12px;font-size:1.15rem;line-height:1.3;";
+   const corpo = document.createElement("div");
+   corpo.innerHTML = corpoHtml;
+   corpo.style.cssText = "line-height:1.55;overflow-wrap:anywhere;";
+   const botoes = document.createElement("div");
+   botoes.style.cssText = "display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex-wrap:wrap;";
+   function fechar(){
+     document.removeEventListener("keydown", aoTeclar, true);
+     fundo.remove();
+   }
+   function aoTeclar(e){
+     if(e.key === "Escape"){ e.preventDefault(); fechar(); }
+   }
+   function criarBotao(rotulo, principal, acao){
+     const botao = document.createElement("button");
+     botao.type = "button";
+     botao.textContent = rotulo;
+     botao.style.cssText = "border-radius:999px;padding:9px 18px;cursor:pointer;font:inherit;border:1px solid var(--border,#cbd5cf);" +
+       (principal ? "background:#16834a;color:#fff;border-color:#16834a;font-weight:600;" : "background:transparent;color:inherit;");
+     botao.addEventListener("click", acao);
+     return botao;
+   }
+   let botaoPrincipal;
+   if(aoConfirmar){
+     botoes.append(criarBotao("Cancelar", false, fechar));
+     botaoPrincipal = criarBotao("Confirmar", true, () => { fechar(); aoConfirmar(); });
+   } else {
+     botaoPrincipal = criarBotao("Fechar", true, fechar);
+   }
+   botoes.append(botaoPrincipal);
+   caixa.append(cabecalho, corpo, botoes);
+   fundo.append(caixa);
+   fundo.addEventListener("click", e => { if(e.target === fundo) fechar(); });
+   document.addEventListener("keydown", aoTeclar, true);
+   document.body.append(fundo);
+   botaoPrincipal.focus();
+ }
+ function ajustarBotoesDaJanelinha(somenteAviso){
+   const ok = document.getElementById("ok");
+   const cancelar = document.getElementById("cancel");
+   if(ok) ok.style.display = somenteAviso ? "none" : "";
+   if(cancelar) cancelar.textContent = somenteAviso ? "Fechar" : "Cancelar";
+   if(somenteAviso && cancelar){
+     // Ao fechar o aviso, devolve os botões ao estado normal para a próxima janelinha.
+     cancelar.addEventListener("click", () => {
+       if(ok) ok.style.display = "";
+       cancelar.textContent = "Cancelar";
+     }, { once: true });
+   }
+ }
+ function modalDoApp(){
+   // Acha a janelinha global do aplicativo, esteja ela em window ou só no escopo global.
+   if(typeof modal === "function") return modal;
+   if(typeof window.modal === "function") return window.modal;
+   return null;
+ }
+ function mostrarJanela(titulo, corpoHtml){
+   const abrir = modalDoApp();
+   if(abrir){
+     abrir(titulo, corpoHtml, function(){});
+     ajustarBotoesDaJanelinha(true);
+   } else {
+     janelinhaPropria(titulo, corpoHtml, null);
+   }
+ }
+ function mostrarAviso(titulo, mensagem){
+   mostrarJanela(titulo, '<p style="margin:0;line-height:1.55;">' + textoParaHtml(mensagem) + "</p>");
+ }
+ function perguntarSimNao(titulo, mensagem, aoConfirmar){
+   const corpoHtml = '<p style="margin:0;line-height:1.55;">' + textoParaHtml(mensagem) + "</p>";
+   const abrir = modalDoApp();
+   if(abrir){
+     abrir(titulo, corpoHtml, aoConfirmar);
+     ajustarBotoesDaJanelinha(false);
+   } else {
+     janelinhaPropria(titulo, corpoHtml, aoConfirmar);
+   }
+ }
  document.getElementById("cloudHelp")?.addEventListener("click", () => {
-   alert("O Meu Caderno mantém as notas neste dispositivo mesmo quando a conta Google é desconectada. Ao entrar com Google, a sincronização usa a conta autenticada. A desconexão encerra apenas a sessão neste dispositivo; não apaga notas locais nem dados armazenados na nuvem. As regras do Firestore não são alteradas por esta ação.");
+   mostrarAviso("Conta e sincronização", "O Meu Caderno mantém as notas neste dispositivo mesmo quando a conta Google é desconectada. Ao entrar com Google, a sincronização usa a conta autenticada. A desconexão encerra apenas a sessão neste dispositivo; não apaga notas locais nem dados armazenados na nuvem. As regras do Firestore não são alteradas por esta ação.");
  });
  function friendlyError(error){
    const code=error?.code||"";
@@ -30,29 +126,45 @@
  syncButton?.addEventListener("click", async () => {
    const sync = window.MeuCadernoSyncBridge;
    if (!window.MeuCadernoCloud?.state?.user || !sync) {
-     alert("Entre com sua conta Google antes de sincronizar.");
+     mostrarAviso("Sincronização", "Entre com sua conta Google antes de sincronizar.");
      return;
    }
    syncButton.disabled = true;
    syncButton.textContent = "Sincronizando…";
    try { await sync.syncNow(); }
-   catch (error) { alert("Não foi possível sincronizar: " + friendlyError(error)); }
+   catch (error) {
+     const mensagem = "Não foi possível sincronizar: " + friendlyError(error);
+     if(status) status.textContent = "● " + mensagem;
+     mostrarAviso("Sincronização", mensagem);
+   }
    finally { syncButton.disabled = false; syncButton.textContent = "Sincronizar agora"; }
  });
  const historyButton = document.getElementById("syncHistory");
  historyButton?.addEventListener("click", () => {
    const rows = window.MeuCadernoSyncBridge?.getHistory?.() || [];
    if (!rows.length) {
-     alert("Ainda não há operações registradas neste dispositivo.");
+     mostrarAviso("Histórico de sincronização", "Ainda não há operações registradas neste dispositivo.");
      return;
    }
-   const lines = rows.slice(0, 20).map(item => {
-     const when = new Date(item.at).toLocaleString("pt-BR");
-     const result = item.status === "success" ? "SUCESSO" : "FALHA";
-     const generation = item.generation ? "\nVersão: " + item.generation : "";
-     return when + " — " + result + "\n" + item.message + generation;
-   });
-   alert("HISTÓRICO DE SINCRONIZAÇÃO (neste dispositivo)\n\n" + lines.join("\n\n"));
+   const itens = rows.slice(0, 20).map(item => {
+     const data = new Date(item.at);
+     const quando = Number.isNaN(data.getTime()) ? "" : data.toLocaleString("pt-BR");
+     const sucesso = item.status === "success";
+     const rotulo = sucesso ? "Sucesso" : "Falha";
+     const cor = sucesso ? "#16834a" : "#b45309";
+     const versao = item.generation
+       ? '<div style="margin-top:2px;color:var(--muted);font-size:.9em;">Versão: ' + escaparHtml(item.generation) + "</div>"
+       : "";
+     return '<li style="border:1px solid var(--border,#e2e8e4);border-radius:12px;padding:10px 12px;">' +
+       '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;">' +
+       "<strong>" + escaparHtml(quando) + "</strong>" +
+       '<span style="color:' + cor + ';font-weight:700;">' + (sucesso ? "✓ " : "✕ ") + rotulo + "</span></div>" +
+       '<div style="margin-top:4px;line-height:1.5;overflow-wrap:anywhere;">' + escaparHtml(item.message || "") + "</div>" +
+       versao + "</li>";
+   }).join("");
+   mostrarJanela("Histórico de sincronização",
+     '<p style="margin:0 0 12px;color:var(--muted);">Operações registradas neste dispositivo.</p>' +
+     '<ul style="list-style:none;margin:0;padding:0;display:grid;gap:10px;">' + itens + "</ul>");
  });
  const googleButton = document.getElementById("googleSignIn");
  const googleSignOut = document.getElementById("googleSignOut");
@@ -85,20 +197,28 @@
    if(sideEmail) sideEmail.textContent=user?.email || (connected ? "" : "Google não conectado");
    if(sideSync && !connected) sideSync.textContent="● Modo local — toque para conectar";
  }
- googleSignOut?.addEventListener("click",async()=>{
+ googleSignOut?.addEventListener("click",()=>{
    const cloud=window.MeuCadernoCloud;
    if(!cloud?.state?.user)return;
-   if(!confirm("Deseja desconectar esta conta Google deste dispositivo? Suas notas locais permanecerão neste navegador."))return;
-   googleSignOut.disabled=true;
-   try{await cloud.signOut();}
-   catch(error){alert("Não foi possível desconectar: "+(error.message||error));googleSignOut.disabled=false;}
+   perguntarSimNao("Desconectar conta Google",
+     "Deseja desconectar esta conta Google deste dispositivo? Suas notas locais permanecerão neste navegador.",
+     async()=>{
+       googleSignOut.disabled=true;
+       try{await cloud.signOut();}
+       catch(error){
+         const mensagem="Não foi possível desconectar: "+(error?.message||error);
+         if(status) status.textContent="● "+mensagem;
+         mostrarAviso("Conta e sincronização", mensagem);
+         googleSignOut.disabled=false;
+       }
+     });
  });
  googleButton?.addEventListener("click", async () => {
    const cloud = window.MeuCadernoCloud;
    if (!cloud?.state?.ready) {
      const message = "A conexão com o Google ainda está iniciando. Aguarde alguns segundos e toque de novo.";
      if(status) status.textContent = "● " + message;
-     alert(message);
+     mostrarAviso("Conta e sincronização", message);
      return;
    }
    googleButton.disabled = true;
@@ -122,7 +242,7 @@
      renderGoogleAccount(cloud.state.user || null);
      if(connectionState){ connectionState.textContent = "● Não conectou: " + message; connectionState.style.color = "#b45309"; }
      if(status) status.textContent = "● Não foi possível conectar: " + message;
-     alert("Não foi possível entrar com Google: " + message);
+     mostrarAviso("Conta e sincronização", "Não foi possível entrar com Google: " + message);
    } finally {
      clearTimeout(watchdog);
      if (!window.MeuCadernoCloud?.state?.user) {
