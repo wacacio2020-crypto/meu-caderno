@@ -971,8 +971,8 @@ body.dark #items .note-drag-handle:hover {background:#294535;color:#d9f2df}
   </section>
 </div>
 <div class="app" id="app"><aside class="side"><div class="brand"><div class="mark">▤</div><span>Meu Caderno</span></div><div class="profile" id="sideProfile" role="button" tabindex="0" title="Conta Google e sincronização" style="cursor:pointer;display:flex;align-items:center;gap:9px"><img id="sideAvatar" alt="Foto da conta Google" referrerpolicy="no-referrer" style="display:none;width:34px;height:34px;border-radius:50%;object-fit:cover;flex:0 0 auto"><span style="min-width:0"><span id="sideUserName" style="display:block;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Meu espaço pessoal</span><span id="sideUserEmail" style="display:block;font-size:11px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Google não conectado</span><span id="sideSyncState" style="display:block;font-size:10px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">● Modo local — toque para conectar</span></span><span style="margin-left:auto">⌄</span></div><input class="search" id="search" placeholder="⌕  Pesquisar notas..."><button id="advancedSearch" style="background:transparent;border:0;color:#aab4ad;text-align:left;padding:0 4px;cursor:pointer;font-size:11px">⌕ Busca avançada</button><button class="new" id="new">＋ <span>Nova Nota</span></button><button class="new" id="newFromTemplate" style="margin-top:7px;background:#303a34">▧ <span>Usar modelo</span></button><button class="quick-capture-trigger" id="quickCaptureOpen" type="button" title="Captura rápida (Ctrl+Shift+N)">✎ <span>Captura rápida</span><kbd>Ctrl ⇧ N</kbd></button>
-<nav class="nav"><button class="active" data-view="all"><span class="ico">▤</span><span class="txt">Todas as notas</span></button><button data-view="favorites"><span class="ico">★</span><span class="txt">Atalhos</span></button><button data-view="inbox"><span class="ico">⇣</span><span class="txt">Entrada</span></button><button data-view="pinned"><span class="ico">⌖</span><span class="txt">Fixadas</span></button><button data-view="archive"><span class="ico">▤</span><span class="txt">Arquivo</span></button><button data-view="projects"><span class="ico">▦</span><span class="txt">Projetos</span></button><button data-view="calendar"><span class="ico">▦</span><span class="txt">Calendário</span></button><button data-view="stats"><span class="ico">▥</span><span class="txt">Estatísticas</span></button><button data-view="shared"><span class="ico">♧</span><span class="txt">Compartilhadas</span></button><button data-view="tags"><span class="ico">♧</span><span class="txt">Etiquetas</span></button><button data-view="tasks"><span class="ico">☑</span><span class="txt">Tarefas</span></button><button data-view="attachments"><span class="ico">📎</span><span class="txt">Anexos</span></button><button data-view="trash"><span class="ico">▣</span><span class="txt">Lixeira</span></button></nav>
-<div><div class="side-label">CADERNOS <button id="addBook" style="float:right;color:#cbd2ce;background:none;border:0">＋</button></div><div class="books" id="books"></div><div class="side-label" style="margin-top:8px;display:flex;align-items:center;justify-content:space-between">ETIQUETAS <button id="manageTags" title="Gerenciar etiquetas" style="color:#cbd2ce;background:none;border:0;cursor:pointer;font-size:15px">⚙</button></div><div class="books" id="tagcloud"></div></div><div class="sidefoot">MEU CADERNO · WEB<br><span id="mcAppVersion">Versão 2026-12-14-8</span><br><button id="theme" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☼ Tema claro</button><button id="mcSecuritySettings" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">🔒 Segurança e bloqueio</button><button id="cloudAccount" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☁ Conta e sincronização</button><button id="commands" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⌘ Atalhos e comandos</button><button id="backup" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇩ Fazer backup</button><button id="restore" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇧ Restaurar backup</button><input id="restoreFile" type="file" accept="application/json,.json" hidden></div></aside>
+<nav class="nav"><button class="active" data-view="all"><span class="ico">▤</span><span class="txt">Todas as notas</span></button><button data-view="favorites"><span class="ico">★</span><span class="txt">Atalhos</span></button><button data-view="inbox"><span class="ico">⇣</span><span class="txt">Entrada</span></button><button data-view="pinned"><span class="ico">⌖</span><span class="txt">Fixadas</span></button><button data-view="archive"><span class="ico">▤</span><span class="txt">Arquivo</span></button><button data-view="projects"><span class="ico">▦</span><span class="txt">Projetos</span></button><button data-view="calendar"><span class="ico">▦</span><span class="txt">Calendário</span></button><button data-view="stats"><span class="ico">▥</span><span class="txt">Estatísticas</span></button><button data-view="tags"><span class="ico">♧</span><span class="txt">Etiquetas</span></button><button data-view="tasks"><span class="ico">☑</span><span class="txt">Tarefas</span></button><button data-view="attachments"><span class="ico">📎</span><span class="txt">Anexos</span></button><button data-view="trash"><span class="ico">▣</span><span class="txt">Lixeira</span></button></nav>
+<div><div class="side-label">CADERNOS <button id="addBook" style="float:right;color:#cbd2ce;background:none;border:0">＋</button></div><div class="books" id="books"></div><div class="side-label" style="margin-top:8px;display:flex;align-items:center;justify-content:space-between">ETIQUETAS <button id="manageTags" title="Gerenciar etiquetas" style="color:#cbd2ce;background:none;border:0;cursor:pointer;font-size:15px">⚙</button></div><div class="books" id="tagcloud"></div></div><div class="sidefoot">MEU CADERNO · WEB<br><span id="mcAppVersion">Versão 2026-12-14-9</span><br><button id="theme" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☼ Tema claro</button><button id="mcSecuritySettings" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">🔒 Segurança e bloqueio</button><button id="cloudAccount" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☁ Conta e sincronização</button><button id="commands" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⌘ Atalhos e comandos</button><button id="backup" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇩ Fazer backup</button><button id="restore" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇧ Restaurar backup</button><input id="restoreFile" type="file" accept="application/json,.json" hidden></div></aside>
 <section class="middle"><header class="listhead"><h1 id="heading">Todas as notas</h1><div class="listmeta"><span id="count">0 notas</span><div class="sorts"><button id="sortDate">☷</button><button id="sortTitle">A↕</button></div></div></header><div id="noteOccurrencePanel" class="note-occurrence-panel"></div><div id="bulkToolbar" style="display:none;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--panel);gap:6px;align-items:center;flex-wrap:wrap">
  <strong id="bulkCount" style="font-size:12px;margin-right:auto">0 selecionadas</strong>
  <button id="bulkSelectAll">Selecionar visíveis</button><button id="bulkFavorite">Favoritar</button><button id="bulkArchive">Arquivar</button><button id="bulkMove">Mover</button><button id="bulkDelete">Excluir</button><button id="bulkClear" title="Limpar seleção">×</button>
@@ -1027,10 +1027,10 @@ body.dark #items .note-drag-handle:hover {background:#294535;color:#d9f2df}
   <div style="font-size:13px;line-height:1.6">
    <b>Configuração atual</b>
    <ul style="margin-top:7px;padding-left:20px">
-    <li>Projeto Firebase Web configurado.</li><li>Provedor Google ativado no Firebase Authentication.</li><li>Cloud Firestore criado na região de São Paulo.</li><li>Notas locais preservadas neste navegador.</li>
+    <li>Projeto Firebase Web configurado.</li><li>Provedor Google ativado no Firebase Authentication.</li><li>Cloud Firestore criado na região de São Paulo.</li><li>Sincronização das notas funcionando entre os aparelhos com a mesma conta Google.</li><li>Os anexos ficam guardados dentro das próprias notas e sincronizam junto com elas.</li>
    </ul>
-   <b>Próximas integrações</b>
-   <p style="margin:6px 0">Testar o login Google, revisar as regras do Firestore com sua autorização e implementar a sincronização das notas. O Storage ainda não foi habilitado. Nenhuma regra será alterada automaticamente.</p>
+   <b>Como funciona</b>
+   <p style="margin:6px 0">Conecte o Google aqui dentro do caderno para sincronizar suas notas na nuvem. Compartilhar uma nota já funciona pelo botão Compartilhar, que envia o texto para outro aplicativo ou copia o texto. Foto, PDF e outros anexos ficam dentro das notas, sem precisar de um armazenamento separado.</p>
   </div>
   <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px"><button id="mcSecuritySettingsCloud" style="border:1px solid var(--line);background:transparent;color:inherit;border-radius:9px;padding:9px 12px">Segurança</button><button id="syncNow" style="border:0;background:var(--green);color:white;border-radius:9px;padding:9px 12px">Sincronizar agora</button><button id="syncHistory" style="border:1px solid var(--line);background:transparent;color:inherit;border-radius:9px;padding:9px 12px">Histórico</button><button id="googleSignIn" style="border:1px solid var(--line);background:transparent;color:inherit;border-radius:9px;padding:9px 12px">Conectar Google para sincronizar</button><button id="googleSignOut" style="display:none;border:1px solid #d66;background:transparent;color:inherit;border-radius:9px;padding:9px 12px">Desconectar conta</button><button id="cloudHelp" style="border:1px solid var(--line);background:transparent;color:inherit;border-radius:9px;padding:9px 12px">Ver instruções</button><button id="closeCloud2" style="background:var(--green);color:white;border:0;border-radius:9px;padding:9px 14px">Entendi</button></div>
  </section>
@@ -1041,7 +1041,7 @@ body.dark #items .note-drag-handle:hover {background:#294535;color:#d9f2df}
  <div id="pomodoroTime">25:00</div>
  <div class="timer-actions"><button id="pomodoroStart">Iniciar</button><button id="pomodoroReset">Reiniciar</button><button id="pomodoroSwitch">Pausa 5 min</button></div>
  <p style="font-size:11px;color:var(--muted);text-align:center;margin:12px 0 0">Use este tempo para se concentrar na nota atual.</p>
-</div><script src="./firebase-config.js?v=20261214-login2"></script><script type="module" src="./firebase-adapter.js?v=20261214-8"></script><script src="./cloud-ui.js?v=20261214-8"></script>
+</div><script src="./firebase-config.js?v=20261214-login2"></script><script type="module" src="./firebase-adapter.js?v=20261214-9"></script><script src="./cloud-ui.js?v=20261214-9"></script>
 <div class="pdf-reader-overlay" id="pdfReader" role="dialog" aria-modal="true" aria-label="Leitor de PDF">
  <div class="pdf-reader-panel">
   <div class="pdf-reader-bar"><strong id="pdfReaderTitle">Leitor de PDF</strong><button type="button" id="pdfReaderClose">Fechar ✕</button></div>
@@ -1270,7 +1270,7 @@ function filtered(){let q=$('#search').value.toLowerCase();return db.notes.filte
 .filter(n=>view==='inbox'?(n.inbox&&!n.archived):true)
 .filter(n=>view==='pinned'?n.pinned:true)
 .filter(n=>view==='archive'?n.archived:true)
-.filter(n=>view!=='archive'&&view!=='trash'?!n.archived:true).filter(n=>view==='tags'?n.tags.length>0:true).filter(n=>view==='shared'?false:true).filter(n=>bookFilter?n.book===bookFilter:true).filter(n=>tagFilter?n.tags.includes(tagFilter):true).filter(n=>tagFilters.length?(tagFilterMode==='OR'?tagFilters.some(t=>n.tags.includes(t)):tagFilters.every(t=>n.tags.includes(t))):true).filter(n=>!q||(`${n.title} ${n.html.replace(/<[^>]+>/g,' ')} ${n.tags.join(' ')}`).toLowerCase().includes(q)).filter(n=>advancedSearchMatch(n)).sort((a,b)=>sort==='manual'?(Number.isFinite(a.ord)?a.ord:db.notes.indexOf(a)*10)-(Number.isFinite(b.ord)?b.ord:db.notes.indexOf(b)*10):sort==='title'?a.title.localeCompare(b.title):new Date(b.updated)-new Date(a.updated))}
+.filter(n=>view!=='archive'&&view!=='trash'?!n.archived:true).filter(n=>view==='tags'?n.tags.length>0:true).filter(n=>bookFilter?n.book===bookFilter:true).filter(n=>tagFilter?n.tags.includes(tagFilter):true).filter(n=>tagFilters.length?(tagFilterMode==='OR'?tagFilters.some(t=>n.tags.includes(t)):tagFilters.every(t=>n.tags.includes(t))):true).filter(n=>!q||(`${n.title} ${n.html.replace(/<[^>]+>/g,' ')} ${n.tags.join(' ')}`).toLowerCase().includes(q)).filter(n=>advancedSearchMatch(n)).sort((a,b)=>sort==='manual'?(Number.isFinite(a.ord)?a.ord:db.notes.indexOf(a)*10)-(Number.isFinite(b.ord)?b.ord:db.notes.indexOf(b)*10):sort==='title'?a.title.localeCompare(b.title):new Date(b.updated)-new Date(a.updated))}
 
 
 
@@ -1453,7 +1453,7 @@ function render(){
 renderNoteOccurrences();
 if(view==='attachments'){renderAttachments();return}
 $('#app').classList.remove('attachments-mode');
-if(view==='projects'){renderProjects();return}if(view==='calendar'){renderCalendar();return}if(view==='stats'){renderStats();return}let arr=filtered();$('#heading').textContent=bookFilter|| (tagFilter?'# '+tagFilter:({all:'Todas as notas',favorites:'Atalhos',inbox:'Entrada',pinned:'Notas fixadas',archive:'Arquivo',trash:'Lixeira',shared:'Compartilhadas',tags:'Todas as etiquetas'}[view]||'Todas as notas'));$('#count').textContent=arr.length+' notas'+(tagFilters.length?' · '+tagFilters.length+' etiquetas ativas':'')+(advancedSearchCriteria?' · filtros avançados ativos':'');$('#items').innerHTML=arr.length?arr.map((n,i)=>`<article draggable="false" class="item ${n.id===id?'active':''} ${selectedNoteIds.has(n.id)?'bulk-selected':''} ${n.image?'has-thumb':'no-thumb'}" data-id="${n.id}"><span class="note-drag-handle" data-drag-handle title="Arraste para outro caderno ou para reordenar" aria-label="Arrastar nota">⠿</span><input class="item-select" type="checkbox" data-select-note="${n.id}" ${selectedNoteIds.has(n.id)?'checked':''} aria-label="Selecionar nota"><div class="item-main"><h3>${esc(n.title||'Sem título')}</h3><p>${esc((n.html||'').replace(/<[^>]+>/g,' ').slice(0,115)||'Comece a escrever...')}</p><small>${esc(n.book)} · ${new Date(n.updated).toLocaleDateString('pt-BR')}</small><div class="itemflags">${n.pinned?'<span>⌖ Fixada</span>':''}${n.archived?'<span>Arquivada</span>':''}</div></div>${n.image?`<img class="thumb" src="${n.image}" alt="">`:''}<div class="item-actions" aria-label="Ações da nota"><button type="button" data-note-action="pin" title="${n.pinned?'Desafixar nota':'Fixar nota'}" aria-label="${n.pinned?'Desafixar nota':'Fixar nota'}" aria-pressed="${!!n.pinned}" class="${n.pinned?'is-on':''}"><svg class="mc-pin-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3.5h8l-1.2 5.1 2.7 2.7v1.2H6.5v-1.2l2.7-2.7L8 3.5Z"/><path d="M12 12.5v8"/></svg></button><button type="button" data-note-action="favorite" title="${n.favorite?'Remover dos favoritos':'Favoritar nota'}" aria-label="${n.favorite?'Remover dos favoritos':'Favoritar nota'}" aria-pressed="${!!n.favorite}" class="${n.favorite?'is-on favorite-on':''}">${n.favorite?'★':'☆'}</button><button type="button" data-note-action="move" title="Mover para outro caderno" aria-label="Mover nota para outro caderno">⇢</button><button type="button" data-note-action="up" title="Mover nota para cima" aria-label="Mover nota para cima" ${i===0?'disabled':''}>▲</button><button type="button" data-note-action="down" title="Mover nota para baixo" aria-label="Mover nota para baixo" ${i===arr.length-1?'disabled':''}>▼</button></div></article>`).join(''):'<div class="empty">Nenhuma nota nesta visualização.</div>';$$('.item').forEach(e=>e.onclick=ev=>{if(ev.target.closest('.item-select,[data-note-action]'))return;open(e.dataset.id)});
+if(view==='projects'){renderProjects();return}if(view==='calendar'){renderCalendar();return}if(view==='stats'){renderStats();return}let arr=filtered();$('#heading').textContent=bookFilter|| (tagFilter?'# '+tagFilter:({all:'Todas as notas',favorites:'Atalhos',inbox:'Entrada',pinned:'Notas fixadas',archive:'Arquivo',trash:'Lixeira',tags:'Todas as etiquetas'}[view]||'Todas as notas'));$('#count').textContent=arr.length+' notas'+(tagFilters.length?' · '+tagFilters.length+' etiquetas ativas':'')+(advancedSearchCriteria?' · filtros avançados ativos':'');$('#items').innerHTML=arr.length?arr.map((n,i)=>`<article draggable="false" class="item ${n.id===id?'active':''} ${selectedNoteIds.has(n.id)?'bulk-selected':''} ${n.image?'has-thumb':'no-thumb'}" data-id="${n.id}"><span class="note-drag-handle" data-drag-handle title="Arraste para outro caderno ou para reordenar" aria-label="Arrastar nota">⠿</span><input class="item-select" type="checkbox" data-select-note="${n.id}" ${selectedNoteIds.has(n.id)?'checked':''} aria-label="Selecionar nota"><div class="item-main"><h3>${esc(n.title||'Sem título')}</h3><p>${esc((n.html||'').replace(/<[^>]+>/g,' ').slice(0,115)||'Comece a escrever...')}</p><small>${esc(n.book)} · ${new Date(n.updated).toLocaleDateString('pt-BR')}</small><div class="itemflags">${n.pinned?'<span>⌖ Fixada</span>':''}${n.archived?'<span>Arquivada</span>':''}</div></div>${n.image?`<img class="thumb" src="${n.image}" alt="">`:''}<div class="item-actions" aria-label="Ações da nota"><button type="button" data-note-action="pin" title="${n.pinned?'Desafixar nota':'Fixar nota'}" aria-label="${n.pinned?'Desafixar nota':'Fixar nota'}" aria-pressed="${!!n.pinned}" class="${n.pinned?'is-on':''}"><svg class="mc-pin-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3.5h8l-1.2 5.1 2.7 2.7v1.2H6.5v-1.2l2.7-2.7L8 3.5Z"/><path d="M12 12.5v8"/></svg></button><button type="button" data-note-action="favorite" title="${n.favorite?'Remover dos favoritos':'Favoritar nota'}" aria-label="${n.favorite?'Remover dos favoritos':'Favoritar nota'}" aria-pressed="${!!n.favorite}" class="${n.favorite?'is-on favorite-on':''}">${n.favorite?'★':'☆'}</button><button type="button" data-note-action="move" title="Mover para outro caderno" aria-label="Mover nota para outro caderno">⇢</button><button type="button" data-note-action="up" title="Mover nota para cima" aria-label="Mover nota para cima" ${i===0?'disabled':''}>▲</button><button type="button" data-note-action="down" title="Mover nota para baixo" aria-label="Mover nota para baixo" ${i===arr.length-1?'disabled':''}>▼</button></div></article>`).join(''):'<div class="empty">Nenhuma nota nesta visualização.</div>';$$('.item').forEach(e=>e.onclick=ev=>{if(ev.target.closest('.item-select,[data-note-action]'))return;open(e.dataset.id)});
  $$('[data-select-note]').forEach(c=>c.onchange=()=>{if(c.checked)selectedNoteIds.add(c.dataset.selectNote);else selectedNoteIds.delete(c.dataset.selectNote);refreshBulkToolbar();const card=c.closest('.item');card?.classList.toggle('bulk-selected',c.checked)});
  refreshBulkToolbar();
  renderBookTree();let tags=[...new Set(db.notes.filter(n=>!n.deleted).flatMap(n=>n.tags||[]))].sort((a,b)=>a.localeCompare(b));$('#tagcloud').innerHTML=tags.map(t=>`<button class="book" data-tagfilter="${esc(t)}" style="${tagFilter===t?'background:#3a403d;color:white':''}"><i class="tag-color-dot" style="background:${tagColor(t)}"></i><span>${esc(t)}</span></button>`).join('')||'<small style="color:#89928c;padding:8px">Sem etiquetas</small>'}
@@ -1502,7 +1502,7 @@ function manageTagDialog(){
  },0);
 }
 
-function visibleNoteIds(){return filtered().map(n=>n.id)}
+function visibleNoteIds(){return $$('#items .item[data-id]').filter(card=>{const style=getComputedStyle(card);return style.display!=='none'&&style.visibility!=='hidden'&&card.getClientRects().length>0}).map(card=>card.dataset.id)}
 function refreshBulkToolbar(){
  const bar=$('#bulkToolbar');if(!bar)return;
  const count=selectedNoteIds.size;
@@ -1958,7 +1958,7 @@ $('#noteOccurrencePanel').addEventListener('click',e=>{
  activeSearchOccurrenceIndex=Number(b.dataset.resultIndex);
  const field=b.dataset.occurrenceField,index=b.dataset.occurrenceIndex,query=($('#search').value||'').trim();
  view='all';bookFilter=null;tagFilter=null;tagFilters=[];$$('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view==='all'));
- $('#app').classList.remove('tasks-mode','attachments-mode');openNote(target.id);render();
+ $('#app').classList.remove('tasks-mode','attachments-mode');open(target.id);render();
  requestAnimationFrame(()=>focusSearchOccurrence(field,index,query));
 });
 
@@ -2153,12 +2153,12 @@ $('#items').addEventListener('click',e=>{
   }
  }
  const docs=window.__mcAttachmentDocs||[];
- const open=e.target.closest('[data-lib-open]');
- if(open){const d=docs[Number(open.dataset.libOpen)];if(d)openPdfReader(d.data,d.name);return}
+ const libOpen=e.target.closest('[data-lib-open]');
+ if(libOpen){const d=docs[Number(libOpen.dataset.libOpen)];if(d)openPdfReader(d.data,d.name);return}
  const dl=e.target.closest('[data-lib-download]');
  if(dl){const d=docs[Number(dl.dataset.libDownload)];if(d){const a=document.createElement('a');a.href=d.data;a.download=d.name;document.body.appendChild(a);a.click();a.remove()}return}
  const note=e.target.closest('[data-lib-note]');
- if(note){const target=db.notes.find(n=>n.id===note.dataset.libNote);if(target){view='all';bookFilter=null;tagFilter=null;tagFilters=[];$$('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view==='all'));$('#app').classList.remove('attachments-mode');openNote(target.id);render()}return}
+ if(note){const target=db.notes.find(n=>n.id===note.dataset.libNote);if(target){view='all';bookFilter=null;tagFilter=null;tagFilters=[];$$('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view==='all'));$('#app').classList.remove('attachments-mode');open(target.id);render()}return}
 });
 $('#pdfReaderClose').onclick=closePdfReader;
 $('#pdfReader').addEventListener('click',e=>{if(e.target.id==='pdfReader')closePdfReader()});
@@ -2167,7 +2167,7 @@ $('#table').onclick=()=>{document.execCommand('insertHTML',false,'<table border=
 $('#tag').onkeydown=e=>{if(e.key==='Enter'){let n=current(),v=e.target.value.trim();if(v&&!n.tags.includes(v))n.tags.push(v);if(v&&!db.tagSettings[v])db.tagSettings[v]={color:'#16a36a',description:''};e.target.value='';persist();open(id)}};
 $('#taglist').onclick=e=>{let t=e.target.dataset.x;if(t){let n=current();n.tags=n.tags.filter(x=>x!==t);persist();open(id)}};
 $('#remind').onclick=()=>{let n=current();modal('Definir lembrete','<input id="when" type="datetime-local"><p style="font-size:12px;color:#929b95">Este lembrete fica associado à nota. Alertas automáticos de tarefas exigem permissão do navegador.</p>',()=>{n.reminder=$('#when').value||null;persist()})};
-$('#share').onclick=()=>modal('Compartilhar nota','<p>O compartilhamento online será ativado quando configurarmos contas e sincronização em nuvem.</p>',()=>{});
+$('#share').onclick=()=>modal('Compartilhar nota','<p>Compartilhar já funciona: pelo botão Compartilhar você envia o texto da nota para outro aplicativo ou copia o texto. Com o Google conectado dentro do caderno, suas notas também sincronizam na nuvem, e os anexos ficam guardados dentro das próprias notas.</p>',()=>{});
 $('#more').onclick=()=>{let n=current();if(!n)return;let actions=n.deleted?'<button id="restoreNote">↶ Restaurar nota</button> <button id="deleteForever">Excluir definitivamente</button>':'<button id="fav">☆ Favoritar / desfavoritar</button> <button id="trash">Mover para lixeira</button>';modal('Opções da nota','<p>Escolha uma ação:</p>'+actions,()=>{});setTimeout(()=>{if($('#trash'))$('#trash').onclick=()=>{n.deleted=true;persist();$('#modal').style.display='none';id=null;render()};if($('#fav'))$('#fav').onclick=()=>{n.favorite=!n.favorite;persist();$('#modal').style.display='none';render()};if($('#restoreNote'))$('#restoreNote').onclick=()=>{n.deleted=false;persist();$('#modal').style.display='none';render()};if($('#deleteForever'))$('#deleteForever').onclick=()=>{db.syncDeletedNotes=[...new Set([...(db.syncDeletedNotes||[]),n.id])];db.notes=db.notes.filter(x=>x.id!==n.id);persist();$('#modal').style.display='none';id=null;render()}},0)};
 $('#back').onclick=()=>$('#app').classList.remove('editing');
 $('#newFromTemplate').onclick=templateCatalog;
@@ -3335,7 +3335,7 @@ body.dark .mc-edit-badge-completed{background:#173d26;color:#8fe3ae;border-color
    Ao subir uma alteração nova: avançar MC_VERSION, o texto da lateral
    e o version.json, sempre os três juntos. */
 (function(){
-  var MC_VERSION='2026-12-14-8';
+  var MC_VERSION='2026-12-14-9';
   var dismissed=false, checking=false;
   function bar(){
     var b=document.getElementById('mcUpdateBar');
@@ -3429,7 +3429,7 @@ body.mc-reading-col .paper{width:min(680px,calc(100% - 40px))!important;margin-l
 (function(){
 'use strict';
 var S=db.settings=db.settings||{};
-var unlocked=new Map(); /* id -> {key, html, image} só na memória */
+var unlocked=new Map(); /* id -> {key, html, image, fingerprint} só na memória; fingerprint = salt+iv+data+secretAt da versão cifrada destrancada */
 function toast(msg,ms){var t=document.getElementById('mcToast');if(!t){t=document.createElement('div');t.id='mcToast';t.setAttribute('role','status');document.body.appendChild(t);}t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},ms||4200);}
 function plainText(html){var d=document.createElement('div');d.innerHTML=html||'';return (d.innerText||d.textContent||'').trim();}
 function isSecret(n){return !!(n&&n.secret&&n.secret.data);}
@@ -3452,10 +3452,67 @@ async function mcSecretDecrypt(password,secret){
   var plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(secret.iv)},key,unb64(secret.data));
   return {payload:JSON.parse(new TextDecoder().decode(plain)),key:key};
 }
+/* Impressão digital da versão cifrada que foi destrancada. Se a nota
+   sincronizada trocar a senha ou o conteúdo cifrado (salt/iv/data/secretAt
+   diferentes), o texto antigo em memória NUNCA é cifrado de novo com a
+   chave/salt novos — isso deixaria a nota indecifrável. Nesse caso a nota
+   tranca, o editor limpa e o painel pede a senha nova. */
+function secretFingerprint(n){
+  if(!isSecret(n))return '';
+  var sec=n.secret;
+  return [sec.salt||'',sec.iv||'',sec.data||'',n.secretAt||''].join('|');
+}
+function lockNote(noteId,opts){
+  opts=opts||{};
+  var had=unlocked.delete(noteId);
+  clearTimeout(encryptTimers.get(noteId));encryptTimers.delete(noteId);
+  var n=current();
+  if(n&&n.id===noteId){
+    if(isSecret(n)){
+      $('#content').innerHTML='';
+      refreshLockUI();
+      if(opts.changed){
+        var err=document.getElementById('mcNoteUnlockError');
+        if(err)err.textContent='Esta nota com senha mudou em outro aparelho. Digite a senha atual dela para abrir de novo.';
+        if(!opts.quiet)toast('🔐 Esta nota com senha mudou em outro aparelho, então ela trancou aqui. Digite a senha atual dela para abrir de novo. O texto antigo não foi gravado por cima.',9000);
+      }
+    }else if(opts.changed&&!opts.noReopen){
+      open(n.id); /* a senha foi removida em outro aparelho: mostra a nota aberta atual */
+    }
+  }
+  return had;
+}
+/* Devolve a entrada destrancada só se ela ainda for da mesma versão cifrada;
+   se a versão trocou, tranca e devolve null. */
+function validEntry(n){
+  if(!n)return null;
+  var entry=unlocked.get(n.id);
+  if(!entry)return null;
+  if(entry.fingerprint!==secretFingerprint(n)){
+    lockNote(n.id,{changed:true,noReopen:true});
+    return null;
+  }
+  return entry;
+}
 async function reEncrypt(n,entry){
+  if(!n||!entry||entry.fingerprint!==secretFingerprint(n)){
+    if(n)lockNote(n.id,{changed:true});
+    return false;
+  }
+  var before=entry.fingerprint,salt=n.secret.salt;
   var iv=crypto.getRandomValues(new Uint8Array(12));
   var data=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},entry.key,new TextEncoder().encode(JSON.stringify({html:entry.html,image:entry.image||null})));
-  n.secret={v:1,salt:n.secret.salt,iv:b64(iv),data:b64(data)};
+  /* Enquanto cifrava, a sincronização pode ter trocado a nota: confere de
+     novo antes de gravar, para nunca juntar texto/chave antigos com
+     salt novo. */
+  var now=db.notes.find(function(x){return x.id===n.id});
+  if(!now||secretFingerprint(now)!==before||secretFingerprint(n)!==before){
+    lockNote(n.id,{changed:true});
+    return false;
+  }
+  n.secret={v:1,salt:salt,iv:b64(iv),data:b64(data)};
+  entry.fingerprint=secretFingerprint(n);
+  return true;
 }
 var encryptTimers=new Map(); /* um temporizador por nota: editar duas notas com senha em seguida nao perde a primeira */
 function scheduleReEncrypt(n){
@@ -3466,20 +3523,33 @@ async function flushSecret(noteId){
   clearTimeout(encryptTimers.get(noteId));encryptTimers.delete(noteId);
   var n=db.notes.find(function(x){return x.id===noteId});
   var entry=unlocked.get(noteId);if(!n||!entry)return;
-  try{await reEncrypt(n,entry);n.updated=date();n.secretAt=n.updated;persist();
+  if(!validEntry(n))return; /* versão cifrada trocou: já trancou e avisou */
+  try{
+    var done=await reEncrypt(n,entry);
+    if(!done)return; /* trocou durante a cifragem: já trancou e avisou */
+    n.updated=date();n.secretAt=n.updated;
+    entry.fingerprint=secretFingerprint(n);
+    persist();
     if(current()&&current().id===noteId)$('#saveState').textContent='● Salvo (cifrado)';render();}
   catch(e){$('#saveState').textContent='● Não foi possível cifrar e salvar';}
 }
 async function flushAllSecrets(){
   var ids=[...encryptTimers.keys()];
   for(var i=0;i<ids.length;i++)await flushSecret(ids[i]);
+  /* Entrada destrancada sem edição pendente também confere a versão. */
+  [...unlocked.keys()].forEach(function(noteId){
+    var n=db.notes.find(function(x){return x.id===noteId});
+    if(n)validEntry(n);else lockNote(noteId);
+  });
 }
 function lockAllSecrets(){
+  encryptTimers.forEach(function(t){clearTimeout(t);});
+  encryptTimers.clear();
   unlocked.clear();
   var n=current();
   if(n&&isSecret(n))open(n.id);else render();
 }
-window.__mcSecret={flushAll:flushAllSecrets,lockAll:lockAllSecrets,isUnlocked:function(id){return unlocked.has(id)}};
+window.__mcSecret={flushAll:flushAllSecrets,lockAll:lockAllSecrets,lockNote:lockNote,fingerprint:secretFingerprint,isUnlocked:function(id){var n=db.notes.find(function(x){return x.id===id});var e=unlocked.get(id);return !!(n&&e&&e.fingerprint===secretFingerprint(n));}};
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flushAllSecrets();});
 window.addEventListener('pagehide',function(){flushAllSecrets();});
 function lockPanel(){
@@ -3502,15 +3572,24 @@ async function tryUnlock(){
   var pw=document.getElementById('mcNotePassword').value,err=document.getElementById('mcNoteUnlockError');
   if(!pw){err.textContent='Digite a senha da nota.';return;}
   err.textContent='Conferindo…';
+  var before=secretFingerprint(n);
   try{
     var r=await mcSecretDecrypt(pw,n.secret);
-    unlocked.set(n.id,{key:r.key,html:r.payload.html||'',image:r.payload.image||null});
+    var now=db.notes.find(function(x){return x.id===n.id});
+    if(!now||secretFingerprint(now)!==before){
+      err.textContent='Esta nota com senha mudou em outro aparelho. Digite a senha atual dela para abrir de novo.';
+      toast('🔐 Esta nota com senha mudou em outro aparelho. Digite a senha atual dela para abrir de novo.',9000);
+      return;
+    }
+    unlocked.set(n.id,{key:r.key,html:r.payload.html||'',image:r.payload.image||null,fingerprint:before});
     document.getElementById('mcNotePassword').value='';err.textContent='';
     open(n.id);toast('Nota destrancada. Ela volta a trancar ao fechar o caderno.');
   }catch(e){err.textContent='Senha incorreta. Tente de novo.';}
 }
 function refreshLockUI(){
-  var n=current(),p=lockPanel(),content=$('#content');
+  var n=current();
+  if(n)validEntry(n); /* versão trocou: tranca antes de mostrar */
+  var p=lockPanel(),content=$('#content');
   var locked=isSecret(n)&&!unlocked.has(n.id);
   p.style.display=locked?'block':'none';
   content.style.display=locked?'none':'';
@@ -3533,21 +3612,24 @@ function secretDialog(){
         save(); /* garante o texto atual antes de cifrar */
         var payload={html:n.html||'',image:n.image||null};
         var r=await mcSecretEncrypt(p1,payload);
+        var nowCreate=db.notes.find(function(x){return x.id===n.id});
+        if(nowCreate!==n||isSecret(n)){toast('🔐 Esta nota mudou em outro aparelho. Abra ela de novo antes de pôr senha.',9000);open(n.id);return;}
         n.secret=r.secret;n.html='';n.image=null;n.history=[];n.updated=date();n.secretAt=n.updated;delete n.secretRemovedAt;
-        unlocked.set(n.id,{key:r.key,html:payload.html,image:payload.image});
+        unlocked.set(n.id,{key:r.key,html:payload.html,image:payload.image,fingerprint:secretFingerprint(n)});
         persist();open(n.id);toast('Nota protegida com senha. 🔐');
       });
-  }else if(unlocked.has(n.id)){
+  }else if(validEntry(n)){
     modal('Nota com senha',
       '<p style="font-size:13px;line-height:1.6">Esta nota está destrancada nesta sessão.</p>'+
       '<label><input type="checkbox" id="mcSecretRemove"> Remover a senha de vez (o conteúdo volta a ficar aberto)</label>',
       function(){
         if(document.getElementById('mcSecretRemove').checked){
-          var entry=unlocked.get(n.id);
+          var entry=validEntry(n);
+          if(!entry)return; /* versão trocou: já trancou e avisou, não restaura texto antigo */
           n.html=entry.html;n.image=entry.image;delete n.secret;n.secretRemovedAt=date();unlocked.delete(n.id);
           n.updated=date();persist();open(n.id);toast('Senha da nota removida.');
         }else{
-          unlocked.delete(n.id);open(n.id);toast('Nota trancada de novo. 🔐');
+          lockNote(n.id);open(n.id);toast('Nota trancada de novo. 🔐');
         }
       });
   }else{
@@ -3561,9 +3643,11 @@ open=function(key){
   origOpen(key);
   var n=current();if(!n)return;
   if(isSecret(n)){
-    var entry=unlocked.get(n.id);
+    var entry=validEntry(n); /* versão trocou: tranca, limpa e pede a senha nova */
     $('#content').innerHTML=entry?entry.html:'';
     if(entry)updateEditorStats();
+  }else{
+    validEntry(n); /* senha removida em outro aparelho: descarta o texto antigo em memória */
   }
   refreshLockUI();applyNoteColor();
 };
@@ -3571,7 +3655,7 @@ save=function(){
   var n=current();
   if(n&&isSecret(n)){
     if(n.editLocked){$('#saveState').textContent='● Edição trancada';return;}
-    var entry=unlocked.get(n.id);
+    var entry=validEntry(n); /* versão trocou: não grava texto antigo por cima */
     if(!entry){$('#saveState').textContent='● Nota com senha trancada';return;}
     n.title=$('#title').value;
     entry.html=$('#content').innerHTML;
@@ -3590,6 +3674,8 @@ function applyListPrefs(){
 }
 var origRender=render;
 render=function(){
+  var cn=current();
+  if(cn)validEntry(cn); /* sincronização trocou a versão: tranca e limpa o editor */
   origRender();
   applyListPrefs();updateNavCounts();
   $$('#items .item').forEach(function(card){
@@ -3660,8 +3746,9 @@ function addNavViews(){
 /* ---------- 4. Compartilhar de verdade ---------- */
 async function shareCurrent(){
   var n=current();if(!n){toast('Abra uma nota primeiro.');return;}
-  if(isSecret(n)&&!unlocked.has(n.id)){toast('Destranque a nota antes de compartilhar.');return;}
-  var text=(n.title||'Sem título')+'\n\n'+plainText(isSecret(n)?unlocked.get(n.id).html:n.html);
+  var shareEntry=isSecret(n)?validEntry(n):null;
+  if(isSecret(n)&&!shareEntry){toast('Destranque a nota antes de compartilhar.');return;}
+  var text=(n.title||'Sem título')+'\n\n'+plainText(isSecret(n)?shareEntry.html:n.html);
   if(navigator.share){
     try{await navigator.share({title:n.title||'Nota do Meu Caderno',text:text});return;}
     catch(e){if(e&&e.name==='AbortError')return;}
@@ -3698,8 +3785,9 @@ function toggleSpeak(btn){
     return;
   }
   var n=current();if(!n){toast('Abra uma nota primeiro.');return;}
-  if(isSecret(n)&&!unlocked.has(n.id)){toast('Destranque a nota antes de ouvir.');return;}
-  var text=((n.title||'')+'. '+plainText(isSecret(n)?unlocked.get(n.id).html:n.html)).trim();
+  var speakEntry=isSecret(n)?validEntry(n):null;
+  if(isSecret(n)&&!speakEntry){toast('Destranque a nota antes de ouvir.');return;}
+  var text=((n.title||'')+'. '+plainText(isSecret(n)?speakEntry.html:n.html)).trim();
   if(!text){toast('A nota está vazia.');return;}
   var u=new SpeechSynthesisUtterance(text);u.lang='pt-BR';
   var voice=speechSynthesis.getVoices().find(function(v){return /^pt[-_]BR/i.test(v.lang);})||speechSynthesis.getVoices().find(function(v){return /^pt/i.test(v.lang);});
@@ -3861,18 +3949,43 @@ function enexDate(s){
   if(!m)return date();
   return new Date(Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+m[6])).toISOString();
 }
+function importHash(parts){
+  var text=JSON.stringify(parts);
+  function cyrb(seed){
+    var h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;
+    for(var i=0;i<text.length;i++){
+      var ch=text.charCodeAt(i);
+      h1=Math.imul(h1^ch,2654435761);
+      h2=Math.imul(h2^ch,1597334677);
+    }
+    h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
+    h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+    return (h2>>>0).toString(36)+'-'+(h1>>>0).toString(36);
+  }
+  return cyrb(1)+'-'+cyrb(2)+'-'+text.length;
+}
+function enexFingerprint(title,html){return 'enex:'+importHash([title||'',html||'']);}
 function importEnexFile(file){
   var reader=new FileReader();
   reader.onload=function(){
     var parsed=mcParseEnex(String(reader.result||''));
     if(!parsed.length){toast('Não achei notas nesse arquivo .enex.');return;}
     var known=new Set(db.notes.map(function(n){return n.enexGuid||'';}).filter(Boolean));
-    var knownTitleDate=new Set(db.notes.map(function(n){return (n.title||'')+'|'+(n.created||'').slice(0,10);}));
+    var knownFp=new Set();
+    db.notes.forEach(function(n){
+      if(n.importFingerprint)knownFp.add(n.importFingerprint);
+      if(!isSecret(n))knownFp.add(enexFingerprint(n.title||'',n.html||''));
+    });
     var added=0,skipped=0;
     parsed.forEach(function(p){
       var created=enexDate(p.created);
-      if((p.guid&&known.has(p.guid))||knownTitleDate.has(p.title+'|'+created.slice(0,10))){skipped++;return;}
-      db.notes.unshift({id:uid(),title:p.title,html:p.html,book:bookFilter||db.books[0],tags:p.tags,favorite:false,deleted:false,created:created,updated:date(),reminder:null,pinned:false,archived:false,inbox:true,history:[],linkedNoteIds:[],enexGuid:p.guid||undefined});
+      /* Limpa o HTML antes de guardar: .enex malicioso não executa ao buscar nem ao abrir. */
+      var cleanHtml=window.__mcSanitize?window.__mcSanitize(p.html||''):p.html;
+      var fp=enexFingerprint(p.title,cleanHtml);
+      if((p.guid&&known.has(p.guid))||knownFp.has(fp)){skipped++;return;}
+      db.notes.unshift({id:uid(),title:p.title,html:cleanHtml,book:bookFilter||db.books[0],tags:p.tags,favorite:false,deleted:false,created:created,updated:date(),reminder:null,pinned:false,archived:false,inbox:true,history:[],linkedNoteIds:[],enexGuid:p.guid||undefined,importFingerprint:fp,importSource:'enex'});
+      if(p.guid)known.add(p.guid);
+      knownFp.add(fp);
       added++;
     });
     persist();render();
@@ -3898,8 +4011,9 @@ function compareDialog(){
     var selA=document.getElementById('mcCmpA');
     if(current())selA.value=current().id;
     function linesOf(n){
-      if(isSecret(n)&&!unlocked.has(n.id))return null;
-      return plainText(isSecret(n)?unlocked.get(n.id).html:n.html).split(/\n+/).map(function(s){return s.trim();}).filter(Boolean);
+      var cmpEntry=isSecret(n)?validEntry(n):null;
+      if(isSecret(n)&&!cmpEntry)return null;
+      return plainText(isSecret(n)?cmpEntry.html:n.html).split(/\n+/).map(function(s){return s.trim();}).filter(Boolean);
     }
     function show(){
       var a=db.notes.find(function(n){return n.id===selA.value;}),b=db.notes.find(function(n){return n.id===selB.value;});
@@ -4031,10 +4145,11 @@ function initExtras(){
   var origExport=exportCurrentNote;
   exportCurrentNote=function(){
     var n=current();
-    if(n&&isSecret(n)&&!unlocked.has(n.id)){toast('Destranque a nota antes de exportar.');return;}
+    var exportEntry=(n&&isSecret(n))?validEntry(n):null;
+    if(n&&isSecret(n)&&!exportEntry){toast('Destranque a nota antes de exportar.');return;}
     if(n&&isSecret(n)){
       var safe=safeFileName(n.title);
-      downloadText(safe+'.md','# '+(n.title||'Sem título')+'\n\n'+plainText(unlocked.get(n.id).html)+'\n','text/markdown;charset=utf-8');
+      downloadText(safe+'.md','# '+(n.title||'Sem título')+'\n\n'+plainText(exportEntry.html)+'\n','text/markdown;charset=utf-8');
       return;
     }
     origExport();
@@ -6531,7 +6646,7 @@ var cloudVersionsBtn=document.getElementById('mcCloudVersionsBtn');
 if(cloudVersionsBtn)cloudVersionsBtn.onclick=cloudVersionsReplaceDialog;
 
 /* ---------- 7. Celular: todas as vistas alcançáveis no toque ---------- */
-var VIEW_LABELS={all:'Todas as notas',favorites:'Atalhos',inbox:'Entrada',pinned:'Fixadas',archive:'Arquivo',projects:'Projetos',calendar:'Calendário',stats:'Estatísticas',shared:'Compartilhadas',tags:'Etiquetas',tasks:'Tarefas',attachments:'Anexos',trash:'Lixeira',recent:'Recentes',withtasks:'Com tarefas'};
+var VIEW_LABELS={all:'Todas as notas',favorites:'Atalhos',inbox:'Entrada',pinned:'Fixadas',archive:'Arquivo',projects:'Projetos',calendar:'Calendário',stats:'Estatísticas',tags:'Etiquetas',tasks:'Tarefas',attachments:'Anexos',trash:'Lixeira',recent:'Recentes',withtasks:'Com tarefas'};
 function goToView(name){
   flushEditor();
   if(name==='recent'||name==='withtasks'){
@@ -6806,22 +6921,47 @@ function importContentKey(item){
   var h=5381;for(var i=0;i<text.length;i++)h=((h<<5)+h+text.charCodeAt(i))>>>0;
   return h.toString(36)+'|'+text.length;
 }
+function importHash20(parts){
+  var text=JSON.stringify(parts);
+  function cyrb(seed){
+    var h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;
+    for(var i=0;i<text.length;i++){
+      var ch=text.charCodeAt(i);
+      h1=Math.imul(h1^ch,2654435761);
+      h2=Math.imul(h2^ch,1597334677);
+    }
+    h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
+    h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+    return (h2>>>0).toString(36)+'-'+(h1>>>0).toString(36);
+  }
+  return cyrb(1)+'-'+cyrb(2)+'-'+text.length;
+}
+/* Impressão exata da nota importada: título + conteúdo + etiquetas, do
+   jeito que ficam guardados. Reconhece o mesmo arquivo de novo mesmo sem
+   data nem identificador, e não descarta nota diferente. */
+function importFingerprint(title,html,tags){
+  return 'imp:'+importHash20([title||'',html||'',Array.isArray(tags)?tags.slice():[]]);
+}
 function addImportedHonest(item,source){
   if(item.trashed)return 'skip';
-  var key=importContentKey(item);
+  var title=item.title||'Sem título';
+  var tags=item.tags||[];
+  var rawHtml=item.html||window.__mc12.mdToHtml(item.text||'');
+  var html=window.__mcSanitize?window.__mcSanitize(rawHtml):rawHtml;
+  var fp=importFingerprint(title,html,tags);
   var exists=db.notes.some(function(n){
     if(item.importId&&n.importId===item.importId)return true;
-    if(norm(n.title)!==norm(item.title))return false;
-    if(String(n.created||'').slice(0,10)!==String(item.created||'').slice(0,10))return false;
-    return importContentKey({text:isSecretN(n)?'':plain(n.html||'')})===key;
+    if(n.importFingerprint&&n.importFingerprint===fp)return true;
+    if(isSecretN(n))return false;
+    return importFingerprint(n.title||'',n.html||'',n.tags||[])===fp;
   });
   if(exists)return 'dup';
-  db.notes.unshift({id:uid(),title:item.title||'Sem título',
-    html:window.__mcSanitize?window.__mcSanitize(item.html||window.__mc12.mdToHtml(item.text||'')):(item.html||window.__mc12.mdToHtml(item.text||'')),
-    book:bookFilter||db.books[0],tags:item.tags||[],favorite:false,deleted:false,
+  db.notes.unshift({id:uid(),title:title,
+    html:html,
+    book:bookFilter||db.books[0],tags:tags,favorite:false,deleted:false,
     created:item.created||date(),updated:date(),reminder:null,pinned:false,
     archived:!!item.archived,inbox:true,history:[],linkedNoteIds:[],
-    importId:item.importId||undefined,importSource:source});
+    importId:item.importId||undefined,importFingerprint:fp,importSource:source});
   return 'ok';
 }
 async function unzipEntriesHonest(file,onProgress){
@@ -7210,11 +7350,1284 @@ window.__mc20={
   checkAccountOwner:checkAccountOwner,ownerEmail:ownerEmail,
   savePendingPin:savePendingPin,loadPendingPin:loadPendingPin,clearPendingPin:clearPendingPin,
   relevanceScore:relevanceScore,duplicateGroups:duplicateGroups,
-  addImportedHonest:addImportedHonest,importContentKey:importContentKey,
+  addImportedHonest:addImportedHonest,importContentKey:importContentKey,importFingerprint:importFingerprint,
   viewsDialog:viewsDialog,cloudVersionsReplaceDialog:cloudVersionsReplaceDialog
 };
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init20);
 else init20();
+})();
+</script>
+<style id="mc-50-temas-e-defeitos-style">
+/* ===== 50 temas harmoniosos + defeitos das bordas (2026-12-14-9) =====
+   Cada tema define a paleta inteira por variáveis. Esta camada fica por
+   último e pinta lateral, lista, cartões, editor, diálogos e estados com
+   a mesma paleta, sem letra apagada. */
+body[data-mc-theme-id]{
+  --green:var(--mc-accent);--panel:var(--mc-card);--card:var(--mc-card);
+  --text:var(--mc-text);--muted:var(--mc-muted);--line:var(--mc-line);
+  --bg:var(--mc-bg);--soft:var(--mc-accent-soft);
+  background:var(--mc-bg)!important;color:var(--mc-text)!important;
+}
+body[data-mc-theme-id] .app{background:var(--mc-bg)!important;color:var(--mc-text)!important}
+body[data-mc-theme-id] ::selection{background:var(--mc-accent)!important;color:var(--mc-accent-text)!important}
+body[data-mc-theme-id] :focus-visible{outline:3px solid var(--mc-focus)!important;outline-offset:2px!important}
+body[data-mc-theme-id] a{color:var(--mc-focus)!important}
+body[data-mc-theme-id] button:disabled{opacity:.62!important}
+/* Lateral */
+body[data-mc-theme-id] .side{background:var(--mc-side)!important;color:var(--mc-side-text)!important;border-right:1px solid var(--mc-line)!important}
+body[data-mc-theme-id] .side .brand,body[data-mc-theme-id] .side .profile,
+body[data-mc-theme-id] .side #sideUserName{color:var(--mc-side-text)!important}
+body[data-mc-theme-id] .side .profile{border-color:var(--mc-side-hover)!important}
+body[data-mc-theme-id] .side #sideUserEmail,body[data-mc-theme-id] .side #sideSyncState,
+body[data-mc-theme-id] .side .side-label,body[data-mc-theme-id] .side .sidefoot,
+body[data-mc-theme-id] .side #advancedSearch,body[data-mc-theme-id] .side #mcSaveSearchBtn{color:var(--mc-side-muted)!important;opacity:1!important}
+body[data-mc-theme-id] .side .mark{background:var(--mc-accent)!important;color:var(--mc-accent-text)!important}
+body[data-mc-theme-id] .side .search{background:var(--mc-input)!important;color:var(--mc-text)!important;border:1px solid var(--mc-line)!important}
+body[data-mc-theme-id] .side .search::placeholder{color:var(--mc-muted)!important;opacity:1!important}
+body[data-mc-theme-id] .side .new,body[data-mc-theme-id] .green,body[data-mc-theme-id] button.green{
+  background:var(--mc-accent)!important;border-color:var(--mc-accent)!important;color:var(--mc-accent-text)!important}
+body[data-mc-theme-id] .side #newFromTemplate,body[data-mc-theme-id] .side .quick-capture-trigger{
+  background:var(--mc-side-hover)!important;color:var(--mc-side-text)!important;border:1px solid var(--mc-side-hover)!important}
+body[data-mc-theme-id] .side .quick-capture-trigger kbd{background:var(--mc-side)!important;color:var(--mc-side-muted)!important;border-color:var(--mc-side-muted)!important}
+body[data-mc-theme-id] .side .nav button,body[data-mc-theme-id] .side .book,
+body[data-mc-theme-id] .side .sidefoot button,body[data-mc-theme-id] .side .mc-extra-btn,
+body[data-mc-theme-id] .side .mc-saved-search .mc-ss-open{color:var(--mc-side-text)!important;background:transparent!important;opacity:1!important}
+body[data-mc-theme-id] .side .nav button:hover,body[data-mc-theme-id] .side .book:hover,
+body[data-mc-theme-id] .side .sidefoot button:hover,body[data-mc-theme-id] .side .mc-extra-btn:hover,
+body[data-mc-theme-id] .side .profile:hover{background:var(--mc-side-hover)!important;color:var(--mc-side-text)!important}
+body[data-mc-theme-id] .side .nav button.active{background:var(--mc-accent)!important;color:var(--mc-accent-text)!important;box-shadow:inset 3px 0 var(--mc-focus)!important}
+body[data-mc-theme-id] .side .mc-nav-count,body[data-mc-theme-id] .side .mc-count-badge{
+  background:var(--mc-side-hover)!important;color:var(--mc-side-text)!important;opacity:1!important}
+body[data-mc-theme-id] .side .nav button.active .mc-nav-count{background:var(--mc-accent-text)!important;color:var(--mc-accent)!important}
+body[data-mc-theme-id] .side .mc-smart-head{color:var(--mc-side-muted)!important}
+body[data-mc-theme-id] #mcViewsBtn{background:var(--mc-side-hover)!important;color:var(--mc-side-text)!important}
+/* Lista e cartões */
+body[data-mc-theme-id] .middle{background:var(--mc-list)!important;color:var(--mc-text)!important;border-right:1px solid var(--mc-line)!important}
+body[data-mc-theme-id] .listhead{background:var(--mc-list)!important;color:var(--mc-text)!important;border-bottom:1px solid var(--mc-line)!important}
+body[data-mc-theme-id] .listhead h1{color:var(--mc-text)!important}
+body[data-mc-theme-id] .listmeta,body[data-mc-theme-id] .sorts button{color:var(--mc-muted)!important;opacity:1!important}
+body[data-mc-theme-id] .sorts button:hover{background:var(--mc-accent-soft)!important;color:var(--mc-text)!important}
+body[data-mc-theme-id] #items{background:var(--mc-list)!important;scrollbar-color:var(--mc-muted) var(--mc-list)!important}
+body[data-mc-theme-id] #items::-webkit-scrollbar-track{background:var(--mc-list)!important;border-left-color:var(--mc-line)!important}
+body[data-mc-theme-id] #items::-webkit-scrollbar-thumb{background:var(--mc-muted)!important;border-color:var(--mc-list)!important}
+body[data-mc-theme-id] #items .item{background:var(--mc-card)!important;color:var(--mc-text)!important;border:1px solid var(--mc-line)!important;box-shadow:0 1px 3px var(--mc-shadow)!important}
+body[data-mc-theme-id] #items .item:hover{background:var(--mc-card-hover)!important;border-color:var(--mc-focus)!important}
+body[data-mc-theme-id] #items .item h3{color:var(--mc-text)!important}
+body[data-mc-theme-id] #items .item p{color:var(--mc-muted)!important;opacity:1!important}
+body[data-mc-theme-id] #items .item small{color:var(--mc-muted)!important;opacity:1!important}
+body[data-mc-theme-id] #items .item .thumb{background:var(--mc-accent-soft)!important}
+body[data-mc-theme-id] #items .item .itemflags span{background:var(--mc-tag-bg)!important;color:var(--mc-tag-text)!important;opacity:1!important}
+body[data-mc-theme-id] #items .item .note-drag-handle{color:var(--mc-muted)!important}
+body[data-mc-theme-id] #items .item-select{accent-color:var(--mc-accent)!important}
+body[data-mc-theme-id] #items .item-actions button{color:var(--mc-muted)!important;background:transparent!important;border-color:transparent!important}
+body[data-mc-theme-id] #items .item-actions button:hover{background:var(--mc-accent-soft)!important;color:var(--mc-text)!important}
+body[data-mc-theme-id] #items .item.bulk-selected{outline:3px solid var(--mc-focus)!important;outline-offset:-3px!important}
+body[data-mc-theme-id] #items .item.active{
+  background:var(--mc-accent)!important;background-color:var(--mc-accent)!important;
+  color:var(--mc-accent-text)!important;border:1px solid var(--mc-accent)!important;
+  border-left:5px solid var(--mc-focus)!important;box-shadow:0 3px 10px var(--mc-shadow)!important}
+body[data-mc-theme-id] #items .item.active h3,body[data-mc-theme-id] #items .item.active p,
+body[data-mc-theme-id] #items .item.active small,body[data-mc-theme-id] #items .item.active .itemflags,
+body[data-mc-theme-id] #items .item.active .mc-check-progress{color:var(--mc-accent-text)!important;opacity:1!important}
+body[data-mc-theme-id] #items .item.active .itemflags span{background:var(--mc-accent-text)!important;color:var(--mc-accent)!important}
+body[data-mc-theme-id] #items .item.active .note-drag-handle{color:var(--mc-accent-text)!important;opacity:1!important}
+body[data-mc-theme-id] #items .item.active .item-select{accent-color:var(--mc-accent-text)!important;opacity:1!important}
+body[data-mc-theme-id] #items .item.active .item-actions button{
+  color:var(--mc-accent-text)!important;background:var(--mc-accent)!important;
+  border:1px solid var(--mc-accent-text)!important;opacity:1!important;filter:brightness(1.08)}
+body[data-mc-theme-id] #items .item.active .item-actions button.favorite-on{color:var(--mc-warn-text)!important;background:var(--mc-warn-bg)!important;border-color:var(--mc-warn-text)!important}
+body[data-mc-theme-id] .mc-check-progress{color:var(--mc-focus)!important}
+body[data-mc-theme-id] #mcActiveFilters{background:var(--mc-list)!important;border-bottom-color:var(--mc-line)!important;color:var(--mc-text)!important}
+body[data-mc-theme-id] .mc-filter-chip{background:var(--mc-accent-soft)!important;color:var(--mc-text)!important;border-color:var(--mc-line)!important}
+body[data-mc-theme-id] #bulkToolbar{background:var(--mc-toolbar)!important;color:var(--mc-text)!important;border-bottom-color:var(--mc-line)!important}
+body[data-mc-theme-id] #bulkToolbar button{background:var(--mc-card)!important;color:var(--mc-text)!important;border:1px solid var(--mc-line)!important;border-radius:7px;padding:7px 10px;cursor:pointer}
+/* Editor */
+body[data-mc-theme-id] .editor{background:var(--mc-editor)!important;color:var(--mc-text)!important}
+body[data-mc-theme-id] .topbar,body[data-mc-theme-id] .toolbar,body[data-mc-theme-id] .mc-toolbar-wrap{
+  background:var(--mc-toolbar)!important;color:var(--mc-text)!important;border-bottom:1px solid var(--mc-line)!important}
+body[data-mc-theme-id] .topbar>span,body[data-mc-theme-id] .topbar .right,body[data-mc-theme-id] .topbar #collab{color:var(--mc-text)!important;opacity:1!important}
+body[data-mc-theme-id] .topbar button,body[data-mc-theme-id] .toolbar button{
+  background:transparent!important;color:var(--mc-text)!important;border-color:transparent!important;opacity:1!important}
+body[data-mc-theme-id] .topbar button:hover,body[data-mc-theme-id] .toolbar button:hover{
+  background:var(--mc-accent-soft)!important;color:var(--mc-text)!important}
+body[data-mc-theme-id] .topbar .share,body[data-mc-theme-id] .topbar #share{
+  background:var(--mc-accent)!important;color:var(--mc-accent-text)!important;border:1px solid var(--mc-accent)!important}
+body[data-mc-theme-id] .toolbar select,body[data-mc-theme-id] .topbar select{
+  background:var(--mc-input)!important;color:var(--mc-text)!important;border:1px solid var(--mc-line)!important}
+body[data-mc-theme-id] .toolbar select option{background:var(--mc-card)!important;color:var(--mc-text)!important}
+body[data-mc-theme-id] .mc-toolbar-arrow{background:var(--mc-toolbar)!important;color:var(--mc-text)!important;border-bottom-color:var(--mc-line)!important}
+body[data-mc-theme-id] .toolbar button.mc-fmt-on,body[data-mc-theme-id] .toolbar button.mc-state-on{
+  background:var(--mc-accent)!important;color:var(--mc-accent-text)!important}
+body[data-mc-theme-id] .paper{background:var(--mc-paper)!important;color:var(--mc-text)!important;box-shadow:0 1px 4px var(--mc-shadow)!important}
+body[data-mc-theme-id] .mc-title-row{background:var(--mc-paper)!important}
+body[data-mc-theme-id] .title{background:transparent!important;color:var(--mc-text)!important}
+body[data-mc-theme-id] .title::placeholder{color:var(--mc-muted)!important;opacity:1!important}
+body[data-mc-theme-id] .content{background:transparent!important;color:var(--mc-text)!important}
+body[data-mc-theme-id] .content:empty:before{color:var(--mc-muted)!important;opacity:1!important}
+body[data-mc-theme-id] .content blockquote{color:var(--mc-muted)!important;border-left-color:var(--mc-accent)!important}
+body[data-mc-theme-id] .content table td,body[data-mc-theme-id] .content table th{border-color:var(--mc-line)!important;color:var(--mc-text)!important;background:transparent!important}
+body[data-mc-theme-id] .content code,body[data-mc-theme-id] .content pre{background:var(--mc-accent-soft)!important;color:var(--mc-text)!important}
+body[data-mc-theme-id] .mc-callout{background:var(--mc-accent-soft)!important;color:var(--mc-text)!important;border-left-color:var(--mc-accent)!important}
+body[data-mc-theme-id] .tagsbar{background:var(--mc-paper)!important;color:var(--mc-muted)!important;border-top:1px solid var(--mc-line)!important}
+body[data-mc-theme-id] .tagsbar input{background:transparent!important;color:var(--mc-text)!important}
+body[data-mc-theme-id] .tagsbar input::placeholder{color:var(--mc-muted)!important;opacity:1!important}
+body[data-mc-theme-id] .tag{background:var(--mc-tag-bg)!important;color:var(--mc-tag-text)!important;border:1px solid var(--mc-line)!important}
+body[data-mc-theme-id] .tag button{color:var(--mc-tag-text)!important;background:transparent!important;border:0!important}
+body[data-mc-theme-id] #saveState{color:var(--mc-focus)!important;opacity:1!important}
+body[data-mc-theme-id] .mc-edit-badge-editing{background:var(--mc-warn-bg)!important;color:var(--mc-warn-text)!important;border-color:var(--mc-warn-text)!important}
+body[data-mc-theme-id] .mc-edit-badge-locked{background:var(--mc-danger-bg)!important;color:var(--mc-danger-text)!important;border-color:var(--mc-danger-text)!important}
+body[data-mc-theme-id] .mc-edit-badge-completed{background:var(--mc-success-bg)!important;color:var(--mc-success-text)!important;border-color:var(--mc-success-text)!important}
+body[data-mc-theme-id] .note-relations,body[data-mc-theme-id] .relation-chip{color:var(--mc-text)!important}
+body[data-mc-theme-id] .relation-chip,body[data-mc-theme-id] .network-node{background:var(--mc-card)!important;border-color:var(--mc-line)!important}
+body[data-mc-theme-id] .network-center{background:var(--mc-accent-soft)!important;border-color:var(--mc-accent)!important;color:var(--mc-text)!important}
+body[data-mc-theme-id] #openNoteNetwork{background:var(--mc-accent-soft)!important;color:var(--mc-text)!important;border-color:var(--mc-accent)!important}
+body[data-mc-theme-id] .mc-locked-panel{background:var(--mc-accent-soft)!important;color:var(--mc-text)!important;border-color:var(--mc-accent)!important}
+body[data-mc-theme-id] .mc-locked-panel input{background:var(--mc-input)!important;color:var(--mc-text)!important;border-color:var(--mc-line)!important}
+body[data-mc-theme-id] .mc-locked-panel button{background:var(--mc-accent)!important;color:var(--mc-accent-text)!important}
+body[data-mc-theme-id] .mc-locked-panel .err{color:var(--mc-danger-text)!important}
+/* Nota com cor própria clara: letra escura legível em qualquer tema */
+body[data-mc-theme-id] .paper.mc-note-colored,body[data-mc-theme-id] #items .item.mc-card-colored{color:#263229!important}
+body[data-mc-theme-id] .paper.mc-note-colored .mc-title-row{background:transparent!important}
+body[data-mc-theme-id] .paper.mc-note-colored .title,body[data-mc-theme-id] .paper.mc-note-colored .content,
+body[data-mc-theme-id] #items .item.mc-card-colored h3{color:#263229!important}
+body[data-mc-theme-id] .paper.mc-note-colored .content blockquote,
+body[data-mc-theme-id] #items .item.mc-card-colored p,body[data-mc-theme-id] #items .item.mc-card-colored small{color:#4c5a50!important}
+body[data-mc-theme-id] .paper.mc-note-colored .tagsbar{background:transparent!important;color:#4c5a50!important}
+/* Diálogos, painéis e campos */
+body[data-mc-theme-id] .modalbg{background:rgba(0,0,0,.55)!important}
+body[data-mc-theme-id] .modal,body[data-mc-theme-id] .mc-pop,body[data-mc-theme-id] #mcRefPanel,
+body[data-mc-theme-id] #cloudPanel section,body[data-mc-theme-id] #audioNoteModal section,
+body[data-mc-theme-id] .quick-capture-card,body[data-mc-theme-id] #pomodoroPanel{
+  background:var(--mc-card)!important;color:var(--mc-text)!important;border:1px solid var(--mc-line)!important;box-shadow:0 18px 50px var(--mc-shadow)!important}
+body[data-mc-theme-id] .modal p,body[data-mc-theme-id] .modal small,body[data-mc-theme-id] .backup-meta,
+body[data-mc-theme-id] .muted,body[data-mc-theme-id] .empty{color:var(--mc-muted)!important;opacity:1!important}
+body[data-mc-theme-id] .modal input,body[data-mc-theme-id] .modal select,body[data-mc-theme-id] .modal textarea,
+body[data-mc-theme-id] .quick-capture-card input,body[data-mc-theme-id] .quick-capture-card textarea,
+body[data-mc-theme-id] #mcRefHead select,body[data-mc-theme-id] #editorToolsPanel input{
+  background:var(--mc-input)!important;color:var(--mc-text)!important;border:1px solid var(--mc-line)!important}
+body[data-mc-theme-id] input::placeholder,body[data-mc-theme-id] textarea::placeholder{color:var(--mc-muted)!important;opacity:1!important}
+body[data-mc-theme-id] .modal button,body[data-mc-theme-id] .mc-pop button,
+body[data-mc-theme-id] .quick-capture-actions button,body[data-mc-theme-id] #cloudPanel button,
+body[data-mc-theme-id] #audioNoteModal button{
+  background:var(--mc-accent-soft)!important;color:var(--mc-text)!important;border:1px solid var(--mc-line)!important}
+body[data-mc-theme-id] .modal button:hover,body[data-mc-theme-id] .mc-pop button:hover{background:var(--mc-card-hover)!important}
+body[data-mc-theme-id] .modal #ok,body[data-mc-theme-id] .quick-capture-actions .primary,
+body[data-mc-theme-id] #cloudPanel #syncNow,body[data-mc-theme-id] #cloudPanel #closeCloud2{
+  background:var(--mc-accent)!important;color:var(--mc-accent-text)!important;border-color:var(--mc-accent)!important}
+body[data-mc-theme-id] .backup-panel,body[data-mc-theme-id] .backup-stat,body[data-mc-theme-id] .project-card,
+body[data-mc-theme-id] .stat-box,body[data-mc-theme-id] .template-card,body[data-mc-theme-id] .history-row{
+  background:var(--mc-editor)!important;color:var(--mc-text)!important;border-color:var(--mc-line)!important}
+body[data-mc-theme-id] .project-progress{background:var(--mc-accent-soft)!important}
+body[data-mc-theme-id] .project-progress>span{background:var(--mc-accent)!important}
+body[data-mc-theme-id] .calendar-day{background:var(--mc-card)!important;color:var(--mc-text)!important;border-color:var(--mc-line)!important}
+body[data-mc-theme-id] .calendar-day.today{outline:3px solid var(--mc-accent)!important}
+body[data-mc-theme-id] .calendar-day .dot{background:var(--mc-accent)!important}
+body[data-mc-theme-id] #taskboard{background:var(--mc-editor)!important;color:var(--mc-text)!important}
+body[data-mc-theme-id] .taskrow{background:var(--mc-card)!important;color:var(--mc-text)!important;border-color:var(--mc-line)!important}
+body[data-mc-theme-id] .taskrow small,body[data-mc-theme-id] .tasknote{color:var(--mc-muted)!important}
+body[data-mc-theme-id] .taskform input,body[data-mc-theme-id] .taskform select{
+  background:var(--mc-input)!important;color:var(--mc-text)!important;border:1px solid var(--mc-line)!important}
+body[data-mc-theme-id] .taskfilters button{background:var(--mc-card)!important;color:var(--mc-text)!important;border-color:var(--mc-line)!important}
+body[data-mc-theme-id] .taskfilters button.selected{background:var(--mc-accent)!important;color:var(--mc-accent-text)!important}
+body[data-mc-theme-id] .command-option{color:var(--mc-text)!important;background:transparent!important}
+body[data-mc-theme-id] .command-option:hover{background:var(--mc-accent-soft)!important}
+body[data-mc-theme-id] .command-option small{color:var(--mc-muted)!important}
+body[data-mc-theme-id] .mc-view-pick{color:var(--mc-text)!important;border-color:var(--mc-line)!important;background:var(--mc-card)!important}
+body[data-mc-theme-id] .mc-view-pick:hover,body[data-mc-theme-id] .mc-view-pick.active{background:var(--mc-accent-soft)!important}
+body[data-mc-theme-id] .mc-book-pick{color:var(--mc-text)!important;border-color:var(--mc-line)!important;background:var(--mc-card)!important}
+body[data-mc-theme-id] .mc-book-pick:hover{background:var(--mc-accent-soft)!important}
+body[data-mc-theme-id] .mc-meter{background:var(--mc-accent-soft)!important}
+body[data-mc-theme-id] .mc-meter i{background:var(--mc-accent)!important}
+/* Avisos e pílulas */
+body[data-mc-theme-id] #mcSyncPill,body[data-mc-theme-id] #mcToast,body[data-mc-theme-id] #mcUpdateBar,body[data-mc-theme-id] #mcUndoBar{
+  background:var(--mc-side)!important;color:var(--mc-side-text)!important;border:1px solid var(--mc-accent)!important;box-shadow:0 8px 28px var(--mc-shadow)!important}
+body[data-mc-theme-id] #mcSyncPill.mc-pill-pending{background:var(--mc-warn-bg)!important;color:var(--mc-warn-text)!important;border-color:var(--mc-warn-text)!important}
+body[data-mc-theme-id] #mcSyncPill.mc-pill-error,body[data-mc-theme-id] #mcSaveBanner{
+  background:var(--mc-danger-bg)!important;color:var(--mc-danger-text)!important;border-color:var(--mc-danger-text)!important}
+body[data-mc-theme-id] #mcUndoBar button,body[data-mc-theme-id] #mcUpdateNow,body[data-mc-theme-id] #mcSaveBanner button{
+  background:var(--mc-accent)!important;color:var(--mc-accent-text)!important}
+body[data-mc-theme-id] #mcUpdateLater{color:var(--mc-side-muted)!important;background:transparent!important}
+/* Tela de bloqueio combinando com o tema */
+body[data-mc-theme-id] #mcLock{background:var(--mc-side)!important;color:var(--mc-side-text)!important}
+body[data-mc-theme-id] #mcLock .mc-lock-card,body[data-mc-theme-id] #mcIdleLock section{
+  background:var(--mc-card)!important;color:var(--mc-text)!important;border:1px solid var(--mc-line)!important;box-shadow:0 24px 80px var(--mc-shadow)!important}
+body[data-mc-theme-id] #mcLock input,body[data-mc-theme-id] #mcIdleLock input{
+  background:var(--mc-input)!important;color:var(--mc-text)!important;border:1px solid var(--mc-line)!important}
+body[data-mc-theme-id] #mcLock button,body[data-mc-theme-id] #mcIdleLock button{
+  background:var(--mc-accent)!important;color:var(--mc-accent-text)!important;border-color:var(--mc-accent)!important}
+body[data-mc-theme-id] #mcLock .mc-lock-alt,body[data-mc-theme-id] #mcIdleLock #mcIdleUnlock{
+  background:var(--mc-accent-soft)!important;color:var(--mc-text)!important;border:1px solid var(--mc-line)!important}
+body[data-mc-theme-id] #mcLock .mc-lock-link{background:transparent!important;color:var(--mc-focus)!important;border:0!important}
+body[data-mc-theme-id] #mcLock .mc-lock-note,body[data-mc-theme-id] #mcIdleLock p{color:var(--mc-muted)!important}
+body[data-mc-theme-id] #mcLockError,body[data-mc-theme-id] #mcIdleError{color:var(--mc-danger-text)!important}
+/* Seletor de temas */
+.mc-theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;margin:12px 0;max-height:52vh;overflow:auto;padding:2px}
+.mc-theme-card{display:block;width:100%;text-align:left;border:2px solid var(--mc-line);border-radius:13px;padding:9px;background:var(--mc-card);color:var(--mc-text);cursor:pointer;font:inherit}
+.mc-theme-card:hover{border-color:var(--mc-focus)}
+.mc-theme-card.active{border-color:var(--mc-accent);box-shadow:0 0 0 2px var(--mc-accent-soft)}
+.mc-theme-preview{display:grid;grid-template-columns:28px 1fr;border-radius:9px;overflow:hidden;height:54px;border:1px solid rgba(0,0,0,.14);margin-bottom:8px}
+.mc-theme-preview i{display:block}
+.mc-theme-preview .pv-side{grid-row:1/3}
+.mc-theme-preview .pv-card{margin:7px;border-radius:6px}
+.mc-theme-name{font-weight:700;font-size:13px;line-height:1.25}
+.mc-theme-kind{font-size:11px;color:var(--mc-muted);margin-top:2px}
+/* Telas especiais fora do editor */
+#mcSpecialView{display:none;min-width:0;overflow:auto;padding:28px;background:var(--mc-editor);color:var(--mc-text)}
+#mcSpecialView.open{display:block}
+#mcSpecialView .view-head{color:var(--mc-text)}
+#mcSpecialView button{background:var(--mc-accent-soft);color:var(--mc-text);border:1px solid var(--mc-line);border-radius:8px;padding:8px 12px;cursor:pointer}
+#mcSpecialView button.green{background:var(--mc-accent);color:var(--mc-accent-text)}
+@media(max-width:620px){#mcSpecialView{grid-row:2;padding:18px 14px}.app.mc-special-open .middle{display:none!important}.app.mc-special-open .editor{display:none!important}}
+@media(min-width:621px){.app.mc-special-open .editor{display:none!important}}
+/* Campo de senha dentro da nota */
+.mc-password-field{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:100%;margin:6px 0;padding:8px;border:1px solid var(--mc-line);border-radius:11px;background:var(--mc-accent-soft);color:var(--mc-text);vertical-align:middle}
+.mc-password-field input{min-width:150px;flex:1;padding:9px 11px;border:1px solid var(--mc-line);border-radius:8px;background:var(--mc-input);color:var(--mc-text);font:inherit}
+.mc-password-field button{border:1px solid var(--mc-line);border-radius:8px;background:var(--mc-card);color:var(--mc-text);padding:8px 10px;cursor:pointer;font:inherit}
+.mc-password-field button:hover{background:var(--mc-card-hover)}
+/* Foto ampliada */
+#mcImageLightbox{position:fixed;inset:0;z-index:13000;display:none;place-items:center;padding:20px;background:rgba(0,0,0,.82)}
+#mcImageLightbox.open{display:grid}
+#mcImageLightbox img{max-width:min(96vw,1200px);max-height:88vh;object-fit:contain;border-radius:12px;box-shadow:0 24px 80px rgba(0,0,0,.5)}
+#mcImageLightbox button{position:absolute;top:16px;right:16px;border:0;border-radius:999px;padding:10px 16px;background:var(--mc-accent);color:var(--mc-accent-text);font:inherit;font-weight:700;cursor:pointer}
+@media print{
+  body[data-mc-theme-id],body[data-mc-theme-id] .editor,body[data-mc-theme-id] .paper{background:#fff!important;color:#000!important}
+  body[data-mc-theme-id] .title,body[data-mc-theme-id] .content{color:#000!important}
+  #mcSpecialView,#mcImageLightbox{display:none!important}
+}
+</style>
+<script id="mc-50-temas-e-defeitos">
+/* ===== 50 temas harmoniosos + defeitos das bordas (versão 2026-12-14-9) =====
+   Camada final, sem remover nada do que já funcionava:
+   - 50 temas com paleta inteira e contraste conferido;
+   - Projetos/Calendário/Estatísticas fora do editor;
+   - sincronização atualiza o editor sem apagar a digitação;
+   - PIN trocado revoga o antigo e a digital antiga;
+   - preferências com carimbo por item;
+   - falhas silenciosas e atritos corrigidos. */
+(function(){
+'use strict';
+var THEMES=[{"id":"claro-quente","name":"Claro quente","mode":"light","bg":"#edf0ea","side":"#304521","sideText":"#f4f8f1","sideMuted":"#c9dcbc","sideHover":"#46652f","list":"#f5f6f4","card":"#fcfdfc","cardHover":"#eff2ed","editor":"#f2f4f1","paper":"#fcfdfc","toolbar":"#f5f6f4","input":"#fcfdfc","text":"#27331e","muted":"#546647","line":"#cad5c3","accent":"#1d9a51","accentText":"#000000","accentSoft":"#cff2dd","tagBg":"#d4f2e0","tagText":"#197640","focus":"#169c4e","warnBg":"#faedc6","warnText":"#815e0e","dangerBg":"#fbdada","dangerText":"#8b1818","successBg":"#d4f2e0","successText":"#176d3b","shadow":"rgba(35,45,38,.14)"},{"id":"escuro-verde","name":"Escuro verde","mode":"dark","bg":"#122118","side":"#0b1811","sideText":"#eff5f2","sideMuted":"#b2d1bf","sideHover":"#1a3726","list":"#182a20","card":"#1d3427","cardHover":"#254131","editor":"#16271d","paper":"#1a2e22","toolbar":"#1c3124","input":"#14241b","text":"#ebf4ef","muted":"#b1d3bf","line":"#376249","accent":"#47e187","accentText":"#000000","accentSoft":"#225939","tagBg":"#225337","tagText":"#aff4cb","focus":"#7bf4ad","warnBg":"#4f4117","warnText":"#fae6a8","dangerBg":"#4f1717","dangerText":"#fbb1b1","successBg":"#18492c","successText":"#acf6cb","shadow":"rgba(0,0,0,.28)"},{"id":"sepia-papel","name":"Sépia papel","mode":"light","bg":"#eadfc8","side":"#3b2b18","sideText":"#fff6e3","sideMuted":"#e2cda7","sideHover":"#573f22","list":"#f4ead3","card":"#fff8e8","cardHover":"#f8edd5","editor":"#f1e5cb","paper":"#fffaf0","toolbar":"#f4ead3","input":"#fffdf6","text":"#382713","muted":"#5f4a2c","line":"#cbb489","accent":"#7a4b12","accentText":"#ffffff","accentSoft":"#ead7ae","tagBg":"#ead7ae","tagText":"#54350d","focus":"#8a5a12","warnBg":"#fff0bd","warnText":"#6b4a00","dangerBg":"#f9d7d2","dangerText":"#7c2115","successBg":"#dcecc9","successText":"#35551c","shadow":"rgba(74,52,24,.18)"},{"id":"alto-contraste","name":"Alto contraste","mode":"dark","bg":"#000000","side":"#000000","sideText":"#ffffff","sideMuted":"#f2f2f2","sideHover":"#222222","list":"#050505","card":"#0d0d0d","cardHover":"#1a1a1a","editor":"#000000","paper":"#000000","toolbar":"#0d0d0d","input":"#000000","text":"#ffffff","muted":"#eeeeee","line":"#ffffff","accent":"#ffff00","accentText":"#000000","accentSoft":"#333300","tagBg":"#222222","tagText":"#ffff00","focus":"#00e5ff","warnBg":"#3a3200","warnText":"#ffff8a","dangerBg":"#3d0000","dangerText":"#ffb3b3","successBg":"#003d16","successText":"#8dffb0","shadow":"rgba(0,0,0,.65)"},{"id":"menta-clara","name":"Menta clara","mode":"light","bg":"#e7f3ee","side":"#d6ebe2","sideText":"#183f2f","sideMuted":"#377259","sideHover":"#badecf","list":"#f2f8f5","card":"#fcfdfd","cardHover":"#eaf5f1","editor":"#eff6f3","paper":"#fcfdfd","toolbar":"#f2f8f5","input":"#fcfdfd","text":"#183a2c","muted":"#38755c","line":"#badecf","accent":"#1d9a71","accentText":"#000000","accentSoft":"#cff2e6","tagBg":"#d4f2e8","tagText":"#197657","focus":"#169c70","warnBg":"#faedc6","warnText":"#815e0e","dangerBg":"#fbdada","dangerText":"#8b1818","successBg":"#d4f2e0","successText":"#176d3b","shadow":"rgba(35,45,38,.14)"},{"id":"floresta","name":"Floresta","mode":"dark","bg":"#102318","side":"#0a1a10","sideText":"#eff5f2","sideMuted":"#b2d1bf","sideHover":"#163c26","list":"#152e1f","card":"#193826","cardHover":"#204630","editor":"#132a1d","paper":"#163121","toolbar":"#183524","input":"#11271a","text":"#ebf4ef","muted":"#b1d3bf","line":"#326748","accent":"#47e17a","accentText":"#000000","accentSoft":"#225934","tagBg":"#225332","tagText":"#aff4c6","focus":"#7bf4a3","warnBg":"#4f4117","warnText":"#fae6a8","dangerBg":"#4f1717","dangerText":"#fbb1b1","successBg":"#18492c","successText":"#acf6cb","shadow":"rgba(0,0,0,.28)"},{"id":"oceano","name":"Oceano","mode":"dark","bg":"#0e1b25","side":"#08131b","sideText":"#eff3f5","sideMuted":"#b2c4d1","sideHover":"#132c3e","list":"#13232f","card":"#182c39","cardHover":"#1e3748","editor":"#12212b","paper":"#162631","toolbar":"#172936","input":"#111e27","text":"#ebf0f4","muted":"#b1c5d3","line":"#325167","accent":"#47bae1","accentText":"#000000","accentSoft":"#224b59","tagBg":"#224753","tagText":"#afe2f4","focus":"#7bd6f4","warnBg":"#4f4117","warnText":"#fae6a8","dangerBg":"#4f1717","dangerText":"#fbb1b1","successBg":"#18492c","successText":"#acf6cb","shadow":"rgba(0,0,0,.28)"},{"id":"ceu-azul","name":"Céu azul","mode":"light","bg":"#e6eef5","side":"#d4e3ed","sideText":"#182f3f","sideMuted":"#345c79","sideHover":"#b7d0e1","list":"#f1f5f8","card":"#fcfdfd","cardHover":"#e9f1f6","editor":"#eef3f7","paper":"#fcfdfd","toolbar":"#f1f5f8","input":"#fcfdfd","text":"#182c3a","muted":"#365c78","line":"#b7d0e1","accent":"#1d5c9a","accentText":"#ffffff","accentSoft":"#cfe0f2","tagBg":"#d4e3f2","tagText":"#194776","focus":"#175ca1","warnBg":"#faedc6","warnText":"#815e0e","dangerBg":"#fbdada","dangerText":"#8b1818","successBg":"#d4f2e0","successText":"#176d3b","shadow":"rgba(35,45,38,.14)"},{"id":"lavanda","name":"Lavanda","mode":"light","bg":"#ece7f3","side":"#dfd6eb","sideText":"#28183e","sideMuted":"#523974","sideHover":"#c9bbdd","list":"#f4f2f8","card":"#fcfcfd","cardHover":"#efeaf5","editor":"#f2eff6","paper":"#fcfcfd","toolbar":"#f4f2f8","input":"#fcfcfd","text":"#26183a","muted":"#523974","line":"#c9bbdd","accent":"#5c1d9a","accentText":"#ffffff","accentSoft":"#e0cff2","tagBg":"#e3d4f2","tagText":"#471976","focus":"#5c17a1","warnBg":"#faedc6","warnText":"#815e0e","dangerBg":"#fbdada","dangerText":"#8b1818","successBg":"#d4f2e0","successText":"#176d3b","shadow":"rgba(35,45,38,.14)"},{"id":"rosa-suave","name":"Rosa suave","mode":"light","bg":"#f4e6ec","side":"#ecd5de","sideText":"#3f1828","sideMuted":"#783651","sideHover":"#dfb9c9","list":"#f8f2f4","card":"#fdfcfc","cardHover":"#f6eaef","editor":"#f6eef2","paper":"#fdfcfc","toolbar":"#f8f2f4","input":"#fdfcfc","text":"#3a1826","muted":"#783651","line":"#dfb9c9","accent":"#9a1d47","accentText":"#ffffff","accentSoft":"#f2cfda","tagBg":"#f2d4de","tagText":"#761938","focus":"#a11745","warnBg":"#faedc6","warnText":"#815e0e","dangerBg":"#fbdada","dangerText":"#8b1818","successBg":"#d4f2e0","successText":"#176d3b","shadow":"rgba(35,45,38,.14)"},{"id":"pessego","name":"Pêssego","mode":"light","bg":"#f6ebe5","side":"#efddd2","sideText":"#3f2718","sideMuted":"#795034","sideHover":"#e4c7b4","list":"#f9f4f1","card":"#fdfcfc","cardHover":"#f7eee8","editor":"#f7f1ed","paper":"#fdfcfc","toolbar":"#f9f4f1","input":"#fdfcfc","text":"#3a2518","muted":"#785036","line":"#e4c7b4","accent":"#9a431d","accentText":"#ffffff","accentSoft":"#f2d9cf","tagBg":"#f2ddd4","tagText":"#763519","focus":"#a14017","warnBg":"#faedc6","warnText":"#815e0e","dangerBg":"#fbdada","dangerText":"#8b1818","successBg":"#d4f2e0","successText":"#176d3b","shadow":"rgba(35,45,38,.14)"},{"id":"areia","name":"Areia","mode":"light","bg":"#f4f0e7","side":"#ebe5d5","sideText":"#3f3318","sideMuted":"#766337","sideHover":"#ded3ba","list":"#f8f6f2","card":"#fdfdfc","cardHover":"#f5f2ea","editor":"#f6f4ef","paper":"#fdfdfc","toolbar":"#f8f6f2","input":"#fdfdfc","text":"#3a3018","muted":"#766337","line":"#ded3ba","accent":"#9a681d","accentText":"#ffffff","accentSoft":"#f2e4cf","tagBg":"#f2e6d4","tagText":"#765119","focus":"#a16a17","warnBg":"#faedc6","warnText":"#815e0e","dangerBg":"#fbdada","dangerText":"#8b1818","successBg":"#d4f2e0","successText":"#176d3b","shadow":"rgba(35,45,38,.14)"},{"id":"ardosia","name":"Ardósia","mode":"dark","bg":"#14191f","side":"#0c1117","sideText":"#eff2f5","sideMuted":"#b2bfd1","sideHover":"#1d2735","list":"#1a2028","card":"#202732","cardHover":"#28313e","editor":"#181d25","paper":"#1c222c","toolbar":"#1e252f","input":"#161b22","text":"#eceff3","muted":"#b4c0cf","line":"#3c4a5d","accent":"#47a1e1","accentText":"#000000","accentSoft":"#224259","tagBg":"#223f53","tagText":"#afd7f4","focus":"#7bc2f4","warnBg":"#4f4117","warnText":"#fae6a8","dangerBg":"#4f1717","dangerText":"#fbb1b1","successBg":"#18492c","successText":"#acf6cb","shadow":"rgba(0,0,0,.28)"},{"id":"grafite","name":"Grafite","mode":"dark","bg":"#17191c","side":"#0f1115","sideText":"#eff1f5","sideMuted":"#b2bdd1","sideHover":"#212630","list":"#1e2024","card":"#25272d","cardHover":"#2e3138","editor":"#1c1e22","paper":"#202327","toolbar":"#22252a","input":"#191b1f","text":"#eeeff1","muted":"#bcc0c8","line":"#454a54","accent":"#47e1ae","accentText":"#000000","accentSoft":"#225946","tagBg":"#225343","tagText":"#aff4dd","focus":"#7bf4cc","warnBg":"#4f4117","warnText":"#fae6a8","dangerBg":"#4f1717","dangerText":"#fbb1b1","successBg":"#18492c","successText":"#acf6cb","shadow":"rgba(0,0,0,.28)"},{"id":"meia-noite","name":"Meia-noite","mode":"dark","bg":"#0f1124","side":"#090a1b","sideText":"#eff0f5","sideMuted":"#b2b5d1","sideHover":"#14183d","list":"#13162f","card":"#181b39","cardHover":"#1e2148","editor":"#12142b","paper":"#161831","toolbar":"#171936","input":"#111327","text":"#ebecf4","muted":"#b1b4d3","line":"#323667","accent":"#477ae1","accentText":"#000000","accentSoft":"#223459","tagBg":"#223253","tagText":"#afc6f4","focus":"#7ba3f4","warnBg":"#4f4117","warnText":"#fae6a8","dangerBg":"#4f1717","dangerText":"#fbb1b1","successBg":"#18492c","successText":"#acf6cb","shadow":"rgba(0,0,0,.28)"},{"id":"ameixa","name":"Ameixa","mode":"dark","bg":"#1e1023","side":"#160a1a","sideText":"#f4eff5","sideMuted":"#c9b2d1","sideHover":"#32163c","list":"#27152e","card":"#311938","cardHover":"#3d2046","editor":"#24132a","paper":"#2a1631","toolbar":"#2e1835","input":"#211127","text":"#f2ebf4","muted":"#cab1d3","line":"#5a3267","accent":"#e147e1","accentText":"#000000","accentSoft":"#592259","tagBg":"#532253","tagText":"#f4aff4","focus":"#f47bf4","warnBg":"#4f4117","warnText":"#fae6a8","dangerBg":"#4f1717","dangerText":"#fbb1b1","successBg":"#18492c","successText":"#acf6cb","shadow":"rgba(0,0,0,.28)"},{"id":"vinho","name":"Vinho","mode":"dark","bg":"#240f14","side":"#1b090d","sideText":"#f5eff1","sideMuted":"#d1b2ba","sideHover":"#3d141f","list":"#2f131a","card":"#391821","cardHover":"#481e28","editor":"#2b1218","paper":"#31161d","toolbar":"#36171f","input":"#271116","text":"#f4ebed","muted":"#d3b1b9","line":"#67323f","accent":"#e14760","accentText":"#000000","accentSoft":"#59222b","tagBg":"#53222a","tagText":"#f4afba","focus":"#f47b8f","warnBg":"#4f4117","warnText":"#fae6a8","dangerBg":"#4f1717","dangerText":"#fbb1b1","successBg":"#18492c","successText":"#acf6cb","shadow":"rgba(0,0,0,.28)"},{"id":"cafe","name":"Café","mode":"dark","bg":"#231910","side":"#1a110a","sideText":"#f5f2ef","sideMuted":"#d1c1b2","sideHover":"#3c2816","list":"#2e2015","card":"#382819","cardHover":"#463220","editor":"#2a1e13","paper":"#312316","toolbar":"#352518","input":"#271b11","text":"#f4efeb","muted":"#d3c1b1","line":"#674b32","accent":"#e19447","accentText":"#000000","accentSoft":"#593d22","tagBg":"#533b22","tagText":"#f4d1af","focus":"#f4b87b","warnBg":"#4f4117","warnText":"#fae6a8","dangerBg":"#4f1717","dangerText":"#fbb1b1","successBg":"#18492c","successText":"#acf6cb","shadow":"rgba(0,0,0,.28)"},{"id":"oliva","name":"Oliva","mode":"light","bg":"#f0f3e7","side":"#404e18","sideText":"#f7f8f1","sideMuted":"#d4dcbc","sideHover":"#5d7023","list":"#f6f8f2","card":"#fdfdfc","cardHover":"#f2f5ea","editor":"#f4f6ef","paper":"#fdfdfc","toolbar":"#f6f8f2","input":"#fdfdfc","text":"#313a18","muted":"#657439","line":"#d5ddbb","accent":"#719a1d","accentText":"#000000","accentSoft":"#e6f2cf","tagBg":"#e8f2d4","tagText":"#577619","focus":"#6c9816","warnBg":"#faedc6","warnText":"#815e0e","dangerBg":"#fbdada","dangerText":"#8b1818","successBg":"#d4f2e0","successText":"#176d3b","shadow":"rgba(35,45,38,.14)"},{"id":"petroleo","name":"Petróleo","mode":"dark","bg":"#0e2325","side":"#081a1b","sideText":"#eff5f5","sideMuted":"#b2cfd1","sideHover":"#133b3e","list":"#132d2f","card":"#183639","cardHover":"#1e4548","editor":"#12292b","paper":"#162f31","toolbar":"#173336","input":"#112527","text":"#ebf4f4","muted":"#b1d0d3","line":"#326367","accent":"#47e1e1","accentText":"#000000","accentSoft":"#225959","tagBg":"#225353","tagText":"#aff4f4","focus":"#7bf4f4","warnBg":"#4f4117","warnText":"#fae6a8","dangerBg":"#4f1717","dangerText":"#fbb1b1","successBg":"#18492c","successText":"#acf6cb","shadow":"rgba(0,0,0,.28)"},{"id":"turquesa","name":"Turquesa","mode":"light","bg":"#e6f5f4","side":"#d4edec","sideText":"#183f3e","sideMuted":"#317270","sideHover":"#b7e1e0","list":"#f1f8f8","card":"#fcfdfd","cardHover":"#e9f6f6","editor":"#eef7f6","paper":"#fcfdfd","toolbar":"#f1f8f8","input":"#fcfdfd","text":"#183a39","muted":"#367875","line":"#b7e1e0","accent":"#1d9a8e","accentText":"#000000","accentSoft":"#cff2ef","tagBg":"#d4f2ef","tagText":"#19766d","focus":"#169c8f","warnBg":"#faedc6","warnText":"#815e0e","dangerBg":"#fbdada","dangerText":"#8b1818","successBg":"#d4f2e0","successText":"#176d3b","shadow":"rgba(35,45,38,.14)"},{"id":"coral","name":"Coral","mode":"light","bg":"#f6e8e4","side":"#f0d7d0","sideText":"#3f2018","sideMuted":"#794234","sideHover":"#e7bcb1","list":"#f9f2f0","card":"#fdfcfb","cardHover":"#f8ebe8","editor":"#f8efed","paper":"#fdfcfc","toolbar":"#f9f2f0","input":"#fdfcfb","text":"#3a1f18","muted":"#784336","line":"#e7bcb1","accent":"#9a2e1d","accentText":"#ffffff","accentSoft":"#f2d3cf","tagBg":"#f2d8d4","tagText":"#762519","focus":"#a12917","warnBg":"#faedc6","warnText":"#815e0e","dangerBg":"#fbdada","dangerText":"#8b1818","successBg":"#d4f2e0","successText":"#176d3b","shadow":"rgba(35,45,38,.14)"},{"id":"ambar","name":"Âmbar","mode":"light","bg":"#f8f1e3","side":"#513f15","sideText":"#f8f6f1","sideMuted":"#dcd3bc","sideHover":"#755b1f","list":"#faf7ef","card":"#fefdfb","cardHover":"#f9f3e7","editor":"#f9f5ec","paper":"#fefdfb","toolbar":"#faf7ef","input":"#fefdfb","text":"#3a3018","muted":"#786436","line":"#ead8ae","accent":"#9a6c1d","accentText":"#ffffff","accentSoft":"#f2e5cf","tagBg":"#f2e7d4","tagText":"#765419","focus":"#a16e17","warnBg":"#faedc6","warnText":"#815e0e","dangerBg":"#fbdada","dangerText":"#8b1818","successBg":"#d4f2e0","successText":"#176d3b","shadow":"rgba(35,45,38,.14)"},{"id":"limao","name":"Limão","mode":"light","bg":"#f6f5e5","side":"#efeed2","sideText":"#3f3e18","sideMuted":"#6f6d2f","sideHover":"#e4e3b4","list":"#f9f9f1","card":"#fdfdfc","cardHover":"#f7f7e8","editor":"#f7f7ed","paper":"#fdfdfc","toolbar":"#f9f9f1","input":"#fdfdfc","text":"#3a3918","muted":"#747234","line":"#e4e3b4","accent":"#819a1d","accentText":"#000000","accentSoft":"#ebf2cf","tagBg":"#ecf2d4","tagText":"#607218","focus":"#7a9315","warnBg":"#faedc6","warnText":"#815e0e","dangerBg":"#fbdada","dangerText":"#8b1818","successBg":"#d4f2e0","successText":"#176d3b","shadow":"rgba(35,45,38,.14)"},{"id":"lilas","name":"Lilás","mode":"light","bg":"#efe7f4","side":"#e3d5eb","sideText":"#31183f","sideMuted":"#5f3776","sideHover":"#d1bade","list":"#f6f2f8","card":"#fdfcfd","cardHover":"#f1eaf5","editor":"#f3eff6","paper":"#fdfcfd","toolbar":"#f6f2f8","input":"#fdfcfd","text":"#2d183a","muted":"#5f3776","line":"#d1bade","accent":"#751d9a","accentText":"#ffffff","accentSoft":"#e7cff2","tagBg":"#e9d4f2","tagText":"#5a1976","focus":"#7717a1","warnBg":"#faedc6","warnText":"#815e0e","dangerBg":"#fbdada","dangerText":"#8b1818","successBg":"#d4f2e0","successText":"#176d3b","shadow":"rgba(35,45,38,.14)"},{"id":"violeta","name":"Violeta","mode":"dark","bg":"#170e25","side":"#0f091b","sideText":"#f1eff5","sideMuted":"#beb2d1","sideHover":"#23143e","list":"#1d132f","card":"#241839","cardHover":"#2d1e48","editor":"#1b122b","paper":"#201631","toolbar":"#221736","input":"#191127","text":"#eeebf4","muted":"#bdb1d3","line":"#453267","accent":"#8f47e1","accentText":"#ffffff","accentSoft":"#3b2259","tagBg":"#392253","tagText":"#cfaff4","focus":"#b47bf4","warnBg":"#4f4117","warnText":"#fae6a8","dangerBg":"#4f1717","dangerText":"#fbb1b1","successBg":"#18492c","successText":"#acf6cb","shadow":"rgba(0,0,0,.28)"},{"id":"indigo","name":"Índigo","mode":"dark","bg":"#0e0f25","side":"#08091c","sideText":"#efeff5","sideMuted":"#b2b4d1","sideHover":"#12143f","list":"#13142f","card":"#181a39","cardHover":"#1e1f48","editor":"#12132b","paper":"#161731","toolbar":"#171836","input":"#111227","text":"#ebebf4","muted":"#b1b2d3","line":"#323467","accent":"#4754e1","accentText":"#ffffff","accentSoft":"#222659","tagBg":"#222653","tagText":"#afb4f4","focus":"#7b85f4","warnBg":"#4f4117","warnText":"#fae6a8","dangerBg":"#4f1717","dangerText":"#fbb1b1","successBg":"#18492c","successText":"#acf6cb","shadow":"rgba(0,0,0,.28)"},{"id":"marinho","name":"Marinho","mode":"dark","bg":"#0e1525","side":"#080e1c","sideText":"#eff1f5","sideMuted":"#b2bcd1","sideHover":"#12203f","list":"#131c2f","card":"#182239","cardHover":"#1e2a48","editor":"#12192b","paper":"#161e31","toolbar":"#172036","input":"#111827","text":"#ebeef4","muted":"#b1bbd3","line":"#324267","accent":"#4794e1","accentText":"#000000","accentSoft":"#223d59","tagBg":"#223b53","tagText":"#afd1f4","focus":"#7bb8f4","warnBg":"#4f4117","warnText":"#fae6a8","dangerBg":"#4f1717","dangerText":"#fbb1b1","successBg":"#18492c","successText":"#acf6cb","shadow":"rgba(0,0,0,.28)"},{"id":"ciano","name":"Ciano","mode":"light","bg":"#e5f3f6","side":"#d2eaef","sideText":"#18383f","sideMuted":"#346e79","sideHover":"#b4dce4","list":"#f1f8f9","card":"#fcfdfd","cardHover":"#e8f5f7","editor":"#edf6f7","paper":"#fcfdfd","toolbar":"#f1f8f9","input":"#fcfdfd","text":"#18343a","muted":"#366d78","line":"#b4dce4","accent":"#1d8a9a","accentText":"#000000","accentSoft":"#cfedf2","tagBg":"#d4eef2","tagText":"#196976","focus":"#178ea1","warnBg":"#faedc6","warnText":"#815e0e","dangerBg":"#fbdada","dangerText":"#8b1818","successBg":"#d4f2e0","successText":"#176d3b","shadow":"rgba(35,45,38,.14)"},{"id":"esmeralda","name":"Esmeralda","mode":"light","bg":"#e5f5ed","side":"#155133","sideText":"#f1f8f5","sideMuted":"#bcdccc","sideHover":"#1f754a","list":"#f1f9f5","card":"#fcfdfc","cardHover":"#e9f6f0","editor":"#eef7f2","paper":"#fcfdfc","toolbar":"#f1f9f5","input":"#fcfdfc","text":"#183a29","muted":"#367857","line":"#b6e2cc","accent":"#1d9a60","accentText":"#000000","accentSoft":"#cff2e2","tagBg":"#d4f2e4","tagText":"#19764a","focus":"#169c5e","warnBg":"#faedc6","warnText":"#815e0e","dangerBg":"#fbdada","dangerText":"#8b1818","successBg":"#d4f2e0","successText":"#176d3b","shadow":"rgba(35,45,38,.14)"},{"id":"jade","name":"Jade","mode":"dark","bg":"#0f241d","side":"#091a15","sideText":"#eff5f3","sideMuted":"#b2d1c7","sideHover":"#153c2f","list":"#142e26","card":"#18392e","cardHover":"#1f473a","editor":"#122b23","paper":"#163128","toolbar":"#17362b","input":"#112720","text":"#ebf4f1","muted":"#b1d3c8","line":"#326755","accent":"#47e1a8","accentText":"#000000","accentSoft":"#225945","tagBg":"#225341","tagText":"#aff4da","focus":"#7bf4c8","warnBg":"#4f4117","warnText":"#fae6a8","dangerBg":"#4f1717","dangerText":"#fbb1b1","successBg":"#18492c","successText":"#acf6cb","shadow":"rgba(0,0,0,.28)"},{"id":"musgo","name":"Musgo","mode":"dark","bg":"#152211","side":"#0e190a","sideText":"#f1f5ef","sideMuted":"#bad1b2","sideHover":"#203a18","list":"#1c2c16","card":"#22371b","cardHover":"#2a4422","editor":"#192914","paper":"#1e3018","toolbar":"#203319","input":"#172613","text":"#edf4eb","muted":"#b9d3b1","line":"#3f6732","accent":"#7ae147","accentText":"#000000","accentSoft":"#345922","tagBg":"#325322","tagText":"#c6f4af","focus":"#a3f47b","warnBg":"#4f4117","warnText":"#fae6a8","dangerBg":"#4f1717","dangerText":"#fbb1b1","successBg":"#18492c","successText":"#acf6cb","shadow":"rgba(0,0,0,.28)"},{"id":"samambaia","name":"Samambaia","mode":"light","bg":"#e7f4e9","side":"#174f22","sideText":"#f1f8f3","sideMuted":"#bcdcc2","sideHover":"#227232","list":"#f2f8f3","card":"#fcfdfc","cardHover":"#eaf5ec","editor":"#eff6f0","paper":"#fcfdfc","toolbar":"#f2f8f3","input":"#fcfdfc","text":"#183a1f","muted":"#377644","line":"#badec1","accent":"#1d9a43","accentText":"#000000","accentSoft":"#cff2d9","tagBg":"#d4f2dd","tagText":"#197635","focus":"#169c3e","warnBg":"#faedc6","warnText":"#815e0e","dangerBg":"#fbdada","dangerText":"#8b1818","successBg":"#d4f2e0","successText":"#176d3b","shadow":"rgba(35,45,38,.14)"},{"id":"eucalipto","name":"Eucalipto","mode":"light","bg":"#e8f2f0","side":"#d8e9e5","sideText":"#1b3c34","sideMuted":"#3e6f63","sideHover":"#bedad3","list":"#f3f7f6","card":"#fcfdfd","cardHover":"#ebf4f2","editor":"#f0f5f4","paper":"#fcfdfd","toolbar":"#f3f7f6","input":"#fcfdfd","text":"#1a3730","muted":"#3e6f63","line":"#bedad3","accent":"#1d9a71","accentText":"#000000","accentSoft":"#cff2e6","tagBg":"#d4f2e8","tagText":"#197657","focus":"#169c70","warnBg":"#faedc6","warnText":"#815e0e","dangerBg":"#fbdada","dangerText":"#8b1818","successBg":"#d4f2e0","successText":"#176d3b","shadow":"rgba(35,45,38,.14)"},{"id":"blush","name":"Blush","mode":"light","bg":"#f3e7e9","side":"#ebd6d9","sideText":"#3e181f","sideMuted":"#743943","sideHover":"#ddbbc0","list":"#f8f2f3","card":"#fdfcfc","cardHover":"#f5eaec","editor":"#f6eff0","paper":"#fdfcfc","toolbar":"#f8f2f3","input":"#fdfcfc","text":"#3a181d","muted":"#743943","line":"#ddbbc0","accent":"#9a1d3d","accentText":"#ffffff","accentSoft":"#f2cfd8","tagBg":"#f2d4db","tagText":"#761930","focus":"#a11739","warnBg":"#faedc6","warnText":"#815e0e","dangerBg":"#fbdada","dangerText":"#8b1818","successBg":"#d4f2e0","successText":"#176d3b","shadow":"rgba(35,45,38,.14)"},{"id":"magenta","name":"Magenta","mode":"dark","bg":"#250e1e","side":"#1b0916","sideText":"#f5eff4","sideMuted":"#d1b2c8","sideHover":"#3e1431","list":"#2f1327","card":"#39182f","cardHover":"#481e3c","editor":"#2b1224","paper":"#311629","toolbar":"#36172c","input":"#271121","text":"#f4ebf2","muted":"#d3b1c9","line":"#673257","accent":"#e147a8","accentText":"#000000","accentSoft":"#592245","tagBg":"#532241","tagText":"#f4afda","focus":"#f47bc8","warnBg":"#4f4117","warnText":"#fae6a8","dangerBg":"#4f1717","dangerText":"#fbb1b1","successBg":"#18492c","successText":"#acf6cb","shadow":"rgba(0,0,0,.28)"},{"id":"fucsia","name":"Fúcsia","mode":"light","bg":"#f5e6f1","side":"#edd4e7","sideText":"#3f1835","sideMuted":"#793468","sideHover":"#e1b7d7","list":"#f8f1f7","card":"#fdfcfd","cardHover":"#f6e9f3","editor":"#f7eef4","paper":"#fdfcfd","toolbar":"#f8f1f7","input":"#fdfcfd","text":"#3a1831","muted":"#783667","line":"#e1b7d7","accent":"#9a1d71","accentText":"#ffffff","accentSoft":"#f2cfe6","tagBg":"#f2d4e8","tagText":"#761957","focus":"#a11773","warnBg":"#faedc6","warnText":"#815e0e","dangerBg":"#fbdada","dangerText":"#8b1818","successBg":"#d4f2e0","successText":"#176d3b","shadow":"rgba(35,45,38,.14)"},{"id":"rubi","name":"Rubi","mode":"dark","bg":"#250e11","side":"#1c080b","sideText":"#f5eff0","sideMuted":"#d1b2b7","sideHover":"#3f1218","list":"#2f1317","card":"#39181d","cardHover":"#481e23","editor":"#2b1215","paper":"#31161a","toolbar":"#36171b","input":"#271114","text":"#f4ebec","muted":"#d3b1b5","line":"#673239","accent":"#e14754","accentText":"#000000","accentSoft":"#592226","tagBg":"#532226","tagText":"#f4afb4","focus":"#f47b85","warnBg":"#4f4117","warnText":"#fae6a8","dangerBg":"#4f1717","dangerText":"#fbb1b1","successBg":"#18492c","successText":"#acf6cb","shadow":"rgba(0,0,0,.28)"},{"id":"terracota","name":"Terracota","mode":"light","bg":"#f5eae5","side":"#512715","sideText":"#f8f3f1","sideMuted":"#dcc5bc","sideHover":"#75391f","list":"#f9f3f1","card":"#fdfcfc","cardHover":"#f7ede9","editor":"#f7f0ed","paper":"#fdfcfc","toolbar":"#f9f3f1","input":"#fdfcfc","text":"#3a2218","muted":"#784a36","line":"#e3c3b5","accent":"#9a3b1d","accentText":"#ffffff","accentSoft":"#f2d7cf","tagBg":"#f2dbd4","tagText":"#762f19","focus":"#a13717","warnBg":"#faedc6","warnText":"#815e0e","dangerBg":"#fbdada","dangerText":"#8b1818","successBg":"#d4f2e0","successText":"#176d3b","shadow":"rgba(35,45,38,.14)"},{"id":"caramelo","name":"Caramelo","mode":"light","bg":"#f6eee5","side":"#513515","sideText":"#f8f5f1","sideMuted":"#dccdbc","sideHover":"#754d1f","list":"#f9f5f1","card":"#fdfdfc","cardHover":"#f7f0e8","editor":"#f7f3ed","paper":"#fdfdfc","toolbar":"#f9f5f1","input":"#fdfdfc","text":"#3a2a18","muted":"#785936","line":"#e4ceb4","accent":"#9a581d","accentText":"#ffffff","accentSoft":"#f2dfcf","tagBg":"#f2e2d4","tagText":"#764419","focus":"#a15717","warnBg":"#faedc6","warnText":"#815e0e","dangerBg":"#fbdada","dangerText":"#8b1818","successBg":"#d4f2e0","successText":"#176d3b","shadow":"rgba(35,45,38,.14)"},{"id":"chocolate","name":"Chocolate","mode":"dark","bg":"#24170f","side":"#1b1009","sideText":"#f5f2ef","sideMuted":"#d1bfb2","sideHover":"#3d2514","list":"#2f1e13","card":"#392618","cardHover":"#482f1e","editor":"#2b1c12","paper":"#312116","toolbar":"#362317","input":"#271a11","text":"#f4efeb","muted":"#d3beb1","line":"#674732","accent":"#e18a47","accentText":"#000000","accentSoft":"#593a22","tagBg":"#533722","tagText":"#f4cdaf","focus":"#f4b07b","warnBg":"#4f4117","warnText":"#fae6a8","dangerBg":"#4f1717","dangerText":"#fbb1b1","successBg":"#18492c","successText":"#acf6cb","shadow":"rgba(0,0,0,.28)"},{"id":"creme","name":"Creme","mode":"light","bg":"#f3f1e7","side":"#ebe7d6","sideText":"#3e3718","sideMuted":"#716538","sideHover":"#ddd6bb","list":"#f8f7f2","card":"#fdfdfc","cardHover":"#f5f3ea","editor":"#f6f4ef","paper":"#fdfdfc","toolbar":"#f8f7f2","input":"#fdfdfc","text":"#3a3318","muted":"#746839","line":"#ddd6bb","accent":"#9a751d","accentText":"#000000","accentSoft":"#f2e7cf","tagBg":"#f2e9d4","tagText":"#765a19","focus":"#a17717","warnBg":"#faedc6","warnText":"#815e0e","dangerBg":"#fbdada","dangerText":"#8b1818","successBg":"#d4f2e0","successText":"#176d3b","shadow":"rgba(35,45,38,.14)"},{"id":"marfim","name":"Marfim","mode":"light","bg":"#f0f0ea","side":"#e6e4db","sideText":"#37341f","sideMuted":"#666247","sideHover":"#d5d3c3","list":"#f6f6f4","card":"#fdfdfc","cardHover":"#f2f2ed","editor":"#f4f3f1","paper":"#fdfdfc","toolbar":"#f6f6f4","input":"#fdfdfc","text":"#33311e","muted":"#666247","line":"#d5d3c3","accent":"#1d9a1d","accentText":"#000000","accentSoft":"#cff2cf","tagBg":"#d4f2d4","tagText":"#197619","focus":"#169c16","warnBg":"#faedc6","warnText":"#815e0e","dangerBg":"#fbdada","dangerText":"#8b1818","successBg":"#d4f2e0","successText":"#176d3b","shadow":"rgba(35,45,38,.14)"},{"id":"perola","name":"Pérola","mode":"light","bg":"#eceaf0","side":"#dfdce5","sideText":"#282037","sideMuted":"#524965","sideHover":"#c9c4d4","list":"#f4f4f6","card":"#fcfcfd","cardHover":"#efedf2","editor":"#f2f1f3","paper":"#fcfcfd","toolbar":"#f4f4f6","input":"#fcfcfd","text":"#261f33","muted":"#524965","line":"#c9c4d4","accent":"#321d9a","accentText":"#ffffff","accentSoft":"#d5cff2","tagBg":"#d9d4f2","tagText":"#281976","focus":"#2e17a1","warnBg":"#faedc6","warnText":"#815e0e","dangerBg":"#fbdada","dangerText":"#8b1818","successBg":"#d4f2e0","successText":"#176d3b","shadow":"rgba(35,45,38,.14)"},{"id":"prata","name":"Prata","mode":"light","bg":"#ebecef","side":"#dddfe4","sideText":"#222835","sideMuted":"#4c5361","sideHover":"#c6cad2","list":"#f4f5f6","card":"#fcfcfd","cardHover":"#eeeff2","editor":"#f1f2f3","paper":"#fcfcfd","toolbar":"#f4f5f6","input":"#fcfcfd","text":"#212631","muted":"#4c5361","line":"#c6cad2","accent":"#1d519a","accentText":"#ffffff","accentSoft":"#cfddf2","tagBg":"#d4e0f2","tagText":"#194076","focus":"#1750a1","warnBg":"#faedc6","warnText":"#815e0e","dangerBg":"#fbdada","dangerText":"#8b1818","successBg":"#d4f2e0","successText":"#176d3b","shadow":"rgba(35,45,38,.14)"},{"id":"carvao","name":"Carvão","mode":"dark","bg":"#1a1a1a","side":"#131010","sideText":"#f5efef","sideMuted":"#d1b2b2","sideHover":"#2c2626","list":"#212121","card":"#292929","cardHover":"#333333","editor":"#1f1f1f","paper":"#242424","toolbar":"#262626","input":"#1c1c1c","text":"#f0f0f0","muted":"#c2c2c2","line":"#4c4c4c","accent":"#47e187","accentText":"#000000","accentSoft":"#225939","tagBg":"#225337","tagText":"#aff4cb","focus":"#7bf4ad","warnBg":"#4f4117","warnText":"#fae6a8","dangerBg":"#4f1717","dangerText":"#fbb1b1","successBg":"#18492c","successText":"#acf6cb","shadow":"rgba(0,0,0,.28)"},{"id":"sepia-escuro","name":"Sépia escuro","mode":"dark","bg":"#241c0f","side":"#1a1409","sideText":"#f5f3ef","sideMuted":"#d1c5b2","sideHover":"#3c2d15","list":"#2e2414","card":"#392c18","cardHover":"#47371f","editor":"#2b2112","paper":"#312616","toolbar":"#362917","input":"#271e11","text":"#f4f1eb","muted":"#d3c5b1","line":"#675232","accent":"#e19e47","accentText":"#000000","accentSoft":"#594122","tagBg":"#533e22","tagText":"#f4d6af","focus":"#f4c07b","warnBg":"#4f4117","warnText":"#fae6a8","dangerBg":"#4f1717","dangerText":"#fbb1b1","successBg":"#18492c","successText":"#acf6cb","shadow":"rgba(0,0,0,.28)"},{"id":"pergaminho","name":"Pergaminho","mode":"light","bg":"#f5f0e5","side":"#513d15","sideText":"#f8f6f1","sideMuted":"#dcd1bc","sideHover":"#75581f","list":"#f9f6f1","card":"#fdfdfc","cardHover":"#f6f2e9","editor":"#f7f4ee","paper":"#fdfdfc","toolbar":"#f9f6f1","input":"#fdfdfc","text":"#3a2f18","muted":"#786236","line":"#e2d3b6","accent":"#9a5c1d","accentText":"#ffffff","accentSoft":"#f2e0cf","tagBg":"#f2e3d4","tagText":"#764719","focus":"#a15c17","warnBg":"#faedc6","warnText":"#815e0e","dangerBg":"#fbdada","dangerText":"#8b1818","successBg":"#d4f2e0","successText":"#176d3b","shadow":"rgba(35,45,38,.14)"},{"id":"jornal","name":"Jornal","mode":"light","bg":"#ededed","side":"#3c2a2a","sideText":"#f8f1f1","sideMuted":"#dcbcbc","sideHover":"#573d3d","list":"#f6f4f4","card":"#fdfcfc","cardHover":"#f0f0f0","editor":"#f3f1f1","paper":"#fdfcfc","toolbar":"#f6f4f4","input":"#fdfcfc","text":"#2c2626","muted":"#575757","line":"#cccccc","accent":"#9a1d1d","accentText":"#ffffff","accentSoft":"#f2cfcf","tagBg":"#f2d4d4","tagText":"#761919","focus":"#a11717","warnBg":"#faedc6","warnText":"#815e0e","dangerBg":"#fbdada","dangerText":"#8b1818","successBg":"#d4f2e0","successText":"#176d3b","shadow":"rgba(35,45,38,.14)"},{"id":"neon-noturno","name":"Neon noturno","mode":"dark","bg":"#0e2125","side":"#08181c","sideText":"#eff4f5","sideMuted":"#b2ccd1","sideHover":"#12383f","list":"#132a2f","card":"#183439","cardHover":"#1e4148","editor":"#12272b","paper":"#162d31","toolbar":"#173036","input":"#112427","text":"#ebf3f4","muted":"#b1cdd3","line":"#325e67","accent":"#47e194","accentText":"#000000","accentSoft":"#22593d","tagBg":"#22533b","tagText":"#aff4d1","focus":"#7bf4b8","warnBg":"#4f4117","warnText":"#fae6a8","dangerBg":"#4f1717","dangerText":"#fbb1b1","successBg":"#18492c","successText":"#acf6cb","shadow":"rgba(0,0,0,.28)"}];
+var THEME_BY_ID={};THEMES.forEach(function(t){THEME_BY_ID[t.id]=t;});
+function q(s,r){return (r||document).querySelector(s);}
+function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function settings(){db.settings=db.settings||{};return db.settings;}
+function toastF(msg,ms){try{if(window.__mcToastMsg)window.__mcToastMsg(msg,ms);}catch(e){}}
+function plainOf(html){var d=document.createElement('div');d.innerHTML=String(html||'');return (d.textContent||'').replace(/\u00a0/g,' ');}
+function isSecretNote(n){return !!(n&&n.secret&&n.secret.data);}
+function secretFingerprint(n){try{return window.__mcSecret&&window.__mcSecret.fingerprint?window.__mcSecret.fingerprint(n):'';}catch(e){return '';}}
+var editorDirtyF=false,newEmptyCandidate=null,specialKind=null,restoringPlace=false,userInteracted=false;
+document.addEventListener('pointerdown',function(){userInteracted=true;},true);
+document.addEventListener('keydown',function(){userInteracted=true;},true);
+
+/* ---------- 50 temas ---------- */
+function legacyThemeId(){
+  var s=settings();
+  if(s.themeId&&THEME_BY_ID[s.themeId])return s.themeId;
+  if(s.theme2==='sepia')return 'sepia-papel';
+  if(s.theme2==='contrast')return 'alto-contraste';
+  var old='';try{old=localStorage.getItem('meu-caderno-theme')||'';}catch(e){}
+  if(old==='dark'||document.body.classList.contains('dark'))return 'escuro-verde';
+  return 'claro-quente';
+}
+function themeKind(t){return t.id==='alto-contraste'?'Alto contraste':t.mode==='dark'?'Tema escuro':'Tema claro';}
+function applyTheme(id,opts){
+  opts=opts||{};
+  var t=THEME_BY_ID[id]||THEME_BY_ID[legacyThemeId()]||THEMES[0];
+  var vars={bg:t.bg,side:t.side,'side-text':t.sideText,'side-muted':t.sideMuted,'side-hover':t.sideHover,
+    list:t.list,card:t.card,'card-hover':t.cardHover,editor:t.editor,paper:t.paper,toolbar:t.toolbar,
+    input:t.input,text:t.text,muted:t.muted,line:t.line,accent:t.accent,'accent-text':t.accentText,
+    'accent-soft':t.accentSoft,'tag-bg':t.tagBg,'tag-text':t.tagText,focus:t.focus,
+    'warn-bg':t.warnBg,'warn-text':t.warnText,'danger-bg':t.dangerBg,'danger-text':t.dangerText,
+    'success-bg':t.successBg,'success-text':t.successText,shadow:t.shadow};
+  Object.keys(vars).forEach(function(k){document.body.style.setProperty('--mc-'+k,vars[k]);});
+  document.body.dataset.mcThemeId=t.id;
+  document.body.dataset.mcThemeMode=t.mode;
+  document.body.classList.toggle('dark',t.mode==='dark');
+  document.body.classList.toggle('light',t.mode!=='dark');
+  document.body.classList.toggle('mc-sepia',t.id==='sepia-papel');
+  document.body.classList.toggle('mc-contrast',t.id==='alto-contraste');
+  try{localStorage.setItem('meu-caderno-theme',t.mode==='dark'?'dark':'light');}catch(e){}
+  var btn=q('#theme');
+  if(btn)btn.textContent=t.mode==='dark'?'☀ Tema claro':'☾ Tema escuro';
+  paintColored();
+  if(opts.save){
+    var s=settings();s.themeId=t.id;
+    s.theme2=t.id==='sepia-papel'?'sepia':t.id==='alto-contraste'?'contrast':null;
+    persist();
+  }
+  qa('.mc-theme-card').forEach(function(c){
+    var on=c.getAttribute('data-theme-id')===t.id;
+    c.classList.toggle('active',on);c.setAttribute('aria-pressed',on?'true':'false');
+  });
+  return t;
+}
+function currentTheme(){return THEME_BY_ID[document.body.dataset.mcThemeId]||THEME_BY_ID[legacyThemeId()]||THEMES[0];}
+function themeGridHtml(){
+  var cur=currentTheme().id;
+  return '<p style="line-height:1.55">São <b>50 temas</b>. Toque em um para aplicar na hora. A escolha fica salva e sincroniza com a sua conta.</p>'+
+  '<div class="mc-theme-grid" role="group" aria-label="Temas do caderno">'+THEMES.map(function(t){
+    return '<button type="button" class="mc-theme-card'+(t.id===cur?' active':'')+'" data-theme-id="'+t.id+'" aria-pressed="'+(t.id===cur)+'">'+
+      '<span class="mc-theme-preview" aria-hidden="true" style="background:'+t.list+'">'+
+      '<i class="pv-side" style="background:'+t.side+'"></i>'+
+      '<i class="pv-card" style="background:'+t.accent+'"></i>'+
+      '<i class="pv-card" style="background:'+t.card+';border:1px solid '+t.line+'"></i></span>'+
+      '<span class="mc-theme-name">'+esc(t.name)+'</span>'+
+      '<span class="mc-theme-kind" style="display:block">'+themeKind(t)+'</span></button>';
+  }).join('')+'</div>';
+}
+function bindThemeGrid(root){
+  qa('[data-theme-id]',root||document).forEach(function(card){
+    card.onclick=function(){
+      var t=applyTheme(card.getAttribute('data-theme-id'),{save:true});
+      toastF('Tema "'+t.name+'" aplicado. 🎨');
+    };
+  });
+}
+function openThemePicker(){
+  modal('Temas do caderno',themeGridHtml(),function(){});
+  var ok=q('#ok'),cancel=q('#cancel');
+  if(ok)ok.style.display='none';if(cancel)cancel.textContent='Fechar';
+  bindThemeGrid(q('#mbody'));
+}
+window.__mcThemes={list:THEMES,apply:function(id){return applyTheme(id,{save:true});},current:currentTheme,open:openThemePicker};
+/* Botão da lateral alterna claro/escuro; a grade completa fica nas Preferências. */
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('#theme');
+  if(!b)return;
+  e.preventDefault();e.stopPropagation();
+  applyTheme(currentTheme().mode==='dark'?'claro-quente':'escuro-verde',{save:true});
+},true);
+/* Nota com cor própria clara continua legível em tema escuro. */
+function paintColored(){
+  var paper=q('.paper');
+  if(paper){
+    var bg=paper.style.backgroundColor||paper.style.background||'';
+    paper.classList.toggle('mc-note-colored',!!bg&&bg!=='transparent'&&bg!=='rgba(0, 0, 0, 0)');
+  }
+  qa('#items .item').forEach(function(card){
+    var bg=card.style.backgroundColor||card.style.background||'';
+    card.classList.toggle('mc-card-colored',!!bg&&bg!=='transparent'&&bg!=='rgba(0, 0, 0, 0)'&&!card.classList.contains('active'));
+  });
+}
+/* Preferências novas: grade de temas + o que já existia. */
+function cleanTrashF(){
+  var s=settings();if(!s.trashAutoClean)return 0;
+  var limit=Date.now()-30*86400000;
+  db.notes.forEach(function(n){if(n.deleted&&!n.deletedAt)n.deletedAt=new Date().toISOString();});
+  var gone=db.notes.filter(function(n){return n.deleted&&new Date(n.deletedAt).getTime()<limit;});
+  if(gone.length){
+    db.syncDeletedNotes=Array.from(new Set([].concat(db.syncDeletedNotes||[],gone.map(function(n){return n.id;}))));
+    db.notes=db.notes.filter(function(n){return gone.indexOf(n)<0;});
+    persist();render();
+  }
+  return gone.length;
+}
+function openPrefsF(){
+  var s=settings();
+  modal('Preferências',
+    '<h4 style="margin:4px 0">Tema</h4>'+themeGridHtml()+
+    '<label style="display:block;margin:10px 0"><input type="checkbox" id="mcPrefSimple"'+(s.simpleMode?' checked':'')+'> Modo Simples (esconde o excesso de botões)</label>'+
+    '<label style="display:block;margin:10px 0"><input type="checkbox" id="mcPrefSpell"'+(s.spellcheck!==false?' checked':'')+'> Verificação ortográfica</label>'+
+    '<label style="display:block;margin:10px 0"><input type="checkbox" id="mcPrefTrash"'+(s.trashAutoClean?' checked':'')+'> Lixeira limpa sozinha após 30 dias</label>'+
+    '<p style="font-size:12px;color:var(--mc-muted)">A limpeza da lixeira conta a partir de quando a nota foi para a lixeira; nota antiga sem data começa a contar de hoje.</p>',
+    function(){
+      var st=settings();
+      st.simpleMode=q('#mcPrefSimple').checked;
+      st.spellcheck=q('#mcPrefSpell').checked;
+      st.trashAutoClean=q('#mcPrefTrash').checked;
+      persist();applyPreferences();
+      var removed=0;try{removed=cleanTrashF();}catch(e){}
+      toastF('Preferências salvas.'+(removed?' Lixeira: '+removed+' nota(s) antiga(s) apagada(s).':''));
+    });
+  bindThemeGrid(q('#mbody'));
+}
+window.__mcPrefs=openPrefsF;
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('#mcPrefsBtn');
+  if(!b)return;
+  e.preventDefault();e.stopPropagation();openPrefsF();
+},true);
+function applyPreferences(){
+  var s=settings();
+  applyTheme(legacyThemeId());
+  document.body.classList.toggle('mc-simple',!!s.simpleMode);
+  document.documentElement.style.setProperty('--mc-font-scale',s.fontScale||1);
+  document.body.classList.toggle('mc-reading-col',!!s.readingColumn);
+  var c=q('#content'),t=q('#title');
+  if(c){c.spellcheck=s.spellcheck!==false;c.lang='pt-BR';}
+  if(t){t.spellcheck=s.spellcheck!==false;t.lang='pt-BR';}
+  var items=q('#items');
+  if(items){items.classList.toggle('mc-grid',s.listMode==='grid');items.classList.toggle('mc-compact',s.listMode==='compact');}
+  paintColored();
+}
+window.__mcApplyPreferences=applyPreferences;
+
+/* ---------- Preferências: fonte única, carimbo por item ---------- */
+var lastSettingsSnapshot=null,lastDbRef=null;
+function settingsSnapshot(){try{return JSON.parse(JSON.stringify(settings()));}catch(e){return {};}}
+function stampChangedSettings(fromSync){
+  db.settingsStamps=db.settingsStamps&&typeof db.settingsStamps==='object'?db.settingsStamps:{};
+  var now=Date.now(),cur=settings();
+  if(lastDbRef!==db){
+    /* Banco trocado por restauração: a escolha restaurada é a decisão atual
+       e não volta atrás na sincronização seguinte. Na sincronização, quem
+       manda é o carimbo de cada preferência. */
+    if(!fromSync)Object.keys(cur).forEach(function(k){db.settingsStamps[k]=now;});
+    lastDbRef=db;lastSettingsSnapshot=settingsSnapshot();return;
+  }
+  if(!lastSettingsSnapshot){lastSettingsSnapshot=settingsSnapshot();return;}
+  var keys={};
+  Object.keys(lastSettingsSnapshot).forEach(function(k){keys[k]=1;});
+  Object.keys(cur).forEach(function(k){keys[k]=1;});
+  Object.keys(keys).forEach(function(k){
+    if(JSON.stringify(lastSettingsSnapshot[k])!==JSON.stringify(cur[k]))db.settingsStamps[k]=now;
+  });
+  lastSettingsSnapshot=settingsSnapshot();
+}
+var origPersistF=persist;
+persist=function(fromSync){
+  try{stampChangedSettings(!!fromSync);}catch(e){}
+  var r=origPersistF.apply(this,arguments);
+  try{lastDbRef=db;lastSettingsSnapshot=settingsSnapshot();}catch(e){}
+  return r;
+};
+var origMergeF=mcMergeSnapshot;
+mcMergeSnapshot=function(localData,cloudData){
+  var localSettings=(localData&&localData.settings)||{};
+  var remoteSettings=(cloudData&&cloudData.settings)||{};
+  var localStamps=(localData&&localData.settingsStamps)||{};
+  var remoteStamps=(cloudData&&cloudData.settingsStamps)||{};
+  var merged=origMergeF.apply(this,arguments);
+  merged.settings=merged.settings||{};
+  merged.settingsStamps={};
+  var keys={};
+  [localSettings,remoteSettings,localStamps,remoteStamps].forEach(function(o){
+    Object.keys(o||{}).forEach(function(k){keys[k]=1;});
+  });
+  Object.keys(keys).forEach(function(k){
+    var lt=Number(localStamps[k])||0,rt=Number(remoteStamps[k])||0;
+    merged.settingsStamps[k]=Math.max(lt,rt);
+    if(rt>lt){
+      if(Object.prototype.hasOwnProperty.call(remoteSettings,k))merged.settings[k]=remoteSettings[k];
+      else delete merged.settings[k];
+    }else if(lt>rt){
+      if(Object.prototype.hasOwnProperty.call(localSettings,k))merged.settings[k]=localSettings[k];
+      else delete merged.settings[k];
+    }else if(!Object.prototype.hasOwnProperty.call(merged.settings,k)&&Object.prototype.hasOwnProperty.call(remoteSettings,k)){
+      merged.settings[k]=remoteSettings[k];
+    }
+  });
+  setTimeout(function(){try{applyPreferences();}catch(e){}},0);
+  return merged;
+};
+
+/* ---------- Projetos, Calendário e Estatísticas fora do editor ---------- */
+var origRenderProjects=renderProjects,origRenderCalendar=renderCalendar,origRenderStats=renderStats;
+var SPECIAL={projects:{fn:origRenderProjects,title:'Projetos'},calendar:{fn:origRenderCalendar,title:'Calendário'},stats:{fn:origRenderStats,title:'Estatísticas'}};
+function ensureSpecialView(){
+  var el=q('#mcSpecialView');
+  if(el)return el;
+  el=document.createElement('main');el.id='mcSpecialView';el.setAttribute('aria-live','polite');
+  var app=q('#app'),editor=q('.editor');
+  if(app&&editor&&editor.parentNode===app)app.insertBefore(el,editor.nextSibling);
+  else if(app)app.appendChild(el);
+  return el;
+}
+function hideSpecial(){
+  specialKind=null;
+  var el=q('#mcSpecialView');if(el){el.classList.remove('open');el.innerHTML='';}
+  var app=q('#app');if(app)app.classList.remove('mc-special-open');
+}
+function showSpecial(kind){
+  var spec=SPECIAL[kind];if(!spec)return;
+  if(window.__mcFlushEditor)window.__mcFlushEditor();
+  var titleEl=q('#title'),contentEl=q('#content');
+  var savedTitle=titleEl?titleEl.value:'',savedHtml=contentEl?contentEl.innerHTML:'';
+  spec.fn();
+  var el=ensureSpecialView();
+  el.innerHTML='';
+  if(contentEl){
+    while(contentEl.firstChild)el.appendChild(contentEl.firstChild);
+    contentEl.innerHTML=savedHtml;
+  }
+  if(titleEl)titleEl.value=savedTitle;
+  specialKind=kind;
+  el.classList.add('open');
+  var app=q('#app');if(app)app.classList.add('mc-special-open');
+  var heading=q('#heading'),count=q('#count');
+  if(heading)heading.textContent=spec.title;
+  if(count)count.textContent=kind==='projects'?(db.projects||[]).length+' projeto(s)':kind==='calendar'?'Prazos das tarefas':'Seu painel';
+  paintColored();
+}
+renderProjects=function(){showSpecial('projects');};
+renderCalendar=function(){showSpecial('calendar');};
+renderStats=function(){showSpecial('stats');};
+/* Salvar nunca grava tela especial por cima da nota. */
+var origSaveF=save;
+save=function(){
+  if(specialKind)return;
+  var contentEl=q('#content');
+  if(contentEl&&contentEl.querySelector('.view-head'))return;
+  var r=origSaveF.apply(this,arguments);
+  editorDirtyF=false;
+  return r;
+};
+['title','content'].forEach(function(idEl){
+  var el=q('#'+idEl);
+  if(el)el.addEventListener('input',function(){editorDirtyF=true;},true);
+});
+/* Nota nova deixada vazia some sozinha, sem ir para a lixeira. */
+function cleanupEmptyNew(nextId){
+  if(!newEmptyCandidate||newEmptyCandidate===nextId)return;
+  if(newEmptyCandidate===id&&window.__mcFlushEditor)window.__mcFlushEditor();
+  var n=(db.notes||[]).find(function(x){return x.id===newEmptyCandidate;});
+  newEmptyCandidate=null;
+  if(!n||isSecretNote(n))return;
+  var empty=!String(n.title||'').trim()&&!plainOf(n.html).trim()&&!n.image&&!(n.tags||[]).length&&!n.pinned&&!n.favorite;
+  if(!empty)return;
+  db.notes=db.notes.filter(function(x){return x.id!==n.id;});
+  db.syncDeletedNotes=Array.isArray(db.syncDeletedNotes)?db.syncDeletedNotes:[];
+  if(db.syncDeletedNotes.indexOf(n.id)<0)db.syncDeletedNotes.push(n.id);
+  persist();
+}
+function firstLineTitles(){
+  qa('#items .item').forEach(function(card){
+    var h=card.querySelector('h3');
+    if(!h||h.textContent.trim()!=='Sem título')return;
+    var n=(db.notes||[]).find(function(x){return x.id===card.getAttribute('data-id');});
+    if(!n||isSecretNote(n))return;
+    var line=plainOf(n.html).split(/\r?\n/).map(function(s){return s.trim();}).filter(Boolean)[0]||'';
+    if(line)h.textContent=line.slice(0,90);
+  });
+}
+function postRender(){
+  firstLineTitles();paintColored();enhancePasswordFields(q('#content'));rememberPlaceSoon();
+}
+var origRenderF2=render;
+render=function(){
+  if(SPECIAL[view]){showSpecial(view);postRender();return;}
+  hideSpecial();
+  var r=origRenderF2.apply(this,arguments);
+  postRender();
+  return r;
+};
+var origOpenF=open;
+open=function(key){
+  if(key!==id){cleanupEmptyNew(key);}
+  if(SPECIAL[view]){view='all';qa('[data-view]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-view')==='all');});}
+  hideSpecial();
+  var r=origOpenF.apply(this,arguments);
+  editorDirtyF=false;
+  postRender();
+  return r;
+};
+var origCreateF=create;
+create=function(){
+  cleanupEmptyNew(null);
+  if(SPECIAL[view]){view='all';qa('[data-view]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-view')==='all');});}
+  hideSpecial();
+  var r=origCreateF.apply(this,arguments);
+  newEmptyCandidate=id||null;editorDirtyF=false;
+  postRender();
+  return r;
+};
+document.addEventListener('click',function(e){
+  var nav=e.target.closest&&e.target.closest('[data-view]');
+  if(nav&&!SPECIAL[nav.getAttribute('data-view')])cleanupEmptyNew(null);
+},true);
+
+/* ---------- Reabrir onde parou ---------- */
+var PLACE_KEY='meu-caderno-ultimo-lugar-v1',placeTimer=null;
+function rememberPlace(){
+  if(restoringPlace)return;
+  try{
+    var items=q('#items'),content=q('#content');
+    localStorage.setItem(PLACE_KEY,JSON.stringify({
+      noteId:id||null,view:view||'all',bookFilter:bookFilter||null,tagFilter:tagFilter||null,
+      listScroll:items?items.scrollTop:0,contentScroll:content?content.scrollTop:0,at:Date.now()
+    }));
+  }catch(e){}
+}
+function rememberPlaceSoon(){clearTimeout(placeTimer);placeTimer=setTimeout(rememberPlace,350);}
+document.addEventListener('scroll',function(e){
+  if(e.target&&(e.target.id==='items'||e.target.id==='content'))rememberPlaceSoon();
+},true);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')rememberPlace();});
+window.addEventListener('pagehide',rememberPlace);
+function restorePlace(){
+  if(userInteracted)return;
+  var params=new URLSearchParams(location.search);
+  if(params.has('title')||params.has('text')||params.has('url')||location.hash)return;
+  var place=null;
+  try{place=JSON.parse(localStorage.getItem(PLACE_KEY)||'null');}catch(e){}
+  if(!place)return;
+  restoringPlace=true;
+  try{
+    if(place.view&&place.view!=='shared')view=place.view;
+    bookFilter=place.bookFilter||null;tagFilter=place.tagFilter||null;
+    qa('[data-view]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-view')===view);});
+    render();
+    var note=place.noteId&&(db.notes||[]).find(function(n){return n.id===place.noteId&&!n.deleted;});
+    if(note&&!SPECIAL[view])open(note.id);
+    setTimeout(function(){
+      var items=q('#items'),content=q('#content');
+      if(items&&place.listScroll)items.scrollTop=place.listScroll;
+      if(content&&place.contentScroll)content.scrollTop=place.contentScroll;
+      restoringPlace=false;
+    },120);
+  }catch(e){restoringPlace=false;}
+}
+
+/* ---------- Sincronizar atualiza o editor aberto ---------- */
+var origRunSyncF=mcRunSync,lastRecoveredRemote=null;
+function watchRecoveredRemote(){
+  var cloud=window.MeuCadernoCloud;
+  if(!cloud||cloud.__mcRecoveredWatched||typeof cloud.readSnapshot!=='function')return;
+  cloud.__mcRecoveredWatched=true;
+  var origRead=cloud.readSnapshot;
+  cloud.readSnapshot=async function(){
+    var remote=await origRead.apply(this,arguments);
+    lastRecoveredRemote=(remote&&remote.recovered)?remote:null;
+    return remote;
+  };
+}
+mcRunSync=async function(){
+  watchRecoveredRemote();
+  var before=current()?JSON.parse(JSON.stringify(current())):null;
+  var beforeId=before?before.id:null;
+  var titleEl=q('#title'),contentEl=q('#content');
+  var typedTitle=titleEl?titleEl.value:'',typedHtml=contentEl?contentEl.innerHTML:'';
+  var wasDirty=editorDirtyF||(!!before&&!isSecretNote(before)&&(typedTitle!==(before.title||'')||typedHtml!==(before.html||'')));
+  var beforeSecretFp=before?secretFingerprint(before):'';
+  var wasUnlocked=!!(before&&isSecretNote(before)&&window.__mcSecret&&window.__mcSecret.isUnlocked&&window.__mcSecret.isUnlocked(before.id));
+  if(window.__mcFlushEditor)window.__mcFlushEditor();
+  var result=await origRunSyncF.apply(this,arguments);
+  if(lastRecoveredRemote&&result&&result.unchanged&&window.MeuCadernoCloud&&window.MeuCadernoCloud.saveSnapshot){
+    /* A cópia atual estava quebrada e voltamos de uma anterior: republica
+       para reparar a nuvem, mesmo sem mudança de conteúdo. */
+    var repaired=await window.MeuCadernoCloud.saveSnapshot(db,lastRecoveredRemote.generation);
+    result=repaired;lastRecoveredRemote=null;
+    toastF('A cópia da nuvem estava incompleta e foi reparada com a cópia anterior guardada. ✓',11000);
+  }
+  applyPreferences();
+  if(SPECIAL[view]){showSpecial(view);return result;}
+  if(!beforeId)return result;
+  var after=(db.notes||[]).find(function(n){return n.id===beforeId;});
+  if(!after||after.deleted){
+    toastF('A nota aberta foi apagada em outro aparelho. Ela saiu daqui também.',9000);
+    render();return result;
+  }
+  var afterSecretFp=secretFingerprint(after);
+  if(isSecretNote(after)&&beforeSecretFp&&afterSecretFp&&afterSecretFp!==beforeSecretFp){
+    if(window.__mcSecret&&window.__mcSecret.lockNote)window.__mcSecret.lockNote(after.id);
+    open(after.id);
+    toastF('A senha ou o conteúdo desta nota mudou em outro aparelho. Digite a senha atual para abrir; nada foi gravado por cima.',12000);
+    return result;
+  }
+  var remoteChanged=!!before&&((after.title||'')!==(before.title||'')||(after.html||'')!==(before.html||''));
+  if(remoteChanged&&!wasDirty&&id===beforeId){
+    open(beforeId);
+    toastF('Esta nota foi atualizada em outro aparelho e já está aqui. ✓');
+  }else if(remoteChanged&&wasDirty&&id===beforeId&&((after.title||'')!==typedTitle||(after.html||'')!==typedHtml)){
+    /* O que ele está digitando fica na tela. A outra versão fica guardada
+       como cópia em conflito, se a mesclagem ainda não tiver criado. */
+    if(titleEl)titleEl.value=typedTitle;
+    if(contentEl)contentEl.innerHTML=typedHtml;
+    editorDirtyF=true;
+    var hasCopy=(db.notes||[]).some(function(n){
+      return n.id!==after.id&&/cópia em conflito/i.test(n.title||'')&&(n.html||'')===(after.html||'');
+    });
+    if(!hasCopy&&(after.html||'')!==typedHtml){
+      var copy=JSON.parse(JSON.stringify(after));
+      copy.id=(typeof uid==='function')?uid():'conflito-'+Date.now();
+      copy.title=((after.title||'Sem título')+' (cópia em conflito)').slice(0,140);
+      copy.updated=new Date().toISOString();copy.pinned=false;
+      db.notes.unshift(copy);persist(true);
+    }
+    render();
+    toastF('⚠️ Esta nota também mudou em outro aparelho. Seu texto continua na tela e a outra versão ficou guardada como "cópia em conflito".',14000);
+  }
+  postRender();
+  return result;
+};
+
+/* ---------- Diálogo: Esc cancela, foco na opção segura ---------- */
+var origModalF=modal,lastFocusF=null;
+modal=function(title,body,fn){
+  lastFocusF=document.activeElement;
+  var r=origModalF.apply(this,arguments);
+  var guarded=modalFn;
+  modalFn=function(){modalFn=null;if(guarded)guarded();};
+  setTimeout(function(){
+    var box=q('#modal');if(!box||box.style.display==='none')return;
+    var field=q('#mbody input:not([type="checkbox"]):not([type="radio"]),#mbody select,#mbody textarea');
+    var cancel=q('#cancel'),ok=q('#ok');
+    var safe=(cancel&&cancel.offsetParent!==null&&/cancelar|não|voltar/i.test(cancel.textContent))?cancel:null;
+    if(field)field.focus();
+    else if(safe)safe.focus();
+    else if(ok&&ok.offsetParent!==null)ok.focus();
+  },60);
+  return r;
+};
+(function watchModalClose(){
+  var box=q('#modal');if(!box||!window.MutationObserver)return;
+  new MutationObserver(function(){
+    if(box.style.display==='none'){
+      modalFn=null;
+      var ok=q('#ok'),cancel=q('#cancel');
+      if(ok){ok.style.display='';ok.textContent='Confirmar';}
+      if(cancel)cancel.textContent='Cancelar';
+      if(lastFocusF&&lastFocusF.focus&&document.contains(lastFocusF))lastFocusF.focus();
+      lastFocusF=null;
+    }
+  }).observe(box,{attributes:true,attributeFilter:['style']});
+})();
+
+/* ---------- Backup/compartilhar com os últimos caracteres ---------- */
+var bypassFlushClick=new WeakSet();
+document.addEventListener('click',function(e){
+  var el=e.target.closest&&e.target.closest('#backup,#share,#exportNote,#exportSelected,#exportEverything,#mcBackupFull,#mcSaveBannerBackup');
+  if(!el||bypassFlushClick.has(el))return;
+  if(window.__mcFlushEditor)window.__mcFlushEditor();
+  var n=current();
+  var needsSecretFlush=!!(n&&isSecretNote(n)&&window.__mcSecret&&window.__mcSecret.flushAll);
+  if(!needsSecretFlush)return;
+  e.preventDefault();e.stopPropagation();
+  Promise.resolve(window.__mcSecret.flushAll()).catch(function(){}).then(function(){
+    bypassFlushClick.add(el);
+    el.click();
+    setTimeout(function(){bypassFlushClick.delete(el);},0);
+  });
+},true);
+if(typeof downloadBackup==='function'){
+  var origDownloadBackup=downloadBackup;
+  downloadBackup=async function(){
+    if(window.__mcFlushEditor)window.__mcFlushEditor();
+    if(window.__mcSecret&&window.__mcSecret.flushAll){
+      try{await window.__mcSecret.flushAll();}catch(e){}
+    }
+    return origDownloadBackup.apply(this,arguments);
+  };
+}
+if(typeof makeBackup==='function'){
+  var origMakeBackup=makeBackup;
+  makeBackup=function(){
+    if(window.__mcFlushEditor)window.__mcFlushEditor();
+    return origMakeBackup.apply(this,arguments);
+  };
+}
+
+/* ---------- Tela de bloqueio prende o teclado; voz para ao bloquear ---------- */
+function stopSpeech(){
+  try{if('speechSynthesis' in window)speechSynthesis.cancel();}catch(e){}
+  qa('button').forEach(function(b){if(/Pausar leitura/.test(b.textContent))b.textContent='🔊 Ouvir nota';});
+}
+window.addEventListener('mc-locking',stopSpeech);
+document.addEventListener('click',function(e){
+  if(e.target.closest&&e.target.closest('#mcLockNowBtn'))stopSpeech();
+},true);
+function visibleLock(){
+  var lock=q('#mcLock');
+  if(lock&&!lock.hidden)return lock;
+  var idle=q('#mcIdleLock');
+  if(idle&&idle.style.display&&idle.style.display!=='none')return idle;
+  return null;
+}
+document.addEventListener('keydown',function(e){
+  var lock=visibleLock();if(!lock)return;
+  if(e.key==='Tab'){
+    var focusables=qa('button:not([disabled]),input:not([disabled]),a[href]',lock)
+      .filter(function(el){return !el.hidden&&el.offsetParent!==null;});
+    if(!focusables.length)return;
+    var first=focusables[0],last=focusables[focusables.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    else if(!lock.contains(document.activeElement)){e.preventDefault();first.focus();}
+    return;
+  }
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();return;}
+  if((e.ctrlKey||e.metaKey)&&!/^(a|c|v|x)$/i.test(e.key)){
+    e.preventDefault();e.stopPropagation();
+  }
+},true);
+document.addEventListener('focusin',function(e){
+  var lock=visibleLock();if(!lock)return;
+  if(!lock.contains(e.target)){
+    var first=q('input:not([disabled]),button:not([disabled])',lock);
+    if(first)first.focus();
+  }
+},true);
+
+/* ---------- Foto amplia, link abre ---------- */
+function ensureLightbox(){
+  var box=q('#mcImageLightbox');
+  if(box)return box;
+  box=document.createElement('div');box.id='mcImageLightbox';box.setAttribute('role','dialog');box.setAttribute('aria-label','Foto ampliada');
+  box.innerHTML='<button type="button">Fechar</button><img alt="Foto da nota ampliada">';
+  document.body.appendChild(box);
+  box.addEventListener('click',function(){box.classList.remove('open');});
+  return box;
+}
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){var box=q('#mcImageLightbox');if(box)box.classList.remove('open');}
+});
+document.addEventListener('click',function(e){
+  var content=q('#content');
+  if(!content||!content.contains(e.target))return;
+  var img=e.target.closest&&e.target.closest('img');
+  if(img&&img.src&&!e.target.closest('.pdf-card,.attachment-card')){
+    e.preventDefault();
+    var box=ensureLightbox();
+    q('img',box).src=img.src;
+    box.classList.add('open');
+    q('button',box).focus();
+    return;
+  }
+  var a=e.target.closest&&e.target.closest('a[href]');
+  if(a&&!e.altKey){
+    var href=a.getAttribute('href')||'';
+    if(/^(https?:|mailto:|tel:)/i.test(href)){
+      e.preventDefault();
+      window.open(href,'_blank','noopener,noreferrer');
+    }
+  }
+},true);
+
+/* ---------- Campo de senha dentro da nota ---------- */
+function strongPassword(){
+  var sets=['ABCDEFGHJKLMNPQRSTUVWXYZ','abcdefghijkmnpqrstuvwxyz','23456789','!@#$%&*+-_='];
+  var all=sets.join(''),out=[];
+  function pick(s){var a=new Uint32Array(1);crypto.getRandomValues(a);return s[a[0]%s.length];}
+  sets.forEach(function(s){out.push(pick(s));});
+  while(out.length<20)out.push(pick(all));
+  for(var i=out.length-1;i>0;i--){var a=new Uint32Array(1);crypto.getRandomValues(a);var j=a[0]%(i+1);var tmp=out[i];out[i]=out[j];out[j]=tmp;}
+  return out.join('');
+}
+function passwordFieldHtml(value){
+  return '<span class="mc-password-field" contenteditable="false" data-mc-password-field="1">'+
+    '<input type="password" data-mc-password-input="1" autocomplete="off" spellcheck="false" aria-label="Senha guardada nesta nota" placeholder="Senha" value="'+esc(value||'')+'">'+
+    '<button type="button" data-mc-password-toggle="1">Mostrar</button>'+
+    '<button type="button" data-mc-password-copy="1">Copiar</button>'+
+    '<button type="button" data-mc-password-generate="1">Gerar forte</button></span>';
+}
+function enhancePasswordFields(root){
+  if(!root)return;
+  qa('[data-mc-password-field]',root).forEach(function(field){
+    field.setAttribute('contenteditable','false');
+    var input=q('[data-mc-password-input]',field);
+    if(input&&input.getAttribute('value')!==null&&input.value!==input.getAttribute('value')){
+      /* valor guardado no HTML volta para o campo ao reabrir */
+      if(!input.value)input.value=input.getAttribute('value')||'';
+    }
+  });
+}
+var passwordSaveTimer=null;
+function queuePasswordSave(){
+  editorDirtyF=true;
+  clearTimeout(passwordSaveTimer);
+  passwordSaveTimer=setTimeout(function(){try{save();}catch(e){}},350);
+}
+document.addEventListener('input',function(e){
+  var input=e.target.closest&&e.target.closest('[data-mc-password-input]');
+  if(!input)return;
+  input.setAttribute('value',input.value);
+  queuePasswordSave();
+},true);
+document.addEventListener('click',function(e){
+  var field=e.target.closest&&e.target.closest('[data-mc-password-field]');
+  if(!field)return;
+  var input=q('[data-mc-password-input]',field);if(!input)return;
+  if(e.target.closest('[data-mc-password-toggle]')){
+    e.preventDefault();
+    var show=input.type==='password';
+    input.type=show?'text':'password';
+    e.target.closest('[data-mc-password-toggle]').textContent=show?'Ocultar':'Mostrar';
+    input.focus();
+  }else if(e.target.closest('[data-mc-password-copy]')){
+    e.preventDefault();
+    var done=function(){toastF('Senha copiada. 📋');};
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(input.value).then(done,function(){
+        input.type='text';input.select();document.execCommand('copy');input.type='password';done();
+      });
+    }else{
+      input.type='text';input.select();document.execCommand('copy');input.type='password';done();
+    }
+  }else if(e.target.closest('[data-mc-password-generate]')){
+    e.preventDefault();
+    input.value=strongPassword();
+    input.setAttribute('value',input.value);
+    input.type='text';
+    var toggle=q('[data-mc-password-toggle]',field);if(toggle)toggle.textContent='Ocultar';
+    queuePasswordSave();
+    toastF('Senha forte gerada e guardada nesta nota. 🔐');
+  }
+},true);
+function insertPasswordField(){
+  var content=q('#content');
+  if(!content||specialKind){toastF('Abra uma nota primeiro.');return;}
+  content.focus();
+  var sel=window.getSelection();
+  if(!sel||!sel.rangeCount||!content.contains(sel.anchorNode)){
+    var range=document.createRange();
+    range.selectNodeContents(content);range.collapse(false);
+    sel.removeAllRanges();sel.addRange(range);
+  }
+  document.execCommand('insertHTML',false,passwordFieldHtml('')+'<p><br></p>');
+  enhancePasswordFields(content);
+  var fields=qa('[data-mc-password-input]',content);
+  var last=fields[fields.length-1];
+  if(last)last.focus();
+  editorDirtyF=true;
+  queuePasswordSave();
+}
+(function addPasswordButton(){
+  var toolbar=q('.toolbar');
+  if(!toolbar||q('#mcPasswordFieldBtn'))return;
+  var b=document.createElement('button');
+  b.type='button';b.id='mcPasswordFieldBtn';b.textContent='🔐 Campo de senha';
+  b.title='Inserir campo de senha com mostrar, copiar e gerar senha forte';
+  b.onclick=insertPasswordField;
+  toolbar.appendChild(b);
+})();
+
+/* ---------- Modelo sem escrever HTML ---------- */
+function templateHtmlToText(html){
+  var doc=new DOMParser().parseFromString(String(html||''),'text/html');
+  var lines=[];
+  function walk(node){
+    Array.prototype.slice.call(node.childNodes).forEach(function(child){
+      if(child.nodeType===3){
+        var t=child.textContent.trim();
+        if(t)lines.push(t);
+        return;
+      }
+      if(child.nodeType!==1)return;
+      var tag=child.tagName.toLowerCase();
+      if(tag==='br'){lines.push('');return;}
+      if(tag==='h1'||tag==='h2'||tag==='h3'){
+        lines.push((tag==='h1'?'# ':tag==='h2'?'## ':'### ')+child.textContent.trim());return;
+      }
+      if(tag==='li'){
+        var box=child.querySelector('input[type="checkbox"]');
+        var text=child.textContent.trim();
+        lines.push(box?((box.checked||box.hasAttribute('checked'))?'[x] ':'[] ')+text:'- '+text);
+        return;
+      }
+      if(tag==='p'||tag==='div'||tag==='blockquote'||tag==='ul'||tag==='ol'){
+        var before=lines.length;
+        walk(child);
+        if((tag==='p'||tag==='div')&&lines.length===before)lines.push('');
+        return;
+      }
+      var txt=child.textContent.trim();
+      if(txt)lines.push(txt);
+    });
+  }
+  walk(doc.body);
+  return lines.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+function templateTextToHtml(text){
+  var lines=String(text||'').split(/\r?\n/),out=[],list=null;
+  function closeList(){if(list){out.push('</'+list+'>');list=null;}}
+  lines.forEach(function(line){
+    var t=line.trim();
+    if(!t){closeList();out.push('<p></p>');return;}
+    var m;
+    if(m=t.match(/^###\s+(.*)$/)){closeList();out.push('<h3>'+esc(m[1])+'</h3>');return;}
+    if(m=t.match(/^##\s+(.*)$/)){closeList();out.push('<h2>'+esc(m[1])+'</h2>');return;}
+    if(m=t.match(/^#\s+(.*)$/)){closeList();out.push('<h1>'+esc(m[1])+'</h1>');return;}
+    if(m=t.match(/^\[(x|X| )\]\s*(.*)$/)||(m=t.match(/^\[\]\s*(.*)$/))){
+      var checked=m.length===3&&/x/i.test(m[1]);
+      var label=m.length===3?m[2]:m[1];
+      closeList();
+      out.push('<p><input type="checkbox"'+(checked?' checked':'')+'> '+esc(label)+'</p>');
+      return;
+    }
+    if(m=t.match(/^[-*]\s+(.*)$/)){
+      if(list!=='ul'){closeList();out.push('<ul>');list='ul';}
+      out.push('<li>'+esc(m[1])+'</li>');return;
+    }
+    if(m=t.match(/^\d+[.)]\s+(.*)$/)){
+      if(list!=='ol'){closeList();out.push('<ol>');list='ol';}
+      out.push('<li>'+esc(m[1])+'</li>');return;
+    }
+    closeList();
+    out.push('<p>'+esc(t)+'</p>');
+  });
+  closeList();
+  return out.join('')||'<p></p>';
+}
+window.__mcTemplateText={toText:templateHtmlToText,toHtml:templateTextToHtml};
+editTemplate=function(index){
+  var old=index===null?{name:'',category:'Geral',title:'',html:'<h2>Novo tópico</h2><p></p>'}:db.templates[index];
+  if(!old)return;
+  var complex=/<(table|img|iframe|video|audio)\b/i.test(old.html||'');
+  modal(index===null?'Criar modelo':'Editar modelo',
+    '<div class="template-form"><label>Nome do modelo</label><input id="tplName" maxlength="60" value="'+esc(old.name||'')+'" placeholder="Ex.: Registro de leitura">'+
+    '<label>Categoria</label><input id="tplCategory" maxlength="35" value="'+esc(old.category||'Geral')+'">'+
+    '<label>Título inicial da nota</label><input id="tplTitle" maxlength="100" value="'+esc(old.title||'')+'">'+
+    '<label>Conteúdo inicial (texto simples)</label><textarea id="tplText" rows="10">'+esc(templateHtmlToText(old.html||''))+'</textarea>'+
+    '<small style="color:var(--mc-muted);line-height:1.6">Escreva normal, sem código. Se quiser: <b># título</b>, <b>## subtítulo</b>, <b>- item de lista</b>, <b>[] tarefa</b>. Também aceita {{data}} e {{hora}}.'+
+    (complex?'<br>Este modelo tinha tabela/foto/vídeo; ao salvar neste editor simples, só o texto fica.':'')+'</small></div>',
+    function(){
+      var name=q('#tplName').value.trim();
+      if(!name){alert('Informe um nome para o modelo.');return;}
+      var data={name:name,category:q('#tplCategory').value.trim()||'Geral',
+        title:q('#tplTitle').value.trim(),html:templateTextToHtml(q('#tplText').value)};
+      if(index===null)db.templates.push(Object.assign({id:(typeof uid==='function')?uid():'tpl-'+Date.now()},data));
+      else db.templates[index]=Object.assign({},db.templates[index],data);
+      persist();toastF('Modelo salvo. ✓');
+    });
+};
+
+/* ---------- PIN trocado revoga o antigo e a digital antiga ---------- */
+function lockState(){return window.__mcLockApi?window.__mcLockApi.getState():{};}
+function saveLockState(){if(window.__mcLockApi)window.__mcLockApi.saveState();}
+function ownerEmailF(){
+  var st=lockState();
+  try{return st.email||localStorage.getItem('meu-caderno-conta-dona-v1')||'';}catch(e){return st.email||'';}
+}
+function cloudUserF(){var c=window.MeuCadernoCloud;return c&&c.state?c.state.user:null;}
+function isOwnerCloud(){
+  var user=cloudUserF(),owner=ownerEmailF();
+  return !!(user&&user.email&&(!owner||user.email===owner));
+}
+function guardCloudMethods(){
+  var c=window.MeuCadernoCloud;
+  if(!c||c.__mcOwnerGuarded)return;
+  c.__mcOwnerGuarded=true;
+  ['setUnlockPin','setUnlockPinVerifier','registerDevice','listDevices','setDeviceBio'].forEach(function(name){
+    if(typeof c[name]!=='function')return;
+    var orig=c[name];
+    c[name]=async function(){
+      var user=cloudUserF(),owner=ownerEmailF();
+      if(user&&user.email&&owner&&user.email!==owner){
+        throw new Error('Conta Google diferente da conta dona do caderno. Nada foi mexido no PIN nem na digital.');
+      }
+      return orig.apply(this,arguments);
+    };
+  });
+}
+function withTimeout(promise,ms){
+  return Promise.race([promise,new Promise(function(_,reject){
+    setTimeout(function(){reject(new Error('tempo esgotado'));},ms);
+  })]);
+}
+async function fetchPinRecord(){
+  var c=window.MeuCadernoCloud;
+  if(!c||!isOwnerCloud()||!c.getUnlockPin)return null;
+  try{return await withTimeout(c.getUnlockPin(),6000);}catch(e){return undefined;}
+}
+async function verifyCloudPin(pin){
+  var c=window.MeuCadernoCloud;
+  if(!c||!isOwnerCloud())return null;
+  try{
+    if(c.verifyUnlockPinDetailed){
+      var detailed=await withTimeout(c.verifyUnlockPinDetailed(pin),6000);
+      return detailed&&typeof detailed==='object'?!!detailed.valid:!!detailed;
+    }
+    if(c.verifyUnlockPin)return !!(await withTimeout(c.verifyUnlockPin(pin),6000));
+  }catch(e){return null;}
+  return null;
+}
+function setLockError(msg){var el=q('#mcLockError');if(el)el.textContent=msg||'';}
+function showLockBox(box){
+  ['mcLockUnlockBox','mcLockCreateBox','mcLockForgotBox','mcLockBioBox'].forEach(function(idEl){
+    var el=q('#'+idEl);if(el)el.hidden=idEl!==box;
+  });
+}
+function ensureLockButton(){
+  if(q('#mcLockNowBtn'))return;
+  var anchor=q('#mcSecuritySettings');
+  var b=document.createElement('button');
+  b.id='mcLockNowBtn';b.type='button';b.textContent='🔒 Bloquear agora';
+  if(anchor&&anchor.parentNode){
+    b.setAttribute('style',anchor.getAttribute('style')||'');
+    anchor.parentNode.insertBefore(b,anchor.nextSibling);
+  }else{
+    b.setAttribute('style','position:fixed;left:14px;bottom:14px;z-index:9999;border:0;border-radius:9px;padding:10px 14px;background:var(--mc-side);color:var(--mc-side-text);cursor:pointer');
+    document.body.appendChild(b);
+  }
+  b.addEventListener('click',function(){if(window.__mcLockApi)window.__mcLockApi.lockNow();});
+}
+function unlockApp(){
+  var st=lockState();st.fails=0;st.lockUntil=0;saveLockState();
+  var lock=q('#mcLock');if(lock)lock.hidden=true;
+  var idle=q('#mcIdleLock');if(idle)idle.style.display='none';
+  try{mcIdleLocked=false;}catch(e){}
+  try{window.dispatchEvent(new CustomEvent('mc-unlocked'));}catch(e){}
+  try{if(typeof mcResetIdleTimer==='function')mcResetIdleTimer();}catch(e){}
+  ensureLockButton();
+}
+function registerPinFail(){
+  var st=lockState();
+  st.fails=(st.fails||0)+1;
+  if(st.fails>=3){
+    var secs=Math.min(900,30*Math.pow(2,st.fails-3));
+    st.lockUntil=Date.now()+secs*1000;
+    setLockError('PIN incorreto várias vezes. Aguarde '+secs+' segundos para tentar de novo.');
+  }else setLockError('PIN incorreto. Tente novamente.');
+  saveLockState();
+  var input=q('#mcLockPin');if(input)input.select();
+}
+function adoptPinRecord(record,bindBio){
+  if(!record)return;
+  var st=lockState();
+  if(record.pinVersion)st.pinVersion=record.pinVersion;
+  delete st.pendingPinVersion;
+  if(bindBio&&st.credentialId&&record.pinVersion)st.credentialPinVersion=record.pinVersion;
+  saveLockState();
+  var bio=q('#mcLockBio');
+  if(bio)bio.hidden=!st.credentialId;
+}
+async function handlePinUnlock(btn){
+  var input=q('#mcLockPin'),pin=input?input.value.trim():'';
+  if(!/^\d{4,12}$/.test(pin)){setLockError('Digite o PIN (só números).');return;}
+  var st=lockState();
+  if((st.lockUntil||0)>Date.now()){
+    setLockError('Aguarde um pouco para tentar de novo.');return;
+  }
+  btn.disabled=true;btn.textContent='Verificando…';setLockError('');
+  try{
+    var record=await fetchPinRecord();
+    var knownVersion=Number(st.pinVersion)||0;
+    var recordVersion=record?Number(record.pinVersion)||0:0;
+    var mustCheckCloud=!!record&&(!!st.pendingPinVersion||!knownVersion||recordVersion!==knownVersion);
+    if(mustCheckCloud){
+      var validCloud=await verifyCloudPin(pin);
+      if(validCloud===true){
+        await window.__mcLockApi.setLocalPin(pin);
+        adoptPinRecord(record,true);
+        unlockApp();
+        toastF('PIN atual confirmado. A digital deste aparelho voltou a valer com este PIN. ✓',9000);
+        return;
+      }
+      if(validCloud===false){registerPinFail();return;}
+      setLockError('Não consegui conferir o PIN atual na nuvem. Confira a internet e tente de novo.');
+      return;
+    }
+    var local=window.__mcLockApi?await window.__mcLockApi.checkLocalPin(pin):null;
+    if(local===true){unlockApp();return;}
+    var remote=await verifyCloudPin(pin);
+    if(remote===true){
+      await window.__mcLockApi.setLocalPin(pin);
+      if(record)adoptPinRecord(record,true);
+      unlockApp();
+      toastF('O PIN foi trocado em outro aparelho. Este aparelho já está usando o PIN novo.',9000);
+      return;
+    }
+    if(local===null&&record===null&&isOwnerCloud()){
+      var text=q('#mcLockText');
+      if(text)text.textContent='Este aparelho ainda não tem PIN. Crie um para entrar.';
+      showLockBox('mcLockCreateBox');return;
+    }
+    registerPinFail();
+  }finally{
+    btn.disabled=false;btn.textContent='Desbloquear';
+  }
+}
+async function handleBioUnlock(btn){
+  var st=lockState();
+  if(!st.credentialId){setLockError('A digital não está ativada neste aparelho. Digite o PIN.');return;}
+  btn.disabled=true;setLockError('');
+  try{
+    var record=await fetchPinRecord();
+    if(record){
+      var knownVersion=Number(st.pinVersion)||0;
+      var recordVersion=Number(record.pinVersion)||0;
+      var bioVersion=Number(st.credentialPinVersion)||0;
+      if(st.pendingPinVersion||!knownVersion||recordVersion!==knownVersion||bioVersion!==recordVersion){
+        st.pendingPinVersion=recordVersion||st.pendingPinVersion;
+        saveLockState();
+        btn.hidden=true;
+        setLockError('O PIN mudou em outro aparelho. Digite o PIN atual uma vez; depois a digital volta a valer.');
+        var input=q('#mcLockPin');if(input)input.focus();
+        return;
+      }
+    }else if(record===undefined&&st.pendingPinVersion){
+      setLockError('O PIN mudou em outro aparelho. Digite o PIN atual uma vez; depois a digital volta a valer.');
+      return;
+    }
+    var raw=atob(st.credentialId),bytes=new Uint8Array(raw.length);
+    for(var i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+    await navigator.credentials.get({publicKey:{
+      challenge:crypto.getRandomValues(new Uint8Array(32)),
+      allowCredentials:[{type:'public-key',id:bytes}],
+      userVerification:'required',timeout:60000
+    }});
+    unlockApp();
+  }catch(e){
+    setLockError('A digital/rosto não foi confirmada. Digite o PIN.');
+  }finally{btn.disabled=false;}
+}
+document.addEventListener('click',function(e){
+  var unlockBtn=e.target.closest&&e.target.closest('#mcLockUnlock');
+  var bioBtn=e.target.closest&&e.target.closest('#mcLockBio');
+  if(!unlockBtn&&!bioBtn)return;
+  e.preventDefault();e.stopPropagation();
+  if(unlockBtn)handlePinUnlock(unlockBtn);
+  else handleBioUnlock(bioBtn);
+},true);
+var pinWatchStop=null,pinWatchFor='';
+function startPinWatcher(){
+  guardCloudMethods();
+  var c=window.MeuCadernoCloud,user=cloudUserF();
+  if(!c||!user||!user.email||!isOwnerCloud()||!c.watchUnlockPin)return;
+  if(pinWatchFor===user.email&&pinWatchStop)return;
+  if(pinWatchStop){try{pinWatchStop();}catch(e){}}
+  pinWatchFor=user.email;
+  try{
+    pinWatchStop=c.watchUnlockPin(function(record){
+      if(!record)return;
+      var st=lockState();
+      var recordVersion=Number(record.pinVersion)||0;
+      if(!recordVersion)return;
+      var justSet=!!window.__mcLockPinJustSet;
+      var pendingLocal=null;
+      try{pendingLocal=JSON.parse(localStorage.getItem('meu-caderno-pin-pendente-v1')||'null');}catch(e){}
+      if(justSet||pendingLocal){
+        if(pendingLocal&&pendingLocal.at&&record.updatedAtClient&&record.updatedAtClient<pendingLocal.at)return;
+        adoptPinRecord(record,true);
+        return;
+      }
+      var knownVersion=Number(st.pinVersion)||0;
+      if(knownVersion===recordVersion&&!st.pendingPinVersion)return;
+      if(!st.verifier){
+        st.pinVersion=recordVersion;saveLockState();return;
+      }
+      st.pendingPinVersion=recordVersion;saveLockState();
+      var bio=q('#mcLockBio');if(bio)bio.hidden=true;
+      var locked=window.__mcLockApi&&window.__mcLockApi.isLocked();
+      if(!locked&&window.__mcLockApi){
+        window.__mcLockApi.lockNow();
+        var text=q('#mcLockText');
+        if(text)text.textContent='O PIN foi trocado em outro aparelho.';
+        setLockError('Digite o PIN atual para entrar. O PIN antigo e a digital antiga não valem mais.');
+        toastF('O PIN foi trocado em outro aparelho. Digite o PIN atual para entrar.',12000);
+      }else{
+        setLockError('O PIN foi trocado em outro aparelho. Digite o PIN atual; o antigo e a digital antiga não valem mais.');
+      }
+    });
+  }catch(e){}
+}
+window.addEventListener('meu-caderno-auth',function(){setTimeout(startPinWatcher,300);});
+window.addEventListener('mc-unlocked',function(){setTimeout(startPinWatcher,300);});
+
+/* ---------- Início ---------- */
+try{
+  ensureSpecialView();
+  applyPreferences();
+  postRender();
+  guardCloudMethods();
+  startPinWatcher();
+  setTimeout(restorePlace,500);
+  setInterval(function(){
+    guardCloudMethods();startPinWatcher();
+    var s=settings();
+    if(s.themeId&&document.body.dataset.mcThemeId!==s.themeId)applyPreferences();
+  },2500);
+}catch(e){console.error('50 temas e defeitos: falha na inicialização',e);}
 })();
 </script>
 </body></html>

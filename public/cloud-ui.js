@@ -31,12 +31,16 @@
    corpo.style.cssText = "line-height:1.55;overflow-wrap:anywhere;";
    const botoes = document.createElement("div");
    botoes.style.cssText = "display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex-wrap:wrap;";
+   let fechada = false;
    function fechar(){
+     if(fechada) return;
+     fechada = true;
      document.removeEventListener("keydown", aoTeclar, true);
      fundo.remove();
    }
    function aoTeclar(e){
-     if(e.key === "Escape"){ e.preventDefault(); fechar(); }
+     // Esc cancela: fecha sem confirmar e sem deixar o ouvinte para trás.
+     if(e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); fechar(); }
    }
    function criarBotao(rotulo, principal, acao){
      const botao = document.createElement("button");
@@ -48,11 +52,16 @@
      return botao;
    }
    let botaoPrincipal;
+   let botaoSeguro;
    if(aoConfirmar){
-     botoes.append(criarBotao("Cancelar", false, fechar));
+     // Confirmação abre com o foco no Cancelar (opção segura): apertar
+     // Enter sem querer não confirma nada.
+     botaoSeguro = criarBotao("Cancelar", false, fechar);
+     botoes.append(botaoSeguro);
      botaoPrincipal = criarBotao("Confirmar", true, () => { fechar(); aoConfirmar(); });
    } else {
      botaoPrincipal = criarBotao("Fechar", true, fechar);
+     botaoSeguro = botaoPrincipal;
    }
    botoes.append(botaoPrincipal);
    caixa.append(cabecalho, corpo, botoes);
@@ -60,7 +69,7 @@
    fundo.addEventListener("click", e => { if(e.target === fundo) fechar(); });
    document.addEventListener("keydown", aoTeclar, true);
    document.body.append(fundo);
-   botaoPrincipal.focus();
+   botaoSeguro.focus();
  }
  function ajustarBotoesDaJanelinha(somenteAviso){
    const ok = document.getElementById("ok");
@@ -74,6 +83,30 @@
        cancelar.textContent = "Cancelar";
      }, { once: true });
    }
+   if(!somenteAviso && cancelar){
+     // Confirmação na janelinha do aplicativo: foco no Cancelar (opção
+     // segura) e Esc cancela, sem confirmar. O ouvinte se limpa ao fechar
+     // por qualquer botão; se a janelinha fechar por outro caminho, o
+     // próximo Esc percebe que ela sumiu e só se limpa, sem agir.
+     function limpar(){
+       document.removeEventListener("keydown", aoTeclar, true);
+       ok?.removeEventListener("click", limpar);
+       cancelar.removeEventListener("click", limpar);
+     }
+     function aoTeclar(e){
+       if(e.key !== "Escape") return;
+       if(cancelar.getClientRects().length === 0){ limpar(); return; }
+       e.preventDefault();
+       e.stopPropagation();
+       limpar();
+       cancelar.click();
+     }
+     document.addEventListener("keydown", aoTeclar, true);
+     ok?.addEventListener("click", limpar);
+     cancelar.addEventListener("click", limpar);
+   }
+   // Foco sempre na opção segura: Cancelar na confirmação, Fechar no aviso.
+   cancelar?.focus();
  }
  function modalDoApp(){
    // Acha a janelinha global do aplicativo, esteja ela em window ou só no escopo global.
@@ -104,7 +137,7 @@
    }
  }
  document.getElementById("cloudHelp")?.addEventListener("click", () => {
-   mostrarAviso("Conta e sincronização", "O Meu Caderno mantém as notas neste dispositivo mesmo quando a conta Google é desconectada. Ao entrar com Google, a sincronização usa a conta autenticada. A desconexão encerra apenas a sessão neste dispositivo; não apaga notas locais nem dados armazenados na nuvem. As regras do Firestore não são alteradas por esta ação.");
+   mostrarAviso("Conta e sincronização", "A sincronização funciona com a sua conta Google conectada: suas notas são guardadas na nuvem da sua conta e aparecem nos outros aparelhos em que você conectar a mesma conta. Fotos e anexos ficam guardados dentro das próprias notas sincronizadas, junto com o texto. O Meu Caderno também mantém as notas neste dispositivo mesmo quando a conta Google é desconectada. A desconexão encerra apenas a sessão neste dispositivo; não apaga notas locais nem os dados guardados na nuvem.");
  });
  function friendlyError(error){
    const code=error?.code||"";

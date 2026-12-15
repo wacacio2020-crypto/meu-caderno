@@ -191,21 +191,76 @@ async function derivePinVerifier(pin, salt, iterations = PIN_ITERATIONS) {
   return pinHex(bits);
 }
 const PIN_PATTERN = /^\d{4,12}$/;
+// Versão do PIN (pinVersion): sobe a cada troca, para um aparelho saber que
+// o PIN que ele conhecia foi revogado/trocado em outro aparelho. Registro
+// antigo, sem pinVersion válido, vale 0; a primeira gravação versionada
+// dele vira 1.
+function normalizePinVersion(value) {
+  return Number.isInteger(value) && value > 0 ? value : 0;
+}
+function nextPinVersion(existingData) {
+  return normalizePinVersion(existingData?.pinVersion) + 1;
+}
+function unlockPinRecordView(data) {
+  if (!data || typeof data !== "object") return null;
+  return { id:"unlock", ...data, pinVersion:normalizePinVersion(data.pinVersion) };
+}
 async function getUnlockPin() {
   if (!state.ready || !state.user) throw makeError("Entre com sua conta Google primeiro.");
   try {
     const { doc, getDoc } = await firestoreMod();
     const snap = await getDoc(doc(state.db, userCollection("security"), "unlock"));
-    return snap.exists() ? { id:"unlock", ...snap.data() } : null;
+    return snap.exists() ? unlockPinRecordView(snap.data()) : null;
   } catch (error) {
     throw friendlyError(error, "Não consegui conferir o PIN guardado na nuvem. Confira a internet e tente de novo.");
   }
 }
+// Tempo real do PIN: chama logo com o registro atual (ou null, se ainda não
+// há PIN) e de novo a cada troca, sempre com pinVersion. Quem chama compara
+// o pinVersion com o que conhecia para tratar revogação. Retorna a função
+// para parar de escutar; para sozinho ao sair da conta, como watchSnapshot.
+function watchUnlockPin(callback) {
+  if (typeof callback !== "function") {
+    throw makeError("Não consegui escutar o PIN da nuvem: falta a função que recebe os avisos de troca de PIN.", "pin/watch-invalid-callback");
+  }
+  if (!state.ready || !state.user) return () => {};
+  const uid = state.user.uid;
+  let stopped = false;
+  let unsubscribe = null;
+  const stop = () => {
+    if (stopped) return;
+    stopped = true;
+    snapshotWatchers.delete(stop);
+    if (unsubscribe) { try { unsubscribe(); } catch (_) {} unsubscribe = null; }
+  };
+  snapshotWatchers.add(stop);
+  firestoreMod().then(({ doc, onSnapshot }) => {
+    if (stopped) return;
+    if (state.user?.uid !== uid) { stop(); return; }
+    unsubscribe = onSnapshot(doc(state.db, `users/${uid}/security`, "unlock"), snap => {
+      if (stopped) return;
+      if (state.user?.uid !== uid) { stop(); return; }
+      try { callback(snap.exists() ? unlockPinRecordView(snap.data()) : null); }
+      catch (error) { reportCloudError(error, "Algo deu errado ao receber o aviso de troca de PIN da nuvem."); }
+    }, error => {
+      if (state.user?.uid !== uid) { stop(); return; }
+      if (!stopped) reportCloudError(error, "Parei de receber avisos de troca de PIN da nuvem. Confira a internet e tente de novo.");
+    });
+  }).catch(error => {
+    if (!stopped) reportCloudError(error, "Não consegui escutar avisos de troca de PIN da nuvem. Confira a internet e tente de novo.");
+  });
+  return stop;
+}
 // Sem options.replace, recusa se já houver PIN (cadastro inicial). Com
 // replace:true, substitui — só deve ser chamado após prova de identidade
 // (Google) ou na troca de PIN dentro do aplicativo já desbloqueado.
+// O pinVersion é calculado dentro da transação (existente + 1, inicial 1),
+// então trocas simultâneas em dois aparelhos não repetem a mesma versão.
+// Retorna o registro gravado (com pinVersion e updatedAtClient), objeto
+// verdadeiro para quem só conferia o sucesso da gravação.
 async function writeUnlockPinRecord(record, options = {}) {
   if (!state.ready || !state.user) throw makeError("Entre com sua conta Google para salvar o PIN na nuvem.");
+  let saved = null;
   try {
     const { doc, runTransaction, serverTimestamp } = await firestoreMod();
     const ref = doc(state.db, userCollection("security"), "unlock");
@@ -214,12 +269,17 @@ async function writeUnlockPinRecord(record, options = {}) {
       if (existing.exists() && options?.replace !== true) {
         throw makeError("Já existe um PIN cadastrado para esta conta. Para trocar o PIN, confirme sua identidade com o Google primeiro.", "pin/already-exists");
       }
-      transaction.set(ref, { ...record, updatedAtClient:Date.now(), updatedAt:serverTimestamp() });
+      saved = {
+        ...record,
+        pinVersion: nextPinVersion(existing.exists() ? existing.data() : null),
+        updatedAtClient: Date.now()
+      };
+      transaction.set(ref, { ...saved, updatedAt:serverTimestamp() });
     });
   } catch (error) {
     throw friendlyError(error, "Não consegui salvar o PIN na nuvem. Confira a internet e tente de novo.");
   }
-  return true;
+  return { ok:true, id:"unlock", ...saved };
 }
 async function setUnlockPin(pin, options = {}) {
   const pinText = String(pin ?? "");
@@ -245,27 +305,37 @@ async function setUnlockPinVerifier(record, options = {}) {
     version:2, salt:salt.toLowerCase(), verifier:verifier.toLowerCase(), iterations, pinLength
   }, options);
 }
-// Retorna true (PIN certo), false (PIN errado ou fora do formato) ou
-// null (ainda não há PIN na nuvem).
-async function verifyUnlockPin(pin) {
+// Retorna { valid, record }: valid é true (PIN certo), false (PIN errado
+// ou fora do formato) ou null (ainda não há PIN na nuvem); record é o
+// registro conferido, com pinVersion, para quem precisa saber qual versão
+// do PIN foi testada (ex.: detectar PIN revogado). PIN fora do formato nem
+// chega à nuvem, então record vem null nesse caso.
+async function verifyUnlockPinDetailed(pin) {
   const pinText = String(pin ?? "");
-  if (!PIN_PATTERN.test(pinText)) return false;
+  if (!PIN_PATTERN.test(pinText)) return { valid:false, record:null };
   if (!state.ready || !state.user) throw makeError("Este dispositivo ainda não está vinculado à sua conta Google. Use a opção Google para vinculá-lo primeiro.");
   const record = await getUnlockPin();
-  if (!record) return null;
+  if (!record) return { valid:null, record:null };
   if (typeof record.salt !== "string" || typeof record.verifier !== "string" ||
       !/^[0-9a-fA-F]+$/.test(record.salt) || record.salt.length % 2 !== 0 || !record.verifier) {
-    throw makeError("O PIN guardado na nuvem está incompleto. Confirme sua identidade com o Google e cadastre um PIN novo.", "pin/record-incomplete");
+    const error = makeError("O PIN guardado na nuvem está incompleto. Confirme sua identidade com o Google e cadastre um PIN novo.", "pin/record-incomplete");
+    error.record = record;
+    throw error;
   }
   const salt = new Uint8Array((record.salt.match(/.{2}/g)||[]).map(value => parseInt(value,16)));
   const storedIterations = Number(record.iterations);
   const iterations = Number.isFinite(storedIterations) && storedIterations > 0
     ? Math.min(storedIterations, 2000000) : PIN_ITERATIONS;
   const candidate = await derivePinVerifier(pinText, salt, iterations);
-  if (candidate.length !== record.verifier.length) return false;
+  if (candidate.length !== record.verifier.length) return { valid:false, record };
   let difference = 0;
   for (let i = 0; i < candidate.length; i++) difference |= candidate.charCodeAt(i) ^ record.verifier.charCodeAt(i);
-  return difference === 0;
+  return { valid:difference === 0, record };
+}
+// Retorna true (PIN certo), false (PIN errado ou fora do formato) ou
+// null (ainda não há PIN na nuvem).
+async function verifyUnlockPin(pin) {
+  return (await verifyUnlockPinDetailed(pin)).valid;
 }
 // Aparelhos com digital: documento único security/devices, mesclado por id
 // em transação, sem apagar os outros aparelhos.
@@ -459,10 +529,100 @@ function previousManifests(becomingCurrentGeneration, currentData, versionsData)
   if (Array.isArray(versionsData?.list)) versionsData.list.forEach(push);
   return list.slice(0, SNAPSHOT_KEPT_VERSIONS - 1);
 }
+// Conferência de blocos sem baixar os payloads: o manifesto dizer que um
+// bloco existe não prova que o documento dele continua na nuvem. A prova
+// vem de consultas de agregação por id (documentId "in", no máximo 30 por
+// consulta): contagem de documentos e, quando o tamanho esperado de cada
+// bloco é conhecido, soma do byteLength gravado. Lote que bate inteiro
+// está íntegro nessa conferência; lote que não bate é dividido ao meio até
+// isolar exatamente quais blocos sumiram ou estão com o tamanho errado,
+// sem baixar conteúdo nenhum. Limite honesto: se só o campo payload tiver
+// sido apagado/corrompido e o byteLength continuar certo, esta conferência
+// não vê — quem pega isso é a leitura (hash do bloco + SHA-256 do todo),
+// que cai para uma cópia anterior e manda republicar/reparar.
+const CHUNK_QUERY_BATCH = 30;
+function chunkIdBatches(ids, size = CHUNK_QUERY_BATCH) {
+  const batches = [];
+  for (let index = 0; index < ids.length; index += size) batches.push(ids.slice(index, index + size));
+  return batches;
+}
+// Tamanho esperado de cada bloco de um manifesto novo, pela posição dele.
+// null se a lista de blocos estiver inconsistente (tamanho errado, id fora
+// do padrão ou o mesmo id com dois tamanhos diferentes).
+function manifestChunkLengths(manifest) {
+  if (!manifest || !Array.isArray(manifest.chunks) || manifest.chunks.length !== manifest.total) return null;
+  const lengths = new Map();
+  for (let index = 0; index < manifest.chunks.length; index++) {
+    const id = manifest.chunks[index];
+    if (typeof id !== "string" || !/^c_[0-9a-f]{40}$/.test(id)) return null;
+    const length = Math.min(SNAPSHOT_CHUNK_BYTES, manifest.byteLength - index * SNAPSHOT_CHUNK_BYTES);
+    if (length < 0) return null;
+    if (lengths.has(id) && lengths.get(id) !== length) return null;
+    lengths.set(id, length);
+  }
+  return lengths;
+}
+// Isola os blocos ruins usando só a sonda probeBatch(lote) -> {count,
+// totalBytes}. Com expectedLengths (Map id -> bytes), confere contagem e
+// soma de tamanhos; sem ele, confere só a existência (contagem).
+async function locateBadChunkIds(ids, expectedLengths, probeBatch) {
+  const bad = [];
+  async function inspect(batch) {
+    if (!batch.length) return;
+    const result = await probeBatch(batch);
+    const countOk = result && result.count === batch.length;
+    const bytesOk = !expectedLengths ||
+      (result && result.totalBytes === batch.reduce((sum, id) => sum + (expectedLengths.get(id) || 0), 0));
+    if (countOk && bytesOk) return;
+    if (batch.length === 1) { bad.push(batch[0]); return; }
+    const middle = Math.ceil(batch.length / 2);
+    await inspect(batch.slice(0, middle));
+    await inspect(batch.slice(middle));
+  }
+  for (const batch of chunkIdBatches(ids)) await inspect(batch);
+  return bad;
+}
+function chunkBatchProbe(firestore, chunksRef, validateBytes) {
+  const { query, where, documentId, getCountFromServer, getAggregateFromServer, count, sum } = firestore;
+  return async batch => {
+    const byIds = query(chunksRef, where(documentId(), "in", batch));
+    if (validateBytes) {
+      const data = (await getAggregateFromServer(byIds, { docs:count(), totalBytes:sum("byteLength") })).data();
+      return { count:data.docs, totalBytes:data.totalBytes };
+    }
+    const data = (await getCountFromServer(byIds)).data();
+    return { count:data.count, totalBytes:null };
+  };
+}
+// Blocos da lista que sumiram da nuvem (ou, com expectedLengths, também os
+// que estão com byteLength ausente/errado). Lista vazia = todos presentes.
+async function findBadChunkIds(firestore, chunksRef, ids, expectedLengths = null) {
+  const uniqueIds = [...new Set(ids)];
+  if (!uniqueIds.length) return [];
+  return locateBadChunkIds(uniqueIds, expectedLengths, chunkBatchProbe(firestore, chunksRef, !!expectedLengths));
+}
+// Primeira cópia que serve, na ordem dada: reader(manifesto) devolve
+// {ok:true, ...} ou {ok:false, problem, missingChunks, code}. Erro de rede
+// do reader sobe como exceção, não vira "cópia ruim".
+async function firstUsableSnapshot(candidates, reader) {
+  let lastFailure = null;
+  for (const candidate of candidates) {
+    const result = await reader(candidate);
+    if (result?.ok) return { candidate, result, lastFailure };
+    lastFailure = result;
+  }
+  return { candidate:null, result:null, lastFailure };
+}
+function missingChunkError(message, missingChunks) {
+  const error = makeError(message, "sync/missing-chunk");
+  error.missingChunks = Array.isArray(missingChunks) ? [...missingChunks] : [];
+  return error;
+}
 async function saveSnapshot(snapshot, expectedGeneration = null) {
   if (!state.ready || !state.user) throw makeError("Entre com sua conta Google primeiro.");
   if (snapshot === undefined) throw makeError("Não há dados para sincronizar agora.", "sync/empty-snapshot");
-  const { collection, doc, getDoc, getDocs, setDoc, deleteDoc, serverTimestamp, runTransaction } = await firestoreMod();
+  const firestore = await firestoreMod();
+  const { collection, doc, getDoc, getDocs, setDoc, deleteDoc, serverTimestamp, runTransaction } = firestore;
   const bytes = new TextEncoder().encode(JSON.stringify(snapshot));
   if (!bytes.length) throw makeError("Não há dados para sincronizar agora.", "sync/empty-snapshot");
   if (bytes.length > SNAPSHOT_MAX_BYTES) {
@@ -480,9 +640,11 @@ async function saveSnapshot(snapshot, expectedGeneration = null) {
   const chunksRef = collection(state.db, userCollection("syncChunks"));
   const manifestRef = doc(state.db, userCollection("syncMeta"), "current");
   const versionsRef = doc(state.db, userCollection("syncMeta"), "versions");
-  // O que já existe na nuvem sai dos manifestos (atual + cópias guardadas):
-  // são 2 documentos pequenos, sem baixar todos os blocos inteiros só para
-  // saber o que mudou. Bloco enviado numa tentativa que falhou não está em
+  // Os candidatos a reaproveitar saem dos manifestos (atual + cópias
+  // guardadas): são 2 documentos pequenos, sem baixar todos os blocos
+  // inteiros só para saber o que mudou — e a existência de cada candidato
+  // reaproveitado é conferida de verdade logo abaixo, também sem baixar
+  // payload. Bloco enviado numa tentativa que falhou não está em
   // manifesto nenhum: ele é reenviado por cima do mesmo id (endereçado pelo
   // conteúdo, não faz mal) e nunca é apagado pela limpeza, que só apaga
   // bloco que algum manifesto já referenciou. Só no formato antigo (sem
@@ -515,6 +677,32 @@ async function saveSnapshot(snapshot, expectedGeneration = null) {
   chunkIds.forEach((id, index) => {
     if (!existingIds.has(id) && !queued.has(id)) { queued.add(id); missing.push({ id, part:parts[index] }); }
   });
+  // Bloco que o manifesto referencia pode ter sumido da nuvem (apagado por
+  // fora, limpeza errada de outro aparelho...). Reaproveitar no escuro
+  // publicaria uma geração apontando para um bloco que não existe. Então os
+  // blocos reaproveitados são conferidos de verdade, sem baixar payload:
+  // contagem + soma de byteLength por id, em lotes (findBadChunkIds). Os que
+  // sumiram ou estão com tamanho errado entram na fila de envio de novo —
+  // como o id é o resumo do conteúdo, reenviar por cima conserta o bloco
+  // para todas as gerações que o referenciam. Bloco que só uma cópia
+  // anterior referencia e esta sincronização não usa não é reenviado: o
+  // conteúdo dele não está neste aparelho para recriar; quem detecta isso é
+  // a leitura/restauração daquela cópia.
+  const reusedIds = [...new Set(chunkIds)].filter(id => existingIds.has(id));
+  const expectedLengths = new Map();
+  chunkIds.forEach((id, index) => { if (!expectedLengths.has(id)) expectedLengths.set(id, parts[index].length); });
+  let repairedChunkIds = [];
+  try {
+    repairedChunkIds = await findBadChunkIds(firestore, chunksRef, reusedIds, expectedLengths);
+  } catch (error) {
+    throw friendlyError(error, "Não consegui conferir se todos os blocos já enviados continuam íntegros na nuvem. Confira a internet e tente sincronizar de novo; seus dados locais não foram alterados.");
+  }
+  for (const id of repairedChunkIds) {
+    if (!queued.has(id)) {
+      queued.add(id);
+      missing.push({ id, part:parts[chunkIds.indexOf(id)] });
+    }
+  }
   try {
     for (const { id, part } of missing) {
       await setDoc(doc(chunksRef, id), {
@@ -587,16 +775,134 @@ async function saveSnapshot(snapshot, expectedGeneration = null) {
   }
   return {
     generation, chunks: total, bytes: bytes.length, checksum, verified: true,
-    uploadedChunks: missing.length, reusedChunks: queued.size ? total - missing.length : total
+    uploadedChunks: missing.length,
+    reusedChunks: chunkIds.filter(id => !queued.has(id)).length,
+    // Blocos referenciados que tinham sumido/estavam errados na nuvem e
+    // foram reenviados nesta sincronização (reparo).
+    repairedChunks: repairedChunkIds.length,
+    repairedChunkIds: [...repairedChunkIds]
   };
+}
+// Tenta ler uma cópia (manifesto) inteira e conferir a integridade dela.
+// Devolve {ok:true, snapshot, checksum, missingChunks:[]} ou
+// {ok:false, problem, code, missingChunks} — missingChunks traz os ids dos
+// blocos que faltam ou estão corrompidos (no formato antigo, "indice-N").
+// Erro de rede/permissão sobe como exceção amigável, nunca vira "cópia
+// ruim": sem internet não dá para dizer que bloco sumiu.
+async function tryReadManifest(rawMeta, firestore, chunksRef) {
+  const { doc, getDoc, getDocs, query, where } = firestore;
+  const meta = sanitizeManifest(rawMeta);
+  if (!meta) {
+    return { ok:false, code:"sync/integrity-check-failed", missingChunks:[],
+      problem:"O índice da sincronização está inválido. Seus dados locais não foram alterados." };
+  }
+  let parts = null;
+  const missingChunks = [];
+  if (Array.isArray(meta.chunks)) {
+    // Formato novo: blocos endereçados pelo conteúdo, na ordem do manifesto.
+    if (!manifestChunkLengths(meta)) {
+      return { ok:false, code:"sync/integrity-check-failed", missingChunks:[],
+        problem:"O índice da sincronização está inválido. Seus dados locais não foram alterados." };
+    }
+    try {
+      const fetched = new Map();
+      await Promise.all([...new Set(meta.chunks)].map(async id => {
+        const snap = await getDoc(doc(chunksRef, id));
+        fetched.set(id, snap.exists() ? snap.data().payload : null);
+      }));
+      parts = meta.chunks.map(id => fetched.get(id));
+      for (const id of new Set(meta.chunks)) {
+        if (typeof fetched.get(id) !== "string") missingChunks.push(id);
+      }
+    } catch (error) {
+      throw friendlyError(error, "Não consegui baixar a cópia da nuvem. Confira a internet e tente de novo; seus dados locais não foram alterados.");
+    }
+  } else {
+    // Formato antigo: blocos com a geração gravada em cada documento.
+    try {
+      const snap = await getDocs(query(chunksRef, where("generation", "==", meta.generation)));
+      parts = new Array(meta.total);
+      snap.forEach(item => {
+        const data = item.data();
+        if (Number.isInteger(data.index) && data.index >= 0 && data.index < meta.total) parts[data.index] = data.payload;
+      });
+      parts.forEach((part, index) => { if (typeof part !== "string") missingChunks.push(`indice-${index}`); });
+    } catch (error) {
+      throw friendlyError(error, "Não consegui baixar a cópia da nuvem. Confira a internet e tente de novo; seus dados locais não foram alterados.");
+    }
+  }
+  if (missingChunks.length) {
+    return { ok:false, code:"sync/missing-chunk", missingChunks,
+      problem:`Falta(m) ${missingChunks.length} bloco(s) desta cópia na nuvem. Seus dados locais não foram alterados.` };
+  }
+  const partLabel = index => Array.isArray(meta.chunks) ? meta.chunks[index] : `indice-${index}`;
+  const decoded = [];
+  for (let index = 0; index < parts.length; index++) {
+    try { decoded.push(base64ToBytes(parts[index])); }
+    catch (_) {
+      const badId = partLabel(index);
+      return { ok:false, code:"sync/missing-chunk", missingChunks:[badId],
+        problem:"Um bloco desta cópia na nuvem está corrompido. Seus dados locais não foram alterados." };
+    }
+  }
+  const size = decoded.reduce((sum, part) => sum + part.length, 0);
+  if (size !== meta.byteLength || size > SNAPSHOT_MAX_BYTES) {
+    // Tamanho total errado: no formato novo, o hash de cada bloco diz
+    // exatamente quais blocos não são o conteúdo que o id promete.
+    const corruptChunks = await corruptChunkIds(meta, decoded);
+    return { ok:false, missingChunks:corruptChunks,
+      code:corruptChunks.length ? "sync/missing-chunk" : "sync/integrity-check-failed",
+      problem:"A cópia na nuvem falhou na verificação de integridade. Seus dados locais não foram alterados." };
+  }
+  const bytes = new Uint8Array(size);
+  let offset = 0;
+  decoded.forEach(part => { bytes.set(part, offset); offset += part.length; });
+  const checksum = await sha256Hex(bytes);
+  if (meta.checksum && checksum !== meta.checksum) {
+    const corruptChunks = await corruptChunkIds(meta, decoded);
+    return { ok:false, missingChunks:corruptChunks,
+      code:corruptChunks.length ? "sync/missing-chunk" : "sync/integrity-check-failed",
+      problem:"A cópia na nuvem não passou na verificação SHA-256. Seus dados locais não foram alterados." };
+  }
+  if (!meta.checksum) {
+    // Sem SHA-256 do todo no manifesto, o hash de cada bloco é a prova.
+    const corruptChunks = await corruptChunkIds(meta, decoded);
+    if (corruptChunks.length) {
+      return { ok:false, code:"sync/missing-chunk", missingChunks:corruptChunks,
+        problem:"Um ou mais blocos desta cópia na nuvem estão corrompidos. Seus dados locais não foram alterados." };
+    }
+  }
+  try {
+    return { ok:true, snapshot:JSON.parse(new TextDecoder().decode(bytes)), checksum, missingChunks:[] };
+  } catch (_) {
+    return { ok:false, code:"sync/integrity-check-failed", missingChunks:[],
+      problem:"A cópia na nuvem falhou na verificação de integridade. Seus dados locais não foram alterados." };
+  }
+}
+// Ids dos blocos cujo conteúdo não bate com o próprio id (formato novo).
+// Formato antigo não tem id pelo conteúdo: devolve lista vazia.
+async function corruptChunkIds(meta, decoded) {
+  if (!Array.isArray(meta.chunks)) return [];
+  const corrupt = [];
+  const checked = new Set();
+  for (let index = 0; index < meta.chunks.length; index++) {
+    const id = meta.chunks[index];
+    if (checked.has(id)) continue;
+    checked.add(id);
+    if ("c_" + (await sha256Hex(decoded[index])).slice(0, 40) !== id) corrupt.push(id);
+  }
+  return corrupt;
 }
 async function readSnapshot() {
   if (!state.ready || !state.user) throw makeError("Entre com sua conta Google primeiro.");
-  const { collection, doc, getDoc, getDocs, query, where } = await firestoreMod();
+  const firestore = await firestoreMod();
+  const { collection, doc, getDoc } = firestore;
   const manifestRef = doc(state.db, userCollection("syncMeta"), "current");
+  const versionsRef = doc(state.db, userCollection("syncMeta"), "versions");
   const chunksRef = collection(state.db, userCollection("syncChunks"));
-  // A geração antiga pode ser limpa enquanto um leitor ainda a carrega.
-  // Nesse caso, relê o manifesto e tenta uma vez com a geração mais recente.
+  // A geração atual pode mudar enquanto um leitor ainda a carrega (outro
+  // aparelho sincronizou no meio). Nesse caso, relê o manifesto e tenta uma
+  // vez com a geração mais recente, antes de cair para cópia anterior.
   for (let attempt = 0; attempt < 2; attempt++) {
     let manifest;
     try {
@@ -606,77 +912,56 @@ async function readSnapshot() {
     }
     if (!manifest.exists()) return null;
     const meta = manifest.data();
-    let problem = null;
-    let parts = null;
-    if (!sanitizeManifest(meta)) {
-      problem = "O índice da sincronização está inválido. Seus dados locais não foram alterados.";
-    } else if (Array.isArray(meta.chunks)) {
-      // Formato novo: blocos endereçados pelo conteúdo, na ordem do manifesto.
-      if (meta.chunks.length !== meta.total || meta.chunks.some(id => typeof id !== "string" || !/^c_[0-9a-f]{40}$/.test(id))) {
-        problem = "O índice da sincronização está inválido. Seus dados locais não foram alterados.";
-      } else {
-        try {
-          const fetched = new Map();
-          await Promise.all([...new Set(meta.chunks)].map(async id => {
-            const snap = await getDoc(doc(chunksRef, id));
-            fetched.set(id, snap.exists() ? snap.data().payload : null);
-          }));
-          parts = meta.chunks.map(id => fetched.get(id));
-          if (parts.some(part => typeof part !== "string")) {
-            parts = null;
-            problem = "A cópia na nuvem está incompleta. Seus dados locais não foram alterados.";
-          }
-        } catch (error) {
-          throw friendlyError(error, "Não consegui baixar a cópia da nuvem. Confira a internet e tente de novo; seus dados locais não foram alterados.");
-        }
-      }
-    } else {
-      // Formato antigo: blocos com a geração gravada em cada documento.
-      try {
-        const snap = await getDocs(query(chunksRef, where("generation", "==", meta.generation)));
-        parts = new Array(meta.total);
-        snap.forEach(item => {
-          const data = item.data();
-          if (Number.isInteger(data.index) && data.index >= 0 && data.index < meta.total) parts[data.index] = data.payload;
-        });
-        if (parts.some(part => typeof part !== "string")) {
-          parts = null;
-          problem = "A cópia na nuvem está incompleta. Seus dados locais não foram alterados.";
-        }
-      } catch (error) {
-        throw friendlyError(error, "Não consegui baixar a cópia da nuvem. Confira a internet e tente de novo; seus dados locais não foram alterados.");
+    const current = await tryReadManifest(meta, firestore, chunksRef);
+    if (current.ok) {
+      return { generation:meta.generation, snapshot:current.snapshot,
+        updatedAt:meta.updatedAt || null, checksum:current.checksum,
+        recoveredFromGeneration:null, missingChunks:[] };
+    }
+    let latest = null;
+    try { latest = await getDoc(manifestRef); } catch (_) {}
+    if (attempt === 0 && latest?.exists() && latest.data().generation !== meta.generation) continue;
+    // A cópia atual faltou bloco ou falhou na integridade: tenta as cópias
+    // anteriores guardadas, da mais nova para a mais velha, em vez de
+    // desistir e deixar a sincronização sem saída.
+    let versionsData = null;
+    try {
+      const versions = await getDoc(versionsRef);
+      versionsData = versions.exists() ? versions.data() : null;
+    } catch (error) {
+      throw friendlyError(error, "A cópia atual da nuvem está incompleta e não consegui ler as cópias anteriores guardadas. Confira a internet e tente de novo; seus dados locais não foram alterados.");
+    }
+    const candidates = [];
+    const seen = new Set([meta.generation]);
+    for (const raw of (Array.isArray(versionsData?.list) ? versionsData.list : [])) {
+      const candidate = sanitizeManifest(raw);
+      if (candidate && !seen.has(candidate.generation)) {
+        seen.add(candidate.generation);
+        candidates.push(candidate);
       }
     }
-    let snapshot = null;
-    let checksum = null;
-    if (!problem && parts) {
-      try {
-        const decoded = parts.map(base64ToBytes);
-        const size = decoded.reduce((sum, part) => sum + part.length, 0);
-        if (size !== meta.byteLength || size > SNAPSHOT_MAX_BYTES) {
-          problem = "A cópia na nuvem falhou na verificação de integridade. Seus dados locais não foram alterados.";
-        } else {
-          const bytes = new Uint8Array(size);
-          let offset = 0;
-          decoded.forEach(part => { bytes.set(part, offset); offset += part.length; });
-          checksum = await sha256Hex(bytes);
-          if (meta.checksum && checksum !== meta.checksum) {
-            problem = "A cópia na nuvem não passou na verificação SHA-256. Seus dados locais não foram alterados.";
-          } else {
-            snapshot = JSON.parse(new TextDecoder().decode(bytes));
-          }
-        }
-      } catch (_) {
-        problem = "A cópia na nuvem falhou na verificação de integridade. Seus dados locais não foram alterados.";
-      }
+    const { candidate, result } = await firstUsableSnapshot(
+      candidates, item => tryReadManifest(item, firestore, chunksRef));
+    if (candidate && result) {
+      // generation continua sendo a atual (a esperada pela sincronização):
+      // assim ela republica estes dados recuperados por cima da geração
+      // quebrada, reparando a nuvem, sem conflito de geração. Já checksum
+      // e updatedAt são os dos dados recuperados, não os da cópia quebrada,
+      // para ninguém tratar dado velho como se fosse novo.
+      return { generation:meta.generation, snapshot:result.snapshot,
+        updatedAt:candidate.updatedAt || null, checksum:result.checksum,
+        recovered:true, recoveredFromGeneration:candidate.generation,
+        currentUpdatedAt:meta.updatedAt || null,
+        missingChunks:current.missingChunks };
     }
-    if (problem) {
-      let latest = null;
-      try { latest = await getDoc(manifestRef); } catch (_) {}
-      if (attempt === 0 && latest?.exists() && latest.data().generation !== meta.generation) continue;
-      throw makeError(problem, "sync/integrity-check-failed");
+    if (current.missingChunks.length) {
+      throw missingChunkError(
+        `Falta(m) ${current.missingChunks.length} bloco(s) da cópia atual na nuvem e nenhuma cópia anterior guardada serviu para recuperar. Seus dados locais não foram alterados; sincronize de um aparelho que tenha suas notas para reparar a cópia da nuvem.`,
+        current.missingChunks);
     }
-    return { generation: meta.generation, snapshot, updatedAt: meta.updatedAt || null, checksum };
+    throw makeError(
+      "A cópia atual da nuvem falhou na verificação de integridade e nenhuma cópia anterior guardada serviu para recuperar. Seus dados locais não foram alterados; sincronize de um aparelho que tenha suas notas para reparar a cópia da nuvem.",
+      "sync/integrity-check-failed");
   }
   throw makeError("Não foi possível obter uma versão estável da cópia na nuvem. Tente novamente.", "sync/integrity-check-failed");
 }
@@ -706,21 +991,80 @@ async function listCloudVersions() {
 // Republica uma cópia guardada como atual. A cópia que sai da frente entra
 // na rede de segurança, então restaurar também pode ser desfeito. Devolve o
 // manifesto restaurado; quem chama relê com readSnapshot() para pegar os dados.
+// Confere, antes de republicar, se todos os blocos de uma cópia ainda
+// existem na nuvem. Formato novo: contagem/soma por id, sem baixar payload
+// (com byteLength conferido nas cópias schema 3, que é o formato com lista
+// de blocos). Formato antigo não tem lista de ids: a conferência lê a cópia
+// inteira e valida integridade, como readSnapshot faz. Bloco faltando ou
+// corrompido vira erro claro e nada é publicado.
+async function checkManifestChunks(manifest, firestore, chunksRef) {
+  if (Array.isArray(manifest.chunks)) {
+    const lengths = manifestChunkLengths(manifest);
+    if (!lengths) {
+      throw makeError("Não restaurei essa cópia porque o índice dela está inválido. A cópia atual da nuvem e seus dados locais não foram alterados.", "sync/version-invalid");
+    }
+    let badChunkIds;
+    try {
+      badChunkIds = await findBadChunkIds(
+        firestore, chunksRef, manifest.chunks, manifest.schema >= 3 ? lengths : null);
+    } catch (error) {
+      throw friendlyError(error, "Não consegui conferir se todos os blocos dessa cópia ainda estão na nuvem, então não restaurei nada. Confira a internet e tente de novo; a cópia atual e seus dados locais não foram alterados.");
+    }
+    if (badChunkIds.length) {
+      throw missingChunkError(
+        `Não restaurei essa cópia porque falta(m) ${badChunkIds.length} bloco(s) dela na nuvem. A cópia atual da nuvem e seus dados locais não foram alterados; escolha outra cópia guardada ou sincronize de um aparelho que tenha suas notas.`,
+        badChunkIds);
+    }
+    return;
+  }
+  const result = await tryReadManifest(manifest, firestore, chunksRef);
+  if (!result.ok) {
+    if (result.missingChunks.length) {
+      throw missingChunkError(
+        `Não restaurei essa cópia porque falta(m) ${result.missingChunks.length} bloco(s) dela na nuvem. A cópia atual da nuvem e seus dados locais não foram alterados; escolha outra cópia guardada ou sincronize de um aparelho que tenha suas notas.`,
+        result.missingChunks);
+    }
+    throw makeError(`Não restaurei essa cópia. ${result.problem}`, result.code);
+  }
+}
+function manifestSignature(manifest) {
+  return JSON.stringify([manifest.generation, manifest.total, manifest.byteLength,
+    manifest.checksum, manifest.schema, manifest.chunks || null]);
+}
 async function restoreCloudVersion(generation) {
   if (!state.ready || !state.user) throw makeError("Entre com sua conta Google primeiro.");
   if (typeof generation !== "string" || !generation) {
     throw makeError("Não consegui identificar qual cópia da nuvem restaurar.", "sync/version-invalid");
   }
-  const { doc, getDoc, runTransaction, serverTimestamp } = await firestoreMod();
+  const firestore = await firestoreMod();
+  const { collection, doc, getDoc, runTransaction, serverTimestamp } = firestore;
   const manifestRef = doc(state.db, userCollection("syncMeta"), "current");
   const versionsRef = doc(state.db, userCollection("syncMeta"), "versions");
+  const chunksRef = collection(state.db, userCollection("syncChunks"));
   let initialCurrentGeneration;
+  let target;
   try {
-    const current = await getDoc(manifestRef);
-    initialCurrentGeneration = current.exists() ? current.data().generation : null;
+    const [current, versions] = await Promise.all([getDoc(manifestRef), getDoc(versionsRef)]);
+    const currentData = current.exists() ? current.data() : null;
+    initialCurrentGeneration = currentData ? currentData.generation : null;
+    if (initialCurrentGeneration === generation) {
+      target = sanitizeManifest(currentData);
+      if (!target) throw makeError("A cópia atual da nuvem está inválida e não pode ser restaurada.", "sync/version-invalid");
+    } else {
+      target = (versions.exists() && Array.isArray(versions.data().list) ? versions.data().list : [])
+        .map(sanitizeManifest).find(manifest => manifest && manifest.generation === generation) || null;
+      if (!target) {
+        throw makeError("Não encontrei essa cópia guardada na nuvem. Ela pode já ter saído da rede de segurança; atualize a lista e tente de novo.", "sync/version-not-found");
+      }
+    }
   } catch (error) {
     throw friendlyError(error, "Não consegui conferir a cópia atual da nuvem para restaurar. Confira a internet e tente de novo; seus dados locais não foram alterados.");
   }
+  // Nunca publicar cópia com bloco faltante: confere antes da transação
+  // (a conferência por agregação não cabe dentro dela) e, dentro da
+  // transação, exige que a cópia continue exatamente a que foi conferida.
+  await checkManifestChunks(target, firestore, chunksRef);
+  const checkedSignature = manifestSignature(target);
   let restored = null;
   try {
     await runTransaction(state.db, async transaction => {
@@ -733,16 +1077,21 @@ async function restoreCloudVersion(generation) {
       }
       if (currentGeneration === generation) {
         restored = sanitizeManifest(currentData);
-        if (!restored) throw makeError("A cópia atual da nuvem está inválida e não pode ser restaurada.", "sync/version-invalid");
+        if (!restored || manifestSignature(restored) !== checkedSignature) {
+          throw makeError("A cópia atual da nuvem mudou durante a restauração. Atualize a lista de cópias e tente restaurar de novo.", "sync/generation-conflict");
+        }
         return;
       }
-      const target = (Array.isArray(versionsData?.list) ? versionsData.list : [])
+      const freshTarget = (Array.isArray(versionsData?.list) ? versionsData.list : [])
         .map(sanitizeManifest).find(manifest => manifest && manifest.generation === generation);
-      if (!target) {
+      if (!freshTarget) {
         throw makeError("Não encontrei essa cópia guardada na nuvem. Ela pode já ter saído da rede de segurança; atualize a lista e tente de novo.", "sync/version-not-found");
       }
+      if (manifestSignature(freshTarget) !== checkedSignature) {
+        throw makeError("Essa cópia guardada mudou durante a restauração. Atualize a lista de cópias e tente restaurar de novo.", "sync/generation-conflict");
+      }
       const now = Date.now();
-      restored = { ...target, updatedAtClient: now, restoredAtClient: now };
+      restored = { ...freshTarget, updatedAtClient: now, restoredAtClient: now };
       const keptPrevious = previousManifests(generation, currentData, versionsData);
       transaction.set(manifestRef, { ...restored, updatedAt: serverTimestamp() });
       transaction.set(versionsRef, { list: keptPrevious, updatedAtClient: now, updatedAt: serverTimestamp() });
@@ -805,5 +1154,5 @@ async function uploadAttachment(file, path) {
   }
 }
 
-window.MeuCadernoCloud = { initialize, signInGoogle, signInGoogleForUnlock, reauthenticateGoogle, signOut, saveDocument, readCollection, getUnlockPin, setUnlockPin, setUnlockPinVerifier, verifyUnlockPin, registerDevice, listDevices, setDeviceBio, saveSnapshot, readSnapshot, listCloudVersions, restoreCloudVersion, watchSnapshot, uploadAttachment, get state(){return {...state};} };
+window.MeuCadernoCloud = { initialize, signInGoogle, signInGoogleForUnlock, reauthenticateGoogle, signOut, saveDocument, readCollection, getUnlockPin, setUnlockPin, setUnlockPinVerifier, verifyUnlockPin, verifyUnlockPinDetailed, watchUnlockPin, registerDevice, listDevices, setDeviceBio, saveSnapshot, readSnapshot, listCloudVersions, restoreCloudVersion, watchSnapshot, uploadAttachment, get state(){return {...state};} };
 initialize().then(result => window.dispatchEvent(new CustomEvent("meu-caderno-cloud-ready",{detail:result})));
