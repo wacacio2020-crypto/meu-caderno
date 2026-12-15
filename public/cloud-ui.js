@@ -153,7 +153,11 @@
      "permission-denied":"O Firestore recusou o acesso. Confira se as regras do Firestore foram publicadas no console do Firebase.",
      "unavailable":"A nuvem está indisponível agora. Tente de novo em alguns minutos."
    };
-   return map[code] || error?.message || String(error);
+   const mensagem = map[code] || error?.message || String(error);
+   // Código original visível no aviso, para a falha ser identificável.
+   return code && !String(mensagem).includes(code)
+     ? mensagem + " (código do erro: " + code + ")"
+     : mensagem;
  }
  const syncButton = document.getElementById("syncNow");
  syncButton?.addEventListener("click", async () => {
@@ -188,12 +192,15 @@
      const versao = item.generation
        ? '<div style="margin-top:2px;color:var(--muted);font-size:.9em;">Versão: ' + escaparHtml(item.generation) + "</div>"
        : "";
+     const codigo = item.code && !String(item.message || "").includes(item.code)
+       ? '<div style="margin-top:2px;color:var(--muted);font-size:.9em;">Código do erro: ' + escaparHtml(item.code) + "</div>"
+       : "";
      return '<li style="border:1px solid var(--border,#e2e8e4);border-radius:12px;padding:10px 12px;">' +
        '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;">' +
        "<strong>" + escaparHtml(quando) + "</strong>" +
        '<span style="color:' + cor + ';font-weight:700;">' + (sucesso ? "✓ " : "✕ ") + rotulo + "</span></div>" +
        '<div style="margin-top:4px;line-height:1.5;overflow-wrap:anywhere;">' + escaparHtml(item.message || "") + "</div>" +
-       versao + "</li>";
+       codigo + versao + "</li>";
    }).join("");
    mostrarJanela("Histórico de sincronização",
      '<p style="margin:0 0 12px;color:var(--muted);">Operações registradas neste dispositivo.</p>' +
@@ -317,7 +324,11 @@
    // Erro da nuvem não é desconexão: mantém a conta como está e só avisa.
    const user = window.MeuCadernoCloud?.state?.user || null;
    renderGoogleAccount(user);
-   const message = e.detail?.message || "Algo deu errado ao falar com a nuvem. Confira a internet e tente de novo; seus dados locais não foram alterados.";
+   const bruto = e.detail?.message || "Algo deu errado ao falar com a nuvem. Confira a internet e tente de novo; seus dados locais não foram alterados.";
+   const code = e.detail?.code || "";
+   const message = code && !String(bruto).includes(code)
+     ? bruto + " (código do erro: " + code + ")"
+     : bruto;
    if(connectionState && user){ connectionState.textContent = "● Conta Google conectada — a nuvem falhou agora"; connectionState.style.color = "#b45309"; }
    if(status) status.textContent = "● " + message;
  });

@@ -41,7 +41,14 @@ const ERROR_MESSAGES = {
   "storage/invalid-format":"Esse anexo não foi aceito pela nuvem. Tente outro arquivo."
 };
 function makeError(message, code) {
-  const error = new Error(message);
+  // O aviso em português simples sempre carrega o código original do
+  // erro no fim, para a próxima falha ser identificável no aviso e no
+  // histórico de sincronização (ex.: "código do erro: invalid-argument").
+  const text = String(message || "");
+  const shown = code && !text.includes(code)
+    ? `${text} (código do erro: ${code})`
+    : text;
+  const error = new Error(shown);
   if (code) error.code = code;
   error.friendly = true;
   return error;
@@ -641,15 +648,57 @@ async function locateBadChunkIds(ids, expectedLengths, probeBatch) {
   return bad;
 }
 function chunkBatchProbe(firestore, chunksRef, validateBytes) {
-  const { query, where, documentId, getCountFromServer, getAggregateFromServer, count, sum } = firestore;
-  return async batch => {
-    const byIds = query(chunksRef, where(documentId(), "in", batch));
-    if (validateBytes) {
-      const data = (await getAggregateFromServer(byIds, { docs:count(), totalBytes:sum("byteLength") })).data();
-      return { count:data.docs, totalBytes:data.totalBytes };
+  const { query, where, documentId, getCountFromServer, getAggregateFromServer, count, sum, getDoc, getDocs, doc } = firestore;
+  // Reserva: se a consulta de agregação responder erro (invalid-argument
+  // ou qualquer outra falha dela), a conferência cai automaticamente
+  // para a leitura direta dos documentos do lote, um a um, e a
+  // sincronização segue sem travar. Existência e tamanho (byteLength)
+  // continuam conferidos do mesmo jeito nos dois caminhos. Depois da
+  // primeira falha, os lotes seguintes já vão direto pela reserva, sem
+  // repetir a agregação que falhou. Se a leitura direta também falhar
+  // (ex.: permissão negada), esse erro sobe — ele é o erro de verdade.
+  let aggregateFailed = false;
+  async function directProbe(batch) {
+    let items;
+    if (typeof getDoc === "function" && typeof doc === "function") {
+      const snaps = await Promise.all(batch.map(id => getDoc(doc(chunksRef, id))));
+      items = snaps.map((snap, index) => {
+        const exists = typeof snap?.exists === "function" ? snap.exists() : !!snap?.exists;
+        return exists ? { id:batch[index], data:typeof snap.data === "function" ? snap.data() : snap.data } : null;
+      }).filter(Boolean);
+    } else {
+      const snap = await getDocs(query(chunksRef, where(documentId(), "in", batch)));
+      const wanted = new Set(batch);
+      items = (snap.docs || [])
+        .filter(item => wanted.has(item.id))
+        .map(item => ({ id:item.id, data:typeof item.data === "function" ? item.data() : item.data }));
     }
-    const data = (await getCountFromServer(byIds)).data();
-    return { count:data.count, totalBytes:null };
+    let totalBytes = 0;
+    let bytesKnown = true;
+    for (const item of items) {
+      const length = item.data?.byteLength;
+      if (Number.isFinite(length)) totalBytes += length;
+      else bytesKnown = false;
+    }
+    // byteLength ausente/errado: totalBytes null nunca bate com a soma
+    // esperada, então o lote é dividido até isolar o bloco ruim.
+    return { count:items.length, totalBytes:bytesKnown ? totalBytes : null };
+  }
+  return async batch => {
+    if (!aggregateFailed) {
+      try {
+        const byIds = query(chunksRef, where(documentId(), "in", batch));
+        if (validateBytes) {
+          const data = (await getAggregateFromServer(byIds, { docs:count(), totalBytes:sum("byteLength") })).data();
+          return { count:data.docs, totalBytes:data.totalBytes };
+        }
+        const data = (await getCountFromServer(byIds)).data();
+        return { count:data.count, totalBytes:null };
+      } catch (_) {
+        aggregateFailed = true;
+      }
+    }
+    return directProbe(batch);
   };
 }
 // Blocos da lista que sumiram da nuvem (ou, com expectedLengths, também os
