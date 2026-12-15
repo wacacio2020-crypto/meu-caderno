@@ -18,6 +18,9 @@
      "auth/unauthorized-domain":"Este endereço ainda não está autorizado no Firebase. Em Authentication → Configurações → Domínios autorizados, adicione meu-caderno-app-fb5f2.web.app.",
      "auth/operation-not-allowed":"O login com Google ainda não está ativado no Firebase. Em Authentication → Método de login, ative o Google.",
      "auth/network-request-failed":"Sem conexão com a internet. Verifique a rede e tente de novo.",
+     "auth/popup-blocked":"O navegador bloqueou a janelinha do Google. Permita popups deste site e toque de novo.",
+     "auth/no-user-after-popup":"O Google não confirmou a conta. Permita popups e cookies deste site e toque de novo.",
+     "auth/redirect-no-user":"O Google não confirmou a conta ao voltar para o Meu Caderno. Permita popups e cookies deste site e toque de novo.",
      "permission-denied":"O Firestore recusou o acesso. Confira se as regras do Firestore foram publicadas no console do Firebase.",
      "unavailable":"A nuvem está indisponível agora. Tente de novo em alguns minutos."
    };
@@ -93,14 +96,39 @@
  googleButton?.addEventListener("click", async () => {
    const cloud = window.MeuCadernoCloud;
    if (!cloud?.state?.ready) {
-     alert("O Firebase ainda não está configurado. Consulte as instruções desta etapa.");
+     const message = "A conexão com o Google ainda está iniciando. Aguarde alguns segundos e toque de novo.";
+     if(status) status.textContent = "● " + message;
+     alert(message);
      return;
    }
    googleButton.disabled = true;
-   try { await cloud.signInGoogle(); }
-   catch (error) {
-     alert("Não foi possível entrar com Google: " + friendlyError(error));
+   googleButton.textContent = "Conectando…";
+   if(connectionState){ connectionState.textContent = "● Conectando com o Google… escolha sua conta na janelinha."; connectionState.style.color = "var(--muted)"; }
+   if(status) status.textContent = "● Conectando…";
+   // Se a janelinha não responder, avisa em vez de ficar mudo para sempre.
+   const watchdog = setTimeout(() => {
+     if (!window.MeuCadernoCloud?.state?.user && status) {
+       status.textContent = "● Ainda aguardando o Google confirmar. Se a janelinha fechou e nada mudou, permita popups e cookies deste site e toque de novo.";
+     }
+   }, 60000);
+   try {
+     const result = await cloud.signInGoogle();
+     const user = result?.user || cloud.state.user || null;
+     if (!user) throw new Error("O Google não confirmou a conta. Tente de novo.");
+     renderGoogleAccount({ uid:user.uid, displayName:user.displayName, email:user.email, photoURL:user.photoURL });
+     if(status) status.textContent = "● Conta Google conectada. Sincronizando suas notas…";
+   } catch (error) {
+     const message = friendlyError(error);
      renderGoogleAccount(cloud.state.user || null);
+     if(connectionState){ connectionState.textContent = "● Não conectou: " + message; connectionState.style.color = "#b45309"; }
+     if(status) status.textContent = "● Não foi possível conectar: " + message;
+     alert("Não foi possível entrar com Google: " + message);
+   } finally {
+     clearTimeout(watchdog);
+     if (!window.MeuCadernoCloud?.state?.user) {
+       googleButton.disabled = false;
+       googleButton.textContent = "Conectar Google para sincronizar";
+     }
    }
  });
  function showLocal(){ 

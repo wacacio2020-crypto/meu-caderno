@@ -23,15 +23,25 @@ async function initialize() {
     state.auth = authMod.getAuth(state.app);
     state.db = storeMod.getFirestore(state.app);
     state.storage = storageMod.getStorage(state.app);
+    // Sessão guardada neste navegador, para continuar conectado ao reabrir.
+    try { await authMod.setPersistence(state.auth, authMod.browserLocalPersistence); } catch (_) {}
     state.ready = true;
-    authMod.onAuthStateChanged(state.auth, user => {
-      state.user = user || null;
-      window.dispatchEvent(new CustomEvent("meu-caderno-auth", {
-        detail:{ signedIn:!!user, user:user ? { uid:user.uid, displayName:user.displayName, email:user.email, photoURL:user.photoURL } : null }
-      }));
-    });
-    // Conclui eventual login iniciado por redirecionamento e informa erros de retorno.
-    authMod.getRedirectResult(state.auth).catch(error => {
+    authMod.onAuthStateChanged(state.auth, user => announceAuth(user));
+    // Conclui eventual login iniciado por redirecionamento. Se voltamos de um
+    // redirecionamento e nenhuma conta veio, isso é erro visível, nunca silêncio:
+    // era exatamente o sintoma "parece conectar, mas nada acontece".
+    authMod.getRedirectResult(state.auth).then(result => {
+      const pending = sessionStorage.getItem("meu-caderno-login-pendente");
+      sessionStorage.removeItem("meu-caderno-login-pendente");
+      if (result?.user) announceAuth(result.user);
+      else if (pending && !state.auth.currentUser) {
+        const error = new Error("O Google não confirmou a conta ao voltar para o Meu Caderno. Toque em Conectar Google para sincronizar e tente de novo; se repetir, permita popups e cookies deste site no navegador.");
+        error.code = "auth/redirect-no-user";
+        state.error = error;
+        window.dispatchEvent(new CustomEvent("meu-caderno-auth-error", {detail:{message:error.message, code:error.code}}));
+      }
+    }).catch(error => {
+      sessionStorage.removeItem("meu-caderno-login-pendente");
       state.error = error;
       window.dispatchEvent(new CustomEvent("meu-caderno-auth-error", {detail:{message:error.message, code:error.code}}));
     });
@@ -43,6 +53,13 @@ async function initialize() {
   }
 }
 
+// Avisa a interface na hora, sem depender só do ouvinte de autenticação.
+function announceAuth(user) {
+  state.user = user || null;
+  window.dispatchEvent(new CustomEvent("meu-caderno-auth", {
+    detail:{ signedIn:!!user, user:user ? { uid:user.uid, displayName:user.displayName, email:user.email, photoURL:user.photoURL } : null }
+  }));
+}
 function googleProvider(prompt) {
   const { GoogleAuthProvider } = state.authMod;
   const provider = new GoogleAuthProvider();
@@ -55,10 +72,23 @@ function googleProvider(prompt) {
 // só como reserva, se a janela for bloqueada.
 async function popupOrRedirect(popupFn, redirectFn) {
   try {
-    return await popupFn();
+    const result = await popupFn();
+    // Janela fechou "com sucesso" mas sem conta: nunca fingir que conectou.
+    const user = result?.user || state.auth?.currentUser || null;
+    if (!user) {
+      const error = new Error("O Google não confirmou a conta. Toque em Conectar Google para sincronizar e tente de novo; se repetir, permita popups e cookies deste site no navegador.");
+      error.code = "auth/no-user-after-popup";
+      throw error;
+    }
+    announceAuth(user);
+    return result;
   } catch (error) {
     const fallback = ["auth/popup-blocked", "auth/operation-not-supported-in-this-environment", "auth/web-storage-unsupported"];
-    if (fallback.includes(error?.code)) return redirectFn();
+    if (fallback.includes(error?.code)) {
+      // Marca que saímos para o Google: na volta, sem conta = erro visível.
+      try { sessionStorage.setItem("meu-caderno-login-pendente", "1"); } catch (_) {}
+      return redirectFn();
+    }
     throw error;
   }
 }
