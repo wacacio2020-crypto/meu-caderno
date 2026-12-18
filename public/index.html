@@ -972,7 +972,7 @@ body.dark #items .note-drag-handle:hover {background:#294535;color:#d9f2df}
 </div>
 <div class="app" id="app"><aside class="side"><div class="brand"><div class="mark">▤</div><span>Meu Caderno</span></div><div class="profile" id="sideProfile" role="button" tabindex="0" title="Conta Google e sincronização" style="cursor:pointer;display:flex;align-items:center;gap:9px"><img id="sideAvatar" alt="Foto da conta Google" referrerpolicy="no-referrer" style="display:none;width:34px;height:34px;border-radius:50%;object-fit:cover;flex:0 0 auto"><span style="min-width:0"><span id="sideUserName" style="display:block;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Meu espaço pessoal</span><span id="sideUserEmail" style="display:block;font-size:11px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Google não conectado</span><span id="sideSyncState" style="display:block;font-size:10px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">● Modo local — toque para conectar</span></span><span style="margin-left:auto">⌄</span></div><input class="search" id="search" placeholder="⌕  Pesquisar notas..."><button id="advancedSearch" style="background:transparent;border:0;color:#aab4ad;text-align:left;padding:0 4px;cursor:pointer;font-size:11px">⌕ Busca avançada</button><button class="new" id="new">＋ <span>Nova Nota</span></button><button class="new" id="newFromTemplate" style="margin-top:7px;background:#303a34">▧ <span>Usar modelo</span></button><button class="quick-capture-trigger" id="quickCaptureOpen" type="button" title="Captura rápida (Ctrl+Shift+N)">✎ <span>Captura rápida</span><kbd>Ctrl ⇧ N</kbd></button>
 <nav class="nav"><button class="active" data-view="all"><span class="ico">▤</span><span class="txt">Todas as notas</span></button><button data-view="favorites"><span class="ico">★</span><span class="txt">Favoritas</span></button><button data-view="inbox"><span class="ico">⇣</span><span class="txt">Caixa de entrada</span></button><button data-view="pinned"><span class="ico">⌖</span><span class="txt">Fixadas</span></button><button data-view="archive"><span class="ico">▤</span><span class="txt">Arquivo</span></button><button data-view="projects"><span class="ico">▦</span><span class="txt">Projetos</span></button><button data-view="calendar"><span class="ico">▦</span><span class="txt">Calendário</span></button><button data-view="stats"><span class="ico">▥</span><span class="txt">Estatísticas</span></button><button data-view="tags"><span class="ico">♧</span><span class="txt">Etiquetas</span></button><button data-view="tasks"><span class="ico">☑</span><span class="txt">Tarefas</span></button><button data-view="attachments"><span class="ico">📎</span><span class="txt">Anexos</span></button><button data-view="trash"><span class="ico">▣</span><span class="txt">Lixeira</span></button></nav>
-<div><div class="side-label">CADERNOS <button id="addBook" style="float:right;color:#cbd2ce;background:none;border:0">＋</button></div><div class="books" id="books"></div><div class="side-label" style="margin-top:8px;display:flex;align-items:center;justify-content:space-between">ETIQUETAS <button id="manageTags" title="Gerenciar etiquetas" style="color:#cbd2ce;background:none;border:0;cursor:pointer;font-size:15px">⚙</button></div><div class="books" id="tagcloud"></div></div><div class="sidefoot">MEU CADERNO · WEB<br><span id="mcAppVersion">Versão 2026-12-17-1</span><br><button id="theme" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☼ Tema claro</button><button id="mcSecuritySettings" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">🔒 Segurança e bloqueio</button><button id="cloudAccount" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☁ Conta e sincronização</button><button id="commands" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⌘ Buscar ação ou nota</button><button id="backup" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇩ Fazer backup</button><button id="restore" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇧ Restaurar backup</button><input id="restoreFile" type="file" accept="application/json,.json" hidden></div></aside>
+<div><div class="side-label">CADERNOS <button id="addBook" style="float:right;color:#cbd2ce;background:none;border:0">＋</button></div><div class="books" id="books"></div><div class="side-label" style="margin-top:8px;display:flex;align-items:center;justify-content:space-between">ETIQUETAS <button id="manageTags" title="Gerenciar etiquetas" style="color:#cbd2ce;background:none;border:0;cursor:pointer;font-size:15px">⚙</button></div><div class="books" id="tagcloud"></div></div><div class="sidefoot">MEU CADERNO · WEB<br><span id="mcAppVersion">Versão 2026-12-18-1</span><br><button id="theme" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☼ Tema claro</button><button id="mcSecuritySettings" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">🔒 Segurança e bloqueio</button><button id="cloudAccount" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☁ Conta e sincronização</button><button id="commands" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⌘ Buscar ação ou nota</button><button id="backup" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇩ Fazer backup</button><button id="restore" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇧ Restaurar backup</button><input id="restoreFile" type="file" accept="application/json,.json" hidden></div></aside>
 <section class="middle"><header class="listhead"><h1 id="heading">Todas as notas</h1><div class="listmeta"><span id="count">0 notas</span><div class="sorts"><button id="sortDate">☷</button><button id="sortTitle">A↕</button></div></div></header><div id="noteOccurrencePanel" class="note-occurrence-panel"></div><div id="bulkToolbar" style="display:none;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--panel);gap:6px;align-items:center;flex-wrap:wrap">
  <strong id="bulkCount" style="font-size:12px;margin-right:auto">0 selecionadas</strong>
  <button id="bulkSelectAll">Selecionar visíveis</button><button id="bulkFavorite">Favoritar</button><button id="bulkArchive">Arquivar</button><button id="bulkMove">Mover</button><button id="bulkDelete">Excluir</button><button id="bulkClear" title="Limpar seleção">×</button>
@@ -1460,7 +1460,7 @@ function render(){
 renderNoteOccurrences();
 if(view==='attachments'){renderAttachments();return}
 $('#app').classList.remove('attachments-mode');
-if(view==='projects'){renderProjects();return}if(view==='calendar'){renderCalendar();return}if(view==='stats'){renderStats();return}let arr=filtered();$('#heading').textContent=bookFilter|| (tagFilter?'# '+tagFilter:({all:'Todas as notas',recent:'Recentes',favorites:'Favoritas',inbox:'Caixa de entrada',pinned:'Notas fixadas',secret:'Notas com senha',withtasks:'Notas com tarefas',archive:'Arquivo',trash:'Lixeira',tags:'Todas as etiquetas'}[view]||'Todas as notas'));$('#count').textContent=arr.length+' notas'+(tagFilters.length?' · '+tagFilters.length+' etiquetas ativas':'')+(advancedSearchCriteria?' · filtros avançados ativos':'');$('#items').innerHTML=arr.length?arr.map((n,i)=>`<article draggable="false" class="item ${n.id===id?'active':''} ${selectedNoteIds.has(n.id)?'bulk-selected':''} ${n.image?'has-thumb':'no-thumb'}" data-id="${n.id}"><span class="note-drag-handle" data-drag-handle title="Arraste para outro caderno ou para reordenar" aria-label="Arrastar nota">⠿</span><input class="item-select" type="checkbox" data-select-note="${n.id}" ${selectedNoteIds.has(n.id)?'checked':''} aria-label="Selecionar nota"><div class="item-main"><h3>${esc(n.title||'Sem título')}</h3><p>${esc((n.html||'').replace(/<[^>]+>/g,' ').slice(0,115)||'Comece a escrever...')}</p><small>${esc(n.book)} · ${new Date(n.updated).toLocaleDateString('pt-BR')}</small><div class="itemflags">${n.pinned?'<span>⌖ Fixada</span>':''}${n.archived?'<span>Arquivada</span>':''}</div></div>${n.image?`<img class="thumb" src="${n.image}" alt="">`:''}<div class="item-actions" aria-label="Ações da nota"><button type="button" data-note-action="pin" title="${n.pinned?'Desafixar nota':'Fixar nota'}" aria-label="${n.pinned?'Desafixar nota':'Fixar nota'}" aria-pressed="${!!n.pinned}" class="${n.pinned?'is-on':''}"><svg class="mc-pin-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3.5h8l-1.2 5.1 2.7 2.7v1.2H6.5v-1.2l2.7-2.7L8 3.5Z"/><path d="M12 12.5v8"/></svg></button><button type="button" data-note-action="favorite" title="${n.favorite?'Remover dos favoritos':'Favoritar nota'}" aria-label="${n.favorite?'Remover dos favoritos':'Favoritar nota'}" aria-pressed="${!!n.favorite}" class="${n.favorite?'is-on favorite-on':''}">${n.favorite?'★':'☆'}</button><button type="button" data-note-action="move" title="Mover para outro caderno" aria-label="Mover nota para outro caderno">⇢</button><button type="button" data-note-action="up" title="Mover nota para cima" aria-label="Mover nota para cima" ${i===0?'disabled':''}>▲</button><button type="button" data-note-action="down" title="Mover nota para baixo" aria-label="Mover nota para baixo" ${i===arr.length-1?'disabled':''}>▼</button></div></article>`).join(''):'<div class="empty">Nenhuma nota nesta visualização.</div>';$$('.item').forEach(e=>e.onclick=ev=>{if(ev.target.closest('.item-select,[data-note-action]'))return;open(e.dataset.id)});
+if(view==='projects'){renderProjects();return}if(view==='calendar'){renderCalendar();return}if(view==='stats'){renderStats();return}let arr=filtered();$('#heading').textContent=bookFilter|| (tagFilter?'# '+tagFilter:({all:'Todas as notas',recent:'Recentes',favorites:'Favoritas',inbox:'Caixa de entrada',pinned:'Notas fixadas',secret:'Notas com senha',withtasks:'Notas com tarefas',archive:'Arquivo',trash:'Lixeira',tags:'Todas as etiquetas'}[view]||'Todas as notas'));$('#count').textContent=arr.length+(arr.length===1?' nota':' notas')+(tagFilters.length?' · '+tagFilters.length+' etiquetas ativas':'')+(advancedSearchCriteria?' · filtros avançados ativos':'');$('#items').innerHTML=arr.length?arr.map((n,i)=>`<article draggable="false" class="item ${n.id===id?'active':''} ${selectedNoteIds.has(n.id)?'bulk-selected':''} ${n.image?'has-thumb':'no-thumb'}" data-id="${n.id}"><span class="note-drag-handle" data-drag-handle title="Arraste para outro caderno ou para reordenar" aria-label="Arrastar nota">⠿</span><input class="item-select" type="checkbox" data-select-note="${n.id}" ${selectedNoteIds.has(n.id)?'checked':''} aria-label="Selecionar nota"><div class="item-main"><h3>${esc(n.title||'Sem título')}</h3><p>${esc((n.html||'').replace(/<[^>]+>/g,' ').slice(0,115)||'Comece a escrever...')}</p><small>${esc(n.book)} · ${new Date(n.updated).toLocaleDateString('pt-BR')}</small><div class="itemflags">${n.pinned?'<span>⌖ Fixada</span>':''}${n.archived?'<span>Arquivada</span>':''}</div></div>${n.image?`<img class="thumb" src="${n.image}" alt="">`:''}<div class="item-actions" aria-label="Ações da nota"><button type="button" data-note-action="pin" title="${n.pinned?'Desafixar nota':'Fixar nota'}" aria-label="${n.pinned?'Desafixar nota':'Fixar nota'}" aria-pressed="${!!n.pinned}" class="${n.pinned?'is-on':''}"><svg class="mc-pin-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3.5h8l-1.2 5.1 2.7 2.7v1.2H6.5v-1.2l2.7-2.7L8 3.5Z"/><path d="M12 12.5v8"/></svg></button><button type="button" data-note-action="favorite" title="${n.favorite?'Remover dos favoritos':'Favoritar nota'}" aria-label="${n.favorite?'Remover dos favoritos':'Favoritar nota'}" aria-pressed="${!!n.favorite}" class="${n.favorite?'is-on favorite-on':''}">${n.favorite?'★':'☆'}</button><button type="button" data-note-action="move" title="Mover para outro caderno" aria-label="Mover nota para outro caderno">⇢</button><button type="button" data-note-action="up" title="Mover nota para cima" aria-label="Mover nota para cima" ${i===0?'disabled':''}>▲</button><button type="button" data-note-action="down" title="Mover nota para baixo" aria-label="Mover nota para baixo" ${i===arr.length-1?'disabled':''}>▼</button></div></article>`).join(''):'<div class="empty">Nenhuma nota nesta visualização.</div>';$$('.item').forEach(e=>e.onclick=ev=>{if(ev.target.closest('.item-select,[data-note-action]'))return;open(e.dataset.id)});
  $$('[data-select-note]').forEach(c=>c.onchange=()=>{if(c.checked)selectedNoteIds.add(c.dataset.selectNote);else selectedNoteIds.delete(c.dataset.selectNote);refreshBulkToolbar();const card=c.closest('.item');card?.classList.toggle('bulk-selected',c.checked)});
  refreshBulkToolbar();
  renderBookTree();let tags=[...new Set(db.notes.filter(n=>!n.deleted).flatMap(n=>n.tags||[]))].sort((a,b)=>a.localeCompare(b));$('#tagcloud').innerHTML=tags.map(t=>`<button class="book" data-tagfilter="${esc(t)}" style="${tagFilter===t?'background:#3a403d;color:white':''}"><i class="tag-color-dot" style="background:${tagColor(t)}"></i><span>${esc(t)}</span></button>`).join('')||'<small style="color:#89928c;padding:8px">Sem etiquetas</small>'}
@@ -3346,7 +3346,7 @@ body.dark .mc-edit-badge-completed{background:#173d26;color:#8fe3ae;border-color
    Ao subir uma alteração nova: avançar MC_VERSION, o texto da lateral
    e o version.json, sempre os três juntos. */
 (function(){
-  var MC_VERSION='2026-12-17-1';
+  var MC_VERSION='2026-12-18-1';
   var dismissed=false, checking=false;
   function bar(){
     var b=document.getElementById('mcUpdateBar');
@@ -5426,7 +5426,7 @@ async function openBackupPayload(parsed,password){
   return {payload:parsed,data:data,integrity:integrity};
 }
 function backupCounts(data){
-  return (data.notes||[]).length+' notas · '+(data.books||[]).length+' cadernos · '+
+  return (data.notes||[]).length+((data.notes||[]).length===1?' nota':' notas')+' · '+(data.books||[]).length+((data.books||[]).length===1?' caderno':' cadernos')+' · '+
     (data.tasks||[]).length+' tarefas · '+(data.templates||[]).length+' modelos · '+
     (data.smartFolders||[]).length+' pastas inteligentes · '+
     (data.syncDeletedNotes||[]).length+' registros de apagadas';
@@ -7157,7 +7157,7 @@ render=function(){
     more.onclick=function(){listShown20+=listBatch20;render();};
     items.appendChild(more);
     var count=document.getElementById('count');
-    if(count)count.textContent=listTotal20+' notas'+(tagFilters.length?' · '+tagFilters.length+' etiquetas ativas':'');
+    if(count)count.textContent=listTotal20+(listTotal20===1?' nota':' notas')+(tagFilters.length?' · '+tagFilters.length+' etiquetas ativas':'');
   }
   decorateCards();
   renderActiveFilters();
@@ -9173,7 +9173,7 @@ function buildMoreContent(sheet){
   moreProxy(sheet,'⌘ Buscar ação ou nota',byId('commands'));
   moreProxy(sheet,'🌉 Ponte entre cadernos',byId('mcPonteBtn'));
   moreProxy(sheet,'⌨ Guia de atalhos',byId('mcShortcutsBtn'));
-  sheet.appendChild(make('div','mc-more-meta','Meu Caderno · Versão 2026-12-17-1'));
+  sheet.appendChild(make('div','mc-more-meta','Meu Caderno · Versão 2026-12-18-1'));
 }
 function openMore(){
   var panel=byId('mcMorePanel'),sheet=byId('mcMoreSheet');
@@ -9357,10 +9357,10 @@ function organizeSidebar(){
   var versionBox=make('div','mc-side-version');
   versionBox.textContent='Meu Caderno · Web · ';
   if(version){
-    version.textContent='Versão 2026-12-17-1';
+    version.textContent='Versão 2026-12-18-1';
     versionBox.appendChild(version);
   }else{
-    versionBox.appendChild(document.createTextNode('Versão 2026-12-17-1'));
+    versionBox.appendChild(document.createTextNode('Versão 2026-12-18-1'));
   }
   foot.appendChild(versionBox);
   if(restoreFile)foot.appendChild(restoreFile);
@@ -10682,7 +10682,7 @@ async function openDriveBackupPayload(parsed,password){
   return {payload:parsed,data:data,integrity:integrity};
 }
 function backupCountsText(data){
-  return (data.notes||[]).length+' notas · '+(data.books||[]).length+' cadernos · '+
+  return (data.notes||[]).length+((data.notes||[]).length===1?' nota':' notas')+' · '+(data.books||[]).length+((data.books||[]).length===1?' caderno':' cadernos')+' · '+
     (data.tasks||[]).length+' tarefas · '+(data.templates||[]).length+' modelos · '+
     (data.smartFolders||[]).length+' pastas inteligentes';
 }
@@ -11320,7 +11320,7 @@ document.addEventListener('click',function(e){
 })();
 </script>
 <style id="mc-celular-responsivo-style">
-/* ===== Celular de verdade (versão 2026-12-17-1) =====
+/* ===== Celular de verdade (versão 2026-12-18-1) =====
    Causas provadas em teste a 390px:
    1) Uma regra antiga escondia todas as vistas menos "Todas as notas"
       (.nav button:nth-child(n+3){display:none!important} vencia as regras
@@ -11484,5 +11484,817 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 else init();
 })();
 </script>
-<script src="./ponte.js?v=20261217-1"></script>
+<style id="mc-melhorias-20261218-style">
+/* ===== Melhorias 2026-12-18-1: barra organizada, letra por número,
+   prioridade/situação/vencimento e harmonia total com o tema =====
+   Só reorganiza e acrescenta: nenhuma função removida. Todas as cores
+   vêm das variáveis do tema ativo (--mc-*), com reserva neutra. */
+
+/* --- Barra do editor: sem rolagem lateral, sem botão escondido --- */
+.editor .mc-toolbar-wrap{overflow:visible!important}
+.editor .mc-toolbar-arrow{display:none!important}
+.editor .toolbar{
+  height:auto!important;min-height:47px;flex-wrap:wrap!important;
+  overflow:visible!important;justify-content:flex-start!important;
+  gap:4px;padding:6px 10px!important;
+  background:var(--mc-toolbar,var(--mc-paper,#fff))!important;
+  border-bottom:1px solid var(--mc-line,#e8ebe9)!important;
+}
+.editor .toolbar button,.editor .toolbar select{
+  color:var(--mc-text,#252a27)!important;background:transparent;
+  border:1px solid transparent;border-radius:7px;
+  padding:6px 8px;min-height:36px;font:inherit;font-size:13px;cursor:pointer;
+  white-space:nowrap;
+}
+.editor .toolbar button:hover{background:var(--mc-accent-soft,#eef5f0)!important}
+.editor .toolbar button.active{background:var(--mc-accent,#16a36a)!important;color:var(--mc-accent-text,#fff)!important}
+.editor .toolbar .mc-keep{display:inline-flex!important;align-items:center;gap:5px}
+.editor .toolbar .mc-menu-btn{border-color:var(--mc-line,#d8ded9)!important;background:var(--mc-card,#fff)!important;font-weight:650}
+.editor .toolbar .mc-menu-btn[aria-expanded="true"]{background:var(--mc-accent-soft,#e6f4ec)!important;border-color:var(--mc-focus,#169c4e)!important}
+#mcFontSizeSel{
+  width:64px;max-width:64px;text-align:center;font-weight:650;
+  border:1px solid var(--mc-line,#d8ded9)!important;background:var(--mc-input,#fff)!important;
+  color:var(--mc-text,#252a27)!important;
+}
+.editor .toolbar #pinNote svg{width:16px;height:16px;flex:none}
+body.mc-simple .editor .toolbar #mcInsertBtn,
+body.mc-simple .editor .toolbar #mcMoreBtn2,
+body.mc-simple .editor .toolbar #more{display:none!important}
+body.mc-simple .editor .toolbar .mc-keep{display:inline-flex!important}
+
+/* --- Menus Inserir / Mais / Nota: inteiros na tela, sem rolar por dentro --- */
+.mc-pop-menu{
+  position:fixed;z-index:14000;display:none;
+  width:min(560px,calc(100vw - 16px));
+  max-height:calc(100dvh - 16px);overflow:auto;
+  background:var(--mc-card,#fff);color:var(--mc-text,#252a27);
+  border:1px solid var(--mc-line,#d8ded9);border-radius:13px;
+  box-shadow:0 14px 40px var(--mc-shadow,rgba(0,0,0,.25));
+  padding:8px;box-sizing:border-box;
+}
+.mc-pop-menu.open{display:block}
+.mc-pop-menu .mc-pop-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.mc-pop-menu .mc-pop-title{
+  grid-column:1/-1;font-size:11px;font-weight:750;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--mc-muted,#6e7771);padding:8px 10px 3px;
+}
+.mc-pop-menu button.mc-menu-item,.mc-pop-menu .mc-menu-item{
+  display:flex!important;align-items:center;gap:8px;width:100%;
+  min-height:42px;padding:8px 10px;margin:0;
+  border:0;border-radius:8px;background:transparent!important;
+  color:var(--mc-text,#252a27)!important;font:inherit;font-size:13.5px;
+  text-align:left;cursor:pointer;white-space:normal;line-height:1.2;
+}
+.mc-pop-menu button.mc-menu-item:hover{background:var(--mc-accent-soft,#eef5f0)!important}
+.mc-pop-menu button.mc-menu-item.active{background:var(--mc-accent,#16a36a)!important;color:var(--mc-accent-text,#fff)!important}
+.mc-pop-menu .mc-menu-field{
+  display:flex;align-items:center;gap:8px;min-height:42px;padding:4px 10px;
+  font-size:13.5px;color:var(--mc-text,#252a27);
+}
+.mc-pop-menu .mc-menu-field select{
+  flex:1;min-width:0;min-height:36px;border:1px solid var(--mc-line,#d8ded9);
+  border-radius:8px;background:var(--mc-input,#fff);color:var(--mc-text,#252a27);
+  font:inherit;font-size:13.5px;padding:4px 8px;
+}
+.mc-pop-menu .mc-menu-danger{color:var(--mc-danger-text,#9b2c2c)!important}
+.mc-pop-menu .mc-menu-danger:hover{background:var(--mc-danger-bg,#fde8e8)!important}
+@media(max-width:430px){
+  .mc-pop-menu{width:calc(100vw - 12px)}
+  .mc-pop-menu button.mc-menu-item{font-size:12.5px;padding:6px 8px;min-height:38px}
+  .mc-pop-menu .mc-menu-field{min-height:38px;font-size:12.5px}
+  .mc-pop-menu .mc-pop-title{padding:6px 8px 2px}
+}
+
+/* --- Prioridade, situação e vencimento (discreto, no tema) --- */
+#mcNoteMeta{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;
+  padding:2px 0 10px;font-size:12.5px;color:var(--mc-muted,#6e7771);
+}
+#mcNoteMeta label{display:inline-flex;align-items:center;gap:6px}
+#mcNoteMeta select,#mcNoteMeta input[type="date"]{
+  min-height:32px;border:1px solid var(--mc-line,#d8ded9);border-radius:8px;
+  background:var(--mc-input,#fff);color:var(--mc-text,#252a27);
+  font:inherit;font-size:12.5px;padding:3px 7px;
+}
+#mcNoteMeta .mc-meta-clear{
+  border:0;background:transparent;color:var(--mc-focus,#169c4e);
+  cursor:pointer;font:inherit;font-size:12.5px;padding:4px 2px;
+}
+.mc-note-chip{
+  display:block;width:fit-content;max-width:100%;margin-top:5px;padding:2px 8px;border-radius:999px;
+  background:var(--mc-tag-bg,var(--mc-accent-soft,#e6f4ec));
+  color:var(--mc-tag-text,var(--mc-text,#252a27));
+  border:1px solid var(--mc-line,#d8ded9);font-size:11px;font-weight:600;line-height:1.5;
+}
+.mc-note-chip.mc-chip-overdue{background:var(--mc-danger-bg,#fde8e8);color:var(--mc-danger-text,#9b2c2c);border-color:var(--mc-danger-text,#9b2c2c)}
+.mc-note-chip.mc-chip-done{background:var(--mc-success-bg,#e2f5e9);color:var(--mc-success-text,#137333);border-color:var(--mc-success-text,#137333)}
+#items .item.active .mc-note-chip{background:var(--mc-accent-soft,#e6f4ec);color:var(--mc-text,#252a27)}
+
+/* --- Harmonia: nada com cor fixa destoando do tema --- */
+body[data-mc-theme-id] .modal{
+  background:var(--mc-card)!important;color:var(--mc-text)!important;
+  border:1px solid var(--mc-line)!important;box-shadow:0 18px 50px var(--mc-shadow)!important;
+}
+body[data-mc-theme-id] .modal input,body[data-mc-theme-id] .modal select,
+body[data-mc-theme-id] .modal textarea{
+  background:var(--mc-input)!important;color:var(--mc-text)!important;
+  border:1px solid var(--mc-line)!important;
+}
+body[data-mc-theme-id] .modal button:not(.green){
+  background:var(--mc-accent-soft)!important;color:var(--mc-text)!important;
+  border:1px solid var(--mc-line)!important;
+}
+body[data-mc-theme-id] .modal button.green{
+  background:var(--mc-accent)!important;color:var(--mc-accent-text)!important;border:0!important;
+}
+body[data-mc-theme-id] .mc-theme-card{
+  background:var(--mc-list)!important;color:var(--mc-text)!important;border-color:var(--mc-line)!important;
+}
+body[data-mc-theme-id] .mc-theme-card:hover{border-color:var(--mc-focus)!important}
+body[data-mc-theme-id] .mc-theme-card.active{
+  border-color:var(--mc-accent)!important;box-shadow:0 0 0 2px var(--mc-accent-soft)!important;
+  background:var(--mc-accent-soft)!important;
+}
+body[data-mc-theme-id] .mc-theme-name{color:var(--mc-text)!important}
+body[data-mc-theme-id] .mc-theme-kind{color:var(--mc-muted)!important}
+body[data-mc-theme-id] .mc-theme-preview{border-color:var(--mc-line)!important}
+/* Selinho de estado: acompanha o tema (sem amarelo fixo) */
+body[data-mc-theme-id] .mc-edit-badge-editing{
+  background:var(--mc-accent-soft)!important;color:var(--mc-focus)!important;border-color:var(--mc-focus)!important;
+}
+body[data-mc-theme-id] .mc-edit-badge-locked{
+  background:var(--mc-danger-bg)!important;color:var(--mc-danger-text)!important;border-color:var(--mc-danger-text)!important;
+}
+body[data-mc-theme-id] .mc-edit-badge-completed{
+  background:var(--mc-success-bg)!important;color:var(--mc-success-text)!important;border-color:var(--mc-success-text)!important;
+}
+.mc-edit-badge-editing{background:var(--mc-accent-soft,#e6f4ec);color:var(--mc-focus,#169c4e);border-color:var(--mc-focus,#169c4e)}
+/* Compartilhar e estrela no tema */
+body[data-mc-theme-id] .share{
+  border:1px solid var(--mc-focus)!important;background:var(--mc-card)!important;color:var(--mc-focus)!important;
+}
+body[data-mc-theme-id] #items .item-actions button.favorite-on{
+  color:var(--mc-focus)!important;background:var(--mc-accent-soft)!important;border-color:var(--mc-focus)!important;
+}
+/* Botão Captura sem quebrar */
+.side .mc-quick-row{grid-template-columns:.82fr 1fr 1.18fr!important}
+.side .mc-quick-row button{white-space:nowrap!important;overflow:hidden;text-overflow:clip;font-size:10.5px!important;letter-spacing:-.2px;padding:7px 1px!important}
+/* Ponte achável na lateral do computador */
+.side .sidefoot #mcPonteBtn{
+  display:flex!important;align-items:center;gap:7px;width:100%;
+  padding:9px 10px;margin:2px 0;border:1px solid var(--mc-side-hover,#315b48);
+  border-radius:8px;background:var(--mc-side-hover,#20553e);
+  color:var(--mc-side-text,#fff);font:inherit;font-weight:650;cursor:pointer;text-align:left;
+}
+.side .sidefoot #mcPonteBtn:hover{filter:brightness(1.15)}
+@media(max-width:900px){.side .sidefoot #mcPonteBtn{display:flex!important}}
+</style>
+<script id="mc-melhorias-20261218">
+/* ===== Melhorias 2026-12-18-1 (camada final, reversível) =====
+   1. Barra do editor organizada: essencial visível com nome,
+      Inserir ▾ / Mais ▾ / ••• Nota com os mesmos botões de sempre
+      (movidos, não recriados — nenhum clique muda).
+   2. Tamanho da letra por número (8–72, normal 12), primeiro item.
+   3. Prioridade, situação e vencimento na nota (sincroniza e viaja
+      pela ponte nos campos priority/status/dueDate da casa comum).
+   4. Harmonia com o tema, "1 nota", nota vazia não fica, ponte visível.
+   Segurança, PIN, Google só dentro, sincronização e Drive intactos. */
+(function(){
+'use strict';
+function q(s,r){return (r||document).querySelector(s);}
+function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function byId(id){return document.getElementById(id);}
+function cur(){try{return typeof current==='function'?current():null;}catch(e){return null;}}
+function persistNow(){try{if(typeof persist==='function')persist();}catch(e){}}
+function renderNow(){try{if(typeof render==='function')render();}catch(e){}}
+
+/* ---------- valores comuns (casa da ponte) ---------- */
+function normPriority(v){
+  v=String(v||'').toLowerCase();
+  if(v==='alta'||v==='high')return 'alta';
+  if(v==='media'||v==='média'||v==='medium')return 'media';
+  if(v==='baixa'||v==='low')return 'baixa';
+  return null;
+}
+function normStatus(v){
+  v=String(v||'').toLowerCase();
+  if(v==='fazer'||v==='a-fazer'||v==='a fazer'||v==='todo')return 'fazer';
+  if(v==='fazendo'||v==='doing'||v==='em andamento')return 'fazendo';
+  if(v==='feito'||v==='feita'||v==='done')return 'feito';
+  return null;
+}
+var PRIORITY_LABEL={alta:'Prioridade alta',media:'Prioridade média',baixa:'Prioridade baixa'};
+var STATUS_LABEL={fazer:'A fazer',fazendo:'Fazendo',feito:'Feita'};
+
+/* ---------- menus ---------- */
+var MENUS={};
+function makeMenu(key,title){
+  if(MENUS[key])return MENUS[key];
+  var m=document.createElement('div');
+  m.className='mc-pop-menu';m.id='mcMenu-'+key;m.setAttribute('role','menu');
+  m.setAttribute('aria-label',title);
+  m.innerHTML='<div class="mc-pop-grid"></div>';
+  document.body.appendChild(m);
+  MENUS[key]={el:m,grid:m.firstChild,btn:null};
+  return MENUS[key];
+}
+function menuTitle(key,text){
+  var d=document.createElement('div');d.className='mc-pop-title';d.textContent=text;
+  MENUS[key].grid.appendChild(d);return d;
+}
+function closeMenus(except){
+  Object.keys(MENUS).forEach(function(k){
+    if(k===except)return;
+    MENUS[k].el.classList.remove('open');
+    if(MENUS[k].btn)MENUS[k].btn.setAttribute('aria-expanded','false');
+  });
+}
+function placeMenu(key){
+  var menu=MENUS[key],btn=menu.btn;if(!btn)return;
+  var r=btn.getBoundingClientRect(),mw=menu.el.offsetWidth,mh=menu.el.offsetHeight;
+  var left=Math.min(Math.max(8,r.left),Math.max(8,window.innerWidth-mw-8));
+  var top=r.bottom+6;
+  if(top+mh>window.innerHeight-8)top=Math.max(8,r.top-mh-6);
+  menu.el.style.left=left+'px';menu.el.style.top=top+'px';
+}
+function toggleMenu(key){
+  var menu=MENUS[key],open=menu.el.classList.contains('open');
+  closeMenus();
+  if(open)return;
+  if(key==='nota')refreshNoteMenu();
+  menu.el.classList.add('open');
+  if(menu.btn)menu.btn.setAttribute('aria-expanded','true');
+  placeMenu(key);
+}
+document.addEventListener('click',function(e){
+  if(e.target.closest&&e.target.closest('.mc-pop-menu,.mc-menu-btn,#more'))return;
+  closeMenus();
+},true);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenus();});
+window.addEventListener('resize',function(){closeMenus();});
+/* Clicar num item fecha o menu (o clique original continua valendo).
+   Exceção: campos (fonte) e itens marcados para ficar. */
+document.addEventListener('click',function(e){
+  var item=e.target.closest&&e.target.closest('.mc-pop-menu button.mc-menu-item');
+  if(item&&!item.hasAttribute('data-keep-open'))setTimeout(closeMenus,30);
+},true);
+
+/* Move um botão existente para o menu, com nome visível. */
+function moveToMenu(key,btn,label,opts){
+  if(!btn)return btn;
+  if(btn.getAttribute('data-mc-menu')===key){if(label)btn.setAttribute('data-mc-label',label);applyLabel(btn);return btn;}
+  opts=opts||{};
+  btn.classList.add('mc-menu-item');
+  if(opts.danger)btn.classList.add('mc-menu-danger');
+  btn.setAttribute('data-mc-menu',key);
+  if(label)btn.setAttribute('data-mc-label',label);
+  applyLabel(btn);
+  MENUS[key].grid.appendChild(btn);
+  return btn;
+}
+function applyLabel(btn){
+  var label=btn.getAttribute('data-mc-label');
+  if(label&&btn.textContent.trim()!==label)btn.textContent=label;
+}
+function proxyItem(key,label,fn,opts){
+  opts=opts||{};
+  var b=document.createElement('button');
+  b.type='button';b.className='mc-menu-item'+(opts.danger?' mc-menu-danger':'');
+  b.textContent=label;if(opts.id)b.id=opts.id;
+  b.addEventListener('click',fn);
+  MENUS[key].grid.appendChild(b);
+  return b;
+}
+function clickId(id){var b=byId(id);if(b)b.click();}
+
+/* ---------- barra organizada ---------- */
+var INSERT_ITEMS=[
+  ['attach','📎 Anexo (arquivo, foto, PDF)'],
+  ['audioNoteButton','🎙 Áudio (gravar e transcrever)'],
+  ['importDocs','⇧ Importar texto (.txt/.md)'],
+  ['table','▦ Tabela'],
+  ['mcTable2','▦ Tabela com linhas e colunas'],
+  ['checklist','☑ Lista de tarefas'],
+  ['link','🔗 Link'],
+  ['quote','❞ Citação'],
+  ['rule','― Linha divisória'],
+  ['highlight','▨ Destacar texto'],
+  ['mcMark','🖍 Marca-texto'],
+  ['mcTextColor','🎨 Cor do texto'],
+  ['mcEmoji','😀 Emoji'],
+  ['mcDateTime','🕐 Data e hora'],
+  ['mcCallout','💡 Bloco de destaque'],
+  ['mcDrawBtn','✏️ Desenhar à mão'],
+  ['mcOcrBtn','📷 Ler foto (OCR)'],
+  ['mcPasswordFieldBtn','🔐 Campo de senha']
+];
+var MORE_ITEMS=[
+  ['mcAlignL','⇤ Alinhar à esquerda'],
+  ['mcAlignC','⇔ Centralizar'],
+  ['mcAlignR','⇥ Alinhar à direita'],
+  ['mcAlignJ','☰ Justificar'],
+  ['mcIndent','⇥| Aumentar recuo'],
+  ['mcOutdent','|⇤ Diminuir recuo'],
+  ['mcClearFmt','🧹 Limpar formatação'],
+  ['mcFontMinusBtn','A− Letra menor na tela'],
+  ['mcFontPlusBtn','A+ Letra maior na tela'],
+  ['findInNote','⌕ Localizar e substituir'],
+  ['outlineToggle','☷ Sumário da nota'],
+  ['mcSpeakBtn','🔊 Ouvir nota'],
+  ['mcTranslateBtn','🌐 Traduzir'],
+  ['mcCompareBtn','⚖ Comparar notas'],
+  ['mcRefBtn','📖 Nota de referência'],
+  ['mcFloatBtn','🗔 Janela flutuante'],
+  ['focusModeButton','◉ Modo foco'],
+  ['readingModeButton','▤ Modo leitura'],
+  ['mcReadingColBtn','▤ Leitura centrada'],
+  ['pomodoroButton','◷ Pomodoro (foco 25)'],
+  ['mcEmailBtn','✉ Exportar por e-mail'],
+  ['mcPngBtn','🖼 Exportar como PNG'],
+  ['mcSimpleBtn','✨ Modo Simples']
+];
+var NOTE_ITEMS=[
+  ['archiveNote',null],
+  ['historyNote','◷ Histórico de versões'],
+  ['linkNotes','↗ Relacionar notas'],
+  ['exportNote','⇩ Exportar nota'],
+  ['remind','◷ Lembrete'],
+  ['mcNoteSecretBtn','🔐 Senha da nota'],
+  ['mcColorBtn','🎨 Cor de fundo da nota']
+];
+var KNOWN={};
+INSERT_ITEMS.concat(MORE_ITEMS).concat(NOTE_ITEMS).forEach(function(p){KNOWN[p[0]]=1;});
+['enableNoteEditing','completeNoteEditing','pinNote','undo','redo','more','share',
+ 'block','font','size','file','importFiles','deleteNote'].forEach(function(id){KNOWN[id]=1;});
+
+var favBtn=null,pinLabelSpan=null;
+function refreshPinFav(){
+  var n=cur();
+  var pin=byId('pinNote');
+  if(pin){
+    pin.classList.toggle('active',!!(n&&n.pinned));
+    if(pinLabelSpan)pinLabelSpan.textContent=(n&&n.pinned)?'Fixada':'Fixar';
+    pin.title=(n&&n.pinned)?'Desafixar nota':'Fixar nota';
+  }
+  if(favBtn){
+    var fav=!!(n&&n.favorite);
+    favBtn.textContent=fav?'★ Favorita':'☆ Favoritar';
+    favBtn.classList.toggle('active',fav);
+    favBtn.title=fav?'Desfavoritar nota':'Favoritar nota';
+  }
+}
+function toggleFavorite(){
+  var n=cur();if(!n)return;
+  n.favorite=!n.favorite;n.updated=new Date().toISOString();
+  persistNow();refreshPinFav();renderNow();
+}
+
+var notaFavItem=null,notaPinItem=null,notaArchiveItem=null;
+function refreshNoteMenu(){
+  var n=cur();
+  if(notaFavItem)notaFavItem.textContent=(n&&n.favorite)?'☆ Desfavoritar':'☆ Favoritar';
+  if(notaPinItem)notaPinItem.textContent=(n&&n.pinned)?'📌 Desafixar':'📌 Fixar';
+  var arch=byId('archiveNote');
+  if(arch)applyLabel(arch);
+  refreshPinFav();refreshMeta();
+}
+
+function organizeToolbar(){
+  var tb=q('.editor .toolbar');if(!tb)return false;
+  makeMenu('inserir','Inserir');makeMenu('mais','Mais');makeMenu('nota','Opções da nota');
+
+  /* Seletor de letra por número: PRIMEIRO item da barra */
+  var sizeSel=byId('mcFontSizeSel');
+  if(!sizeSel){
+    sizeSel=document.createElement('select');
+    sizeSel.id='mcFontSizeSel';sizeSel.className='mc-keep';
+    sizeSel.title='Tamanho da letra (normal: 12)';
+    sizeSel.setAttribute('aria-label','Tamanho da letra');
+    var sizes=[8,9,10,11,12,14,16,18,20,22,24,26,28,32,36,48,72];
+    sizeSel.innerHTML='<option value=""></option>'+sizes.map(function(s){
+      return '<option value="'+s+'">'+s+'</option>';}).join('');
+    sizeSel.value='12';
+    sizeSel.addEventListener('change',function(){
+      if(sizeSel.value)applyFontSize(parseInt(sizeSel.value,10));
+    });
+    sizeSel.addEventListener('mousedown',saveSelection);
+  }
+
+  /* Botões dos menus */
+  function menuBtn(id,label,key){
+    var b=byId(id);
+    if(!b){
+      b=document.createElement('button');b.type='button';b.id=id;
+      b.className='mc-keep mc-menu-btn';b.textContent=label;
+      b.setAttribute('aria-haspopup','true');b.setAttribute('aria-expanded','false');
+      b.addEventListener('mousedown',saveSelection);
+      b.addEventListener('click',function(){toggleMenu(key);});
+    }
+    MENUS[key].btn=b;
+    return b;
+  }
+  var insertBtn=menuBtn('mcInsertBtn','＋ Inserir ▾','inserir');
+  var moreBtn=menuBtn('mcMoreBtn2','Mais ▾','mais');
+
+  /* Favoritar com nome, visível */
+  if(!favBtn){
+    favBtn=document.createElement('button');
+    favBtn.type='button';favBtn.id='mcFavBtn';favBtn.className='mc-keep';
+    favBtn.textContent='☆ Favoritar';
+    favBtn.addEventListener('click',toggleFavorite);
+  }
+  /* Fixar com nome, visível (mesmo botão de sempre) */
+  var pin=byId('pinNote');
+  if(pin&&!pinLabelSpan){
+    pinLabelSpan=document.createElement('span');pinLabelSpan.textContent='Fixar';
+    pin.appendChild(pinLabelSpan);
+  }
+  if(pin)pin.classList.add('mc-keep');
+
+  /* ••• Nota: mesmo botão, menu organizado com nomes */
+  var more=byId('more');
+  if(more&&!more.getAttribute('data-mc-nota')){
+    more.setAttribute('data-mc-nota','1');
+    more.textContent='••• Nota';more.title='Opções da nota';
+    more.classList.add('mc-keep','mc-menu-btn');
+    more.setAttribute('aria-haspopup','true');more.setAttribute('aria-expanded','false');
+    more.onclick=function(){toggleMenu('nota');};
+    MENUS.nota.btn=more;
+  }
+
+  /* Essenciais visíveis, na ordem */
+  var keep=[];
+  keep.push(sizeSel);
+  qa('.editor .toolbar [data-cmd]').forEach(function(b){b.classList.add('mc-keep');keep.push(b);});
+  ['undo','redo'].forEach(function(id){var b=byId(id);if(b){b.classList.add('mc-keep');keep.push(b);}});
+  keep.push(insertBtn);keep.push(moreBtn);
+  if(pin)keep.push(pin);
+  keep.push(favBtn);
+  if(more)keep.push(more);
+  ['enableNoteEditing','completeNoteEditing'].forEach(function(id){
+    var b=byId(id);if(b){b.classList.add('mc-keep');keep.push(b);}
+  });
+  keep.forEach(function(el,i){if(tb.children[i]!==el)tb.insertBefore(el,tb.children[i]||null);});
+
+  /* Menus: títulos uma vez só */
+  if(!MENUS.inserir.grid.getAttribute('data-built')){
+    MENUS.inserir.grid.setAttribute('data-built','1');
+    menuTitle('inserir','Inserir na nota');
+  }
+  INSERT_ITEMS.forEach(function(p){moveToMenu('inserir',byId(p[0]),p[1]);});
+
+  if(!MENUS.mais.grid.getAttribute('data-built')){
+    MENUS.mais.grid.setAttribute('data-built','1');
+    menuTitle('mais','Título e texto');
+    [['P','¶ Texto normal'],['H1','Título 1'],['H2','Título 2'],['H3','Título 3']].forEach(function(p){
+      proxyItem('mais',p[1],function(){
+        var block=byId('block');
+        if(block){block.value=p[0];block.dispatchEvent(new Event('change',{bubbles:true}));}
+        var c=byId('content');if(c)c.focus();
+      });
+    });
+    var fontField=document.createElement('label');
+    fontField.className='mc-menu-field';
+    fontField.innerHTML='<span>Fonte</span>';
+    var fontSel=byId('font');
+    if(fontSel){fontSel.removeAttribute('style');fontField.appendChild(fontSel);}
+    MENUS.mais.grid.appendChild(fontField);
+    menuTitle('mais','Formatar e ferramentas');
+  }
+  MORE_ITEMS.forEach(function(p){moveToMenu('mais',byId(p[0]),p[1]);});
+
+  if(!MENUS.nota.grid.getAttribute('data-built')){
+    MENUS.nota.grid.setAttribute('data-built','1');
+    menuTitle('nota','Nota');
+    notaFavItem=proxyItem('nota','☆ Favoritar',toggleFavorite);
+    notaPinItem=proxyItem('nota','📌 Fixar',function(){clickId('pinNote');setTimeout(refreshPinFav,60);});
+    proxyItem('nota','↗ Compartilhar',function(){clickId('share');});
+    proxyItem('nota','🏷 Prioridade, situação e vencimento',function(){
+      var meta=byId('mcNoteMeta');
+      if(meta){meta.scrollIntoView({block:'nearest'});var s=q('#mcMetaPriority');if(s)s.focus();}
+    });
+  }
+  NOTE_ITEMS.forEach(function(p){
+    var label=p[1];
+    if(p[0]==='archiveNote'){
+      var n=cur();
+      label=(n&&n.archived)?'↩ Desarquivar nota':'▤ Arquivar nota';
+      var arch=byId('archiveNote');
+      if(arch)arch.setAttribute('data-mc-label',label);
+    }
+    moveToMenu('nota',byId(p[0]),label);
+  });
+  var del=byId('deleteNote');
+  if(del&&del.getAttribute('data-mc-menu')!=='nota'){
+    var dn=cur();
+    moveToMenu('nota',del,(dn&&dn.deleted)?'🗑 Excluir definitivamente':'🗑 Mover para a lixeira',{danger:true});
+  }else if(del){
+    var dn2=cur();
+    del.setAttribute('data-mc-label',(dn2&&dn2.deleted)?'🗑 Excluir definitivamente':'🗑 Mover para a lixeira');
+    applyLabel(del);
+  }
+
+  /* Seletores antigos substituídos ficam guardados (função continua):
+     #block serve aos Título 1/2/3; #size foi trocado pelo número. */
+  ['block','size'].forEach(function(id){
+    var el=byId(id);if(el){el.style.display='none';if(el.parentNode!==tb)tb.appendChild(el);}
+  });
+  ['file','importFiles'].forEach(function(id){
+    var el=byId(id);if(el&&el.parentNode!==tb)tb.appendChild(el);
+  });
+  /* Separadores velhos somem da barra */
+  qa('.editor .toolbar > span').forEach(function(s){s.style.display='none';});
+
+  /* Botão novo que aparecer depois vai para o Mais, com nome —
+     nada volta a ficar escondido na rolagem lateral. */
+  qa('.editor .toolbar > button').forEach(function(b){
+    if(b.classList.contains('mc-keep'))return;
+    if(b.id&&KNOWN[b.id])return;
+    var label=(b.textContent||'').trim()||b.title||'Ferramenta';
+    moveToMenu('mais',b,label);
+  });
+  refreshPinFav();
+  return true;
+}
+
+/* ---------- tamanho da letra por número ---------- */
+var savedRange=null;
+function saveSelection(){
+  var sel=window.getSelection(),c=byId('content');
+  if(sel&&sel.rangeCount&&c&&c.contains(sel.anchorNode)){
+    savedRange=sel.getRangeAt(0).cloneRange();
+  }
+}
+document.addEventListener('selectionchange',function(){
+  saveSelection();refreshSizeSel();
+});
+function restoreSelection(){
+  var c=byId('content');if(!c)return false;
+  c.focus();
+  if(savedRange){
+    var sel=window.getSelection();
+    sel.removeAllRanges();sel.addRange(savedRange);
+    return true;
+  }
+  return false;
+}
+function applyFontSize(pt){
+  var c=byId('content');if(!c)return;
+  restoreSelection();
+  var sel=window.getSelection();
+  if(!sel||!sel.rangeCount||!c.contains(sel.anchorNode)){
+    var r=document.createRange();r.selectNodeContents(c);r.collapse(false);
+    sel.removeAllRanges();sel.addRange(r);
+  }
+  if(sel.isCollapsed){
+    var span=document.createElement('span');
+    span.style.fontSize=pt+'pt';span.textContent='\u200b';
+    var range=sel.getRangeAt(0);
+    range.insertNode(span);
+    var nr=document.createRange();
+    nr.setStart(span.firstChild,1);nr.collapse(true);
+    sel.removeAllRanges();sel.addRange(nr);
+  }else{
+    document.execCommand('fontSize',false,'7');
+    qa('font[size="7"]',c).forEach(function(el){
+      var s=document.createElement('span');
+      s.style.fontSize=pt+'pt';s.innerHTML=el.innerHTML;
+      el.replaceWith(s);
+    });
+  }
+  saveSelection();
+  if(typeof save==='function')save();
+  refreshSizeSel();
+}
+function inlineSizeOf(node){
+  var el=node.nodeType===3?node.parentElement:node;
+  var c=byId('content');
+  while(el&&el!==c){
+    if(el.style&&el.style.fontSize){
+      var m=/^([\d.]+)pt$/.exec(el.style.fontSize.trim());
+      if(m)return Math.round(parseFloat(m[1]));
+      var px=/^([\d.]+)px$/.exec(el.style.fontSize.trim());
+      if(px)return Math.round(parseFloat(px[1])*0.75);
+    }
+    if(el.tagName==='H1')return 24;
+    if(el.tagName==='H2')return 18;
+    if(el.tagName==='H3')return 14;
+    el=el.parentElement;
+  }
+  return 12; /* normal */
+}
+function refreshSizeSel(){
+  var sizeSel=byId('mcFontSizeSel'),c=byId('content');
+  if(!sizeSel||!c)return;
+  var sel=window.getSelection();
+  if(!sel||!sel.rangeCount||!c.contains(sel.anchorNode))return;
+  var range=sel.getRangeAt(0),sizes={};
+  if(range.collapsed){
+    sizes[inlineSizeOf(range.startContainer)]=1;
+  }else{
+    var walker=document.createTreeWalker(c,NodeFilter.SHOW_TEXT);
+    var node,count=0;
+    while((node=walker.nextNode())&&count<80){
+      if(!node.nodeValue.trim())continue;
+      if(range.intersectsNode(node)){sizes[inlineSizeOf(node)]=1;count++;}
+    }
+    if(!count)sizes[inlineSizeOf(range.startContainer)]=1;
+  }
+  var keys=Object.keys(sizes);
+  var value=keys.length===1?keys[0]:'';
+  if(value&&!q('option[value="'+value+'"]',sizeSel)){
+    var opt=document.createElement('option');opt.value=value;opt.textContent=value;
+    sizeSel.appendChild(opt);
+  }
+  sizeSel.value=value;
+}
+
+/* ---------- prioridade, situação e vencimento ---------- */
+function buildMeta(){
+  if(byId('mcNoteMeta'))return;
+  var titleRow=q('.mc-title-row'),paper=q('.paper');
+  if(!paper)return;
+  var meta=document.createElement('div');
+  meta.id='mcNoteMeta';
+  meta.innerHTML=
+    '<label>Prioridade <select id="mcMetaPriority" aria-label="Prioridade da nota">'+
+      '<option value="">Sem prioridade</option><option value="baixa">Baixa</option>'+
+      '<option value="media">Média</option><option value="alta">Alta</option></select></label>'+
+    '<label>Situação <select id="mcMetaStatus" aria-label="Situação da nota">'+
+      '<option value="">Sem situação</option><option value="fazer">A fazer</option>'+
+      '<option value="fazendo">Fazendo</option><option value="feito">Feita</option></select></label>'+
+    '<label>Vencimento <input type="date" id="mcMetaDue" aria-label="Vencimento da nota"></label>'+
+    '<button type="button" class="mc-meta-clear" id="mcMetaClear">Limpar</button>';
+  if(titleRow&&titleRow.parentNode===paper)paper.insertBefore(meta,titleRow.nextSibling);
+  else paper.insertBefore(meta,paper.firstChild);
+  function changed(){
+    var n=cur();if(!n)return;
+    n.priority=normPriority(byId('mcMetaPriority').value);
+    n.status=normStatus(byId('mcMetaStatus').value);
+    n.dueDate=byId('mcMetaDue').value||null;
+    n.updated=new Date().toISOString();
+    persistNow();renderNow();refreshMeta();
+  }
+  ['mcMetaPriority','mcMetaStatus','mcMetaDue'].forEach(function(id){
+    byId(id).addEventListener('change',changed);
+  });
+  byId('mcMetaClear').addEventListener('click',function(){
+    byId('mcMetaPriority').value='';byId('mcMetaStatus').value='';byId('mcMetaDue').value='';
+    changed();
+  });
+}
+function refreshMeta(){
+  var meta=byId('mcNoteMeta');if(!meta)return;
+  var n=cur();
+  meta.style.display=n?'flex':'none';
+  if(!n)return;
+  var p=byId('mcMetaPriority'),s=byId('mcMetaStatus'),d=byId('mcMetaDue');
+  if(document.activeElement!==p)p.value=normPriority(n.priority)||'';
+  if(document.activeElement!==s)s.value=normStatus(n.status)||'';
+  if(document.activeElement!==d)d.value=n.dueDate?String(n.dueDate).slice(0,10):'';
+}
+function chipText(n){
+  var parts=[];
+  var pr=normPriority(n.priority),st=normStatus(n.status);
+  if(pr)parts.push(PRIORITY_LABEL[pr]);
+  if(st)parts.push(STATUS_LABEL[st]);
+  if(n.dueDate){
+    var d=String(n.dueDate).slice(0,10).split('-');
+    if(d.length===3)parts.push('vence '+d[2]+'/'+d[1]+'/'+d[0]);
+  }
+  return parts.join(' · ');
+}
+function decorateCards(){
+  qa('#items .item').forEach(function(card){
+    var old=q('.mc-note-chip',card);if(old)old.remove();
+    var noteId=card.getAttribute('data-id');
+    var n=(typeof db!=='undefined'&&db.notes||[]).find(function(x){return String(x.id)===String(noteId);});
+    if(!n)return;
+    var text=chipText(n);if(!text)return;
+    var chip=document.createElement('span');
+    chip.className='mc-note-chip';
+    if(normStatus(n.status)==='feito')chip.classList.add('mc-chip-done');
+    else if(n.dueDate&&String(n.dueDate).slice(0,10)<new Date().toISOString().slice(0,10)){
+      chip.classList.add('mc-chip-overdue');
+    }
+    chip.textContent=text;
+    var main=q('.item-main',card)||card;
+    main.appendChild(chip);
+  });
+}
+
+/* ---------- nota vazia não fica ---------- */
+var EMPTY_KEY='meu-caderno-nota-vazia-candidata-v1';
+function isEmptyNote(n){
+  if(!n||n.deleted)return false;
+  if(n.secret&&n.secret.data)return false;
+  var text=String(n.html||'').replace(/<[^>]+>/g,'').replace(/[\u200b\s]/g,'');
+  return !String(n.title||'').trim()&&!text&&!n.image&&
+    !(n.tags||[]).length&&!n.pinned&&!n.favorite&&
+    !normPriority(n.priority)&&!normStatus(n.status)&&!n.dueDate&&!n.reminder;
+}
+function dropEmptyCandidate(){
+  var candId=null;
+  try{candId=localStorage.getItem(EMPTY_KEY);}catch(e){}
+  if(!candId)return;
+  try{localStorage.removeItem(EMPTY_KEY);}catch(e){}
+  if(typeof db==='undefined')return;
+  var n=(db.notes||[]).find(function(x){return String(x.id)===String(candId);});
+  if(!n||!isEmptyNote(n))return;
+  db.notes=db.notes.filter(function(x){return x.id!==n.id;});
+  db.syncDeletedNotes=Array.isArray(db.syncDeletedNotes)?db.syncDeletedNotes:[];
+  if(db.syncDeletedNotes.indexOf(n.id)<0)db.syncDeletedNotes.push(n.id);
+  persistNow();
+}
+window.addEventListener('pagehide',dropEmptyCandidate);
+document.addEventListener('visibilitychange',function(){
+  if(document.visibilityState==='hidden')dropEmptyCandidate();
+});
+
+/* ---------- ponte achável na lateral ---------- */
+function placePonteButton(){
+  var b=byId('mcPonteBtn');if(!b)return;
+  var foot=q('.side .sidefoot');if(!foot)return;
+  if(b.parentNode===foot)return;
+  var toggle=byId('mcToolsToggle');
+  if(toggle&&toggle.parentNode===foot)foot.insertBefore(b,toggle);
+  else foot.appendChild(b);
+}
+
+/* ---------- encaixes ---------- */
+function wrapRenderOpenCreate(){
+  if(typeof render==='function'&&!render.__mcMelhorias){
+    var origRender=render;
+    var wrappedRender=function(){
+      var r=origRender.apply(this,arguments);
+      decorateCards();refreshMeta();refreshPinFav();
+      return r;
+    };
+    wrappedRender.__mcMelhorias=true;
+    render=wrappedRender;
+  }
+  if(typeof open==='function'&&!open.__mcMelhorias){
+    var origOpen=open;
+    var wrappedOpen=function(){
+      var r=origOpen.apply(this,arguments);
+      buildMeta();refreshMeta();refreshPinFav();organizeToolbar();
+      return r;
+    };
+    wrappedOpen.__mcMelhorias=true;
+    open=wrappedOpen;
+  }
+  if(typeof create==='function'&&!create.__mcMelhorias){
+    var origCreate=create;
+    var wrappedCreate=function(){
+      dropEmptyCandidate();
+      var r=origCreate.apply(this,arguments);
+      try{if(typeof id!=='undefined'&&id)localStorage.setItem(EMPTY_KEY,String(id));}catch(e){}
+      buildMeta();refreshMeta();refreshPinFav();
+      return r;
+    };
+    wrappedCreate.__mcMelhorias=true;
+    create=wrappedCreate;
+  }
+}
+function init(){
+  dropEmptyCandidate(); /* nota vazia da sessão passada não fica */
+  /* Primeira abertura sem nenhuma nota: o caderno cria uma vazia para
+     abrir o editor. Ela é candidata: se continuar vazia, some ao
+     trocar/fechar em vez de ficar como "Sem título" para sempre. */
+  try{
+    if(typeof db!=='undefined'&&(db.notes||[]).filter(function(n){return !n.deleted;}).length===1){
+      var only=db.notes.find(function(n){return !n.deleted;});
+      if(only&&isEmptyNote(only))localStorage.setItem(EMPTY_KEY,String(only.id));
+    }
+  }catch(e){}
+  buildMeta();
+  organizeToolbar();
+  wrapRenderOpenCreate();
+  placePonteButton();
+  refreshMeta();refreshPinFav();decorateCards();
+  /* Botões que nascem depois (outras camadas, ponte) entram no lugar */
+  var tries=0;
+  var timer=setInterval(function(){
+    organizeToolbar();placePonteButton();buildMeta();refreshMeta();
+    if(++tries>24)clearInterval(timer);
+  },700);
+  var tb=q('.editor .toolbar');
+  if(tb&&window.MutationObserver){
+    var pending=false;
+    new MutationObserver(function(){
+      if(pending)return;pending=true;
+      setTimeout(function(){pending=false;organizeToolbar();},120);
+    }).observe(tb,{childList:true});
+  }
+  window.addEventListener('mc-unlocked',function(){
+    setTimeout(function(){
+      organizeToolbar();placePonteButton();buildMeta();refreshMeta();decorateCards();
+    },250);
+  });
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
+else init();
+})();
+</script>
+<script src="./ponte.js?v=20261218-1"></script>
 </body></html>

@@ -26,9 +26,12 @@
  *   app não abre no outro). A nota viaja com aviso no lugar do anexo;
  *   a cópia do arquivo entra na fase de anexos. O mapa local guarda o
  *   cartão do anexo para recolocar quando a nota voltar.
- * - Prioridade, situação e vencimento o Meu Caderno não tem: ficam
- *   preservados da casa, editar aqui nunca apaga o que só o outro
- *   caderno entende. O histórico (history) fica só aqui.
+ * - Prioridade (alta/media/baixa), situação (fazer/fazendo/feito) e
+ *   vencimento: desde 2026-12-18 o Meu Caderno cria e edita esses
+ *   campos (note.priority/status/dueDate) e eles viajam nos campos
+ *   comuns da casa. Nota antiga sem o campo aqui preserva o que veio
+ *   da casa — editar aqui nunca apaga o que outro caderno colocou.
+ *   O histórico (history) fica só aqui.
  * - O mapa origem<->casa fica FORA das notas (localStorage próprio),
  *   chaveado pelo sharedId da casa.
  * ===================================================================== */
@@ -97,6 +100,20 @@ function escP(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
     return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
   });
+}
+function normPriorityP(v) {
+  v = String(v || '').toLowerCase();
+  if (v === 'alta' || v === 'high') return 'alta';
+  if (v === 'media' || v === 'média' || v === 'medium') return 'media';
+  if (v === 'baixa' || v === 'low') return 'baixa';
+  return null;
+}
+function normStatusP(v) {
+  v = String(v || '').toLowerCase();
+  if (v === 'fazer' || v === 'a-fazer' || v === 'a fazer' || v === 'todo') return 'fazer';
+  if (v === 'fazendo' || v === 'doing' || v === 'em andamento') return 'fazendo';
+  if (v === 'feito' || v === 'feita' || v === 'done') return 'feito';
+  return null;
 }
 function norm(s) {
   return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -312,11 +329,13 @@ async function buildDraft(note) {
     archived: !!note.archived,
     trashed: !!note.deleted,
     trashedAt: note.deleted ? (note.trashedAt || note.updated || nowIso()) : null,
-    // Prioridade/situação/vencimento o Meu Caderno não tem: voltam
-    // preservados da casa, sem apagar o que outro caderno colocou.
-    priority: preserved.priority || null,
-    status: preserved.status || null,
-    dueDate: preserved.dueDate || null,
+    // Prioridade/situação/vencimento: o campo da nota aqui manda
+    // (inclusive limpar, que grava null). Nota antiga sem o campo
+    // preserva o que veio da casa, sem apagar o de outro caderno.
+    priority: ('priority' in note) ? normPriorityP(note.priority) : normPriorityP(preserved.priority),
+    status: ('status' in note) ? normStatusP(note.status) : normStatusP(preserved.status),
+    dueDate: ('dueDate' in note) ? (note.dueDate ? String(note.dueDate).slice(0, 40) : null)
+                                   : (preserved.dueDate || null),
     reminderAt: reminderAt,
     reminderOriginApp: reminderOriginApp,
     order: typeof note.ord === 'number' ? note.ord : null,
@@ -708,6 +727,9 @@ async function applyRemoteNote(doc, localId) {
   note.pinned = !!doc.pinned;
   note.archived = !!doc.archived;
   note.deleted = !!doc.trashed;
+  note.priority = normPriorityP(doc.priority);
+  note.status = normStatusP(doc.status);
+  note.dueDate = doc.dueDate ? String(doc.dueDate).slice(0, 40) : null;
   if (doc.trashed) note.trashedAt = doc.trashedAt || doc.editedAt || nowIso();
   else delete note.trashedAt;
   if (originOther || !doc.reminderAt) {
@@ -1478,23 +1500,29 @@ function openPanel() {
 }
 
 /* ---------------- encaixe no Meu Caderno ----------------
- * - Botão recolhido dentro de Mais ferramentas (criado pela camada
- *   da lateral organizada; esperamos ele aparecer).
+ * - Botão visível na lateral, acima de Mais ferramentas (no celular,
+ *   atalho no ☰ Mais).
  * - persist() é o caminho de toda gravação local: depois dele, a
  *   ponte agenda o envio (o hash decide o que realmente mudou).
  *   Aplicando o que veio da casa, state.applying impede o eco.
  * - Bloqueou: para de ouvir a casa. Desbloqueou: retoma. */
 function ensureButton() {
   if (document.getElementById('mcPonteBtn')) return true;
+  var foot = document.querySelector('.side .sidefoot');
   var body = document.getElementById('mcToolsBody');
-  if (!body) return false;
+  if (!foot && !body) return false;
   var b = document.createElement('button');
   b.type = 'button';
   b.id = 'mcPonteBtn';
   b.textContent = '🌉 Ponte entre cadernos';
   b.title = 'Editou uma nota num caderno, muda nos outros';
   b.addEventListener('click', openPanel);
-  body.appendChild(b);
+  // Visível na lateral do computador, logo acima de Mais ferramentas
+  // (no celular continua no ☰ Mais, pelo atalho que já existia).
+  var toggle = document.getElementById('mcToolsToggle');
+  if (foot && toggle && toggle.parentNode === foot) foot.insertBefore(b, toggle);
+  else if (foot) foot.appendChild(b);
+  else body.appendChild(b);
   return true;
 }
 function init() {
