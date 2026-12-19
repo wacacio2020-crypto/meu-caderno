@@ -972,7 +972,7 @@ body.dark #items .note-drag-handle:hover {background:#294535;color:#d9f2df}
 </div>
 <div class="app" id="app"><aside class="side"><div class="brand"><div class="mark">▤</div><span>Meu Caderno</span></div><div class="profile" id="sideProfile" role="button" tabindex="0" title="Conta Google e sincronização" style="cursor:pointer;display:flex;align-items:center;gap:9px"><img id="sideAvatar" alt="Foto da conta Google" referrerpolicy="no-referrer" style="display:none;width:34px;height:34px;border-radius:50%;object-fit:cover;flex:0 0 auto"><span style="min-width:0"><span id="sideUserName" style="display:block;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Meu espaço pessoal</span><span id="sideUserEmail" style="display:block;font-size:11px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Google não conectado</span><span id="sideSyncState" style="display:block;font-size:10px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">● Modo local — toque para conectar</span></span><span style="margin-left:auto">⌄</span></div><input class="search" id="search" placeholder="⌕  Pesquisar notas..."><button id="advancedSearch" style="background:transparent;border:0;color:#aab4ad;text-align:left;padding:0 4px;cursor:pointer;font-size:11px">⌕ Busca avançada</button><button class="new" id="new">＋ <span>Nova Nota</span></button><button class="new" id="newFromTemplate" style="margin-top:7px;background:#303a34">▧ <span>Usar modelo</span></button><button class="quick-capture-trigger" id="quickCaptureOpen" type="button" title="Captura rápida (Ctrl+Shift+N)">✎ <span>Captura rápida</span><kbd>Ctrl ⇧ N</kbd></button>
 <nav class="nav"><button class="active" data-view="all"><span class="ico">▤</span><span class="txt">Todas as notas</span></button><button data-view="favorites"><span class="ico">★</span><span class="txt">Favoritas</span></button><button data-view="inbox"><span class="ico">⇣</span><span class="txt">Caixa de entrada</span></button><button data-view="pinned"><span class="ico">⌖</span><span class="txt">Fixadas</span></button><button data-view="archive"><span class="ico">▤</span><span class="txt">Arquivo</span></button><button data-view="projects"><span class="ico">▦</span><span class="txt">Projetos</span></button><button data-view="calendar"><span class="ico">▦</span><span class="txt">Calendário</span></button><button data-view="stats"><span class="ico">▥</span><span class="txt">Estatísticas</span></button><button data-view="tags"><span class="ico">♧</span><span class="txt">Etiquetas</span></button><button data-view="tasks"><span class="ico">☑</span><span class="txt">Tarefas</span></button><button data-view="attachments"><span class="ico">📎</span><span class="txt">Anexos</span></button><button data-view="trash"><span class="ico">▣</span><span class="txt">Lixeira</span></button></nav>
-<div><div class="side-label">CADERNOS <button id="addBook" style="float:right;color:#cbd2ce;background:none;border:0">＋</button></div><div class="books" id="books"></div><div class="side-label" style="margin-top:8px;display:flex;align-items:center;justify-content:space-between">ETIQUETAS <button id="manageTags" title="Gerenciar etiquetas" style="color:#cbd2ce;background:none;border:0;cursor:pointer;font-size:15px">⚙</button></div><div class="books" id="tagcloud"></div></div><div class="sidefoot">MEU CADERNO · WEB<br><span id="mcAppVersion">Versão 2026-12-18-1</span><br><button id="theme" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☼ Tema claro</button><button id="mcSecuritySettings" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">🔒 Segurança e bloqueio</button><button id="cloudAccount" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☁ Conta e sincronização</button><button id="commands" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⌘ Buscar ação ou nota</button><button id="backup" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇩ Fazer backup</button><button id="restore" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇧ Restaurar backup</button><input id="restoreFile" type="file" accept="application/json,.json" hidden></div></aside>
+<div><div class="side-label">CADERNOS <button id="addBook" style="float:right;color:#cbd2ce;background:none;border:0">＋</button></div><div class="books" id="books"></div><div class="side-label" style="margin-top:8px;display:flex;align-items:center;justify-content:space-between">ETIQUETAS <button id="manageTags" title="Gerenciar etiquetas" style="color:#cbd2ce;background:none;border:0;cursor:pointer;font-size:15px">⚙</button></div><div class="books" id="tagcloud"></div></div><div class="sidefoot">MEU CADERNO · WEB<br><span id="mcAppVersion">Versão 2026-12-18-3</span><br><button id="theme" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☼ Tema claro</button><button id="mcSecuritySettings" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">🔒 Segurança e bloqueio</button><button id="cloudAccount" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☁ Conta e sincronização</button><button id="commands" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⌘ Buscar ação ou nota</button><button id="backup" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇩ Fazer backup</button><button id="restore" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇧ Restaurar backup</button><input id="restoreFile" type="file" accept="application/json,.json" hidden></div></aside>
 <section class="middle"><header class="listhead"><h1 id="heading">Todas as notas</h1><div class="listmeta"><span id="count">0 notas</span><div class="sorts"><button id="sortDate">☷</button><button id="sortTitle">A↕</button></div></div></header><div id="noteOccurrencePanel" class="note-occurrence-panel"></div><div id="bulkToolbar" style="display:none;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--panel);gap:6px;align-items:center;flex-wrap:wrap">
  <strong id="bulkCount" style="font-size:12px;margin-right:auto">0 selecionadas</strong>
  <button id="bulkSelectAll">Selecionar visíveis</button><button id="bulkFavorite">Favoritar</button><button id="bulkArchive">Arquivar</button><button id="bulkMove">Mover</button><button id="bulkDelete">Excluir</button><button id="bulkClear" title="Limpar seleção">×</button>
@@ -1228,11 +1228,14 @@ window.addEventListener('meu-caderno-auth',event=>{
 });
 const MC_IDLE_CHOICES=[1,2,5,10,15,30,60];
 let mcIdleTimer=null,mcIdleLocked=false,mcLastActivity=Date.now();
-function mcIdleMinutes(){const value=Number(db.settings?.idleLockMinutes);return MC_IDLE_CHOICES.includes(value)?value:5}
+/* Padrao de fabrica: 1 minuto. So vale quando NAO ha escolha gravada:
+   idleLockMinutes so e gravado quando ele salva na tela de seguranca,
+   entao valor gravado valido (inclusive 5) e escolha explicita e fica. */
+function mcIdleMinutes(){const value=Number(db.settings?.idleLockMinutes);return MC_IDLE_CHOICES.includes(value)?value:1}
 function mcLockNow(){if(mcIdleLocked)return;mcIdleLocked=true;clearTimeout(mcIdleTimer);const layer=document.getElementById('mcIdleLock');if(layer){layer.style.display='grid';document.getElementById('mcIdleAccount').textContent=window.MeuCadernoCloud?.state?.user?.email||'Dispositivo ainda não vinculado';document.getElementById('mcIdleError').textContent='';document.getElementById('mcIdlePin').value='';document.getElementById('mcPinSetup').style.display='none';document.getElementById('mcIdlePin').focus();}}
 function mcResetIdleTimer(){if(mcIdleLocked)return;mcLastActivity=Date.now();clearTimeout(mcIdleTimer);const minutes=mcIdleMinutes();if(minutes>0)mcIdleTimer=setTimeout(function(){mcLockNow()},minutes*60000)}
 function mcStartIdleProtection(){['pointerdown','pointermove','keydown','scroll','touchstart','click'].forEach(name=>document.addEventListener(name,mcResetIdleTimer,{passive:true,capture:true}));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(Date.now()-mcLastActivity>=mcIdleMinutes()*60000)mcLockNow();else mcResetIdleTimer()}});mcResetIdleTimer()}
-function mcShowSecuritySettings(){const current=mcIdleMinutes();const options=MC_IDLE_CHOICES.map(v=>'<option value="'+v+'" '+(current===v?'selected':'')+'>'+v+' minuto'+(v===1?'':'s')+'</option>').join('');modal('Segurança e bloqueio automático','<p>Bloquear o Meu Caderno após quanto tempo sem atividade?</p><label for="mcIdleSelect">Tempo de inatividade</label><select id="mcIdleSelect" style="display:block;width:100%;margin:10px 0;padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:inherit">'+options+'</select><p class="backup-meta">Ao bloquear, você poderá usar seu PIN ou autenticar novamente sua conta Google. O bloqueio não apaga nem altera suas notas.</p>',()=>{db.settings.idleLockMinutes=Number(document.getElementById('mcIdleSelect').value)||5;persist();mcResetIdleTimer()})}
+function mcShowSecuritySettings(){const current=mcIdleMinutes();const options=MC_IDLE_CHOICES.map(v=>'<option value="'+v+'" '+(current===v?'selected':'')+'>'+v+' minuto'+(v===1?'':'s')+'</option>').join('');modal('Segurança e bloqueio automático','<p>Bloquear o Meu Caderno após quanto tempo sem atividade?</p><label for="mcIdleSelect">Tempo de inatividade</label><select id="mcIdleSelect" style="display:block;width:100%;margin:10px 0;padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:inherit">'+options+'</select><p class="backup-meta">Ao bloquear, você poderá usar seu PIN ou autenticar novamente sua conta Google. O bloqueio não apaga nem altera suas notas.</p>',()=>{db.settings.idleLockMinutes=Number(document.getElementById('mcIdleSelect').value)||1;db.settings.idleLockMinutesExplicit=true;persist();mcResetIdleTimer()})}
 document.getElementById('mcSecuritySettings')?.addEventListener('click',mcShowSecuritySettings);
 document.getElementById('mcSecuritySettingsCloud')?.addEventListener('click',()=>{document.getElementById('cloudPanel').style.display='none';mcShowSecuritySettings()});
 function mcUnlockSuccess(){mcIdleLocked=false;document.getElementById('mcIdleLock').style.display='none';document.getElementById('mcIdleUnlock').disabled=false;document.getElementById('mcIdleUnlock').textContent='Entrar com Google (nova autenticação)';document.getElementById('mcIdlePinUnlock').disabled=false;document.getElementById('mcIdlePinUnlock').textContent='Desbloquear com PIN';document.getElementById('mcPinSetup').style.display='none';mcResetIdleTimer()}
@@ -3346,7 +3349,7 @@ body.dark .mc-edit-badge-completed{background:#173d26;color:#8fe3ae;border-color
    Ao subir uma alteração nova: avançar MC_VERSION, o texto da lateral
    e o version.json, sempre os três juntos. */
 (function(){
-  var MC_VERSION='2026-12-18-1';
+  var MC_VERSION='2026-12-18-3';
   var dismissed=false, checking=false;
   function bar(){
     var b=document.getElementById('mcUpdateBar');
@@ -8917,7 +8920,7 @@ function openCombinedSecurity(){
     if(!body||byId('mcIdleSection'))return;
     if(title)title.textContent='Segurança, PIN e aparelhos';
     var current=Number(settings().idleLockMinutes);
-    if([1,2,5,10,15,30,60].indexOf(current)<0)current=5;
+    if([1,2,5,10,15,30,60].indexOf(current)<0)current=1; /* sem escolha gravada: padrao novo, 1 minuto */
     var section=make('div','backup-panel');
     section.id='mcIdleSection';
     section.innerHTML='<b>Bloqueio automático</b>'+
@@ -8931,7 +8934,8 @@ function openCombinedSecurity(){
     body.insertBefore(section,body.firstChild);
     var saveBtn=byId('mcIdleSaveCombined');
     if(saveBtn)saveBtn.onclick=function(){
-      settings().idleLockMinutes=Number(byId('mcIdleSelectCombined').value)||5;
+      settings().idleLockMinutes=Number(byId('mcIdleSelectCombined').value)||1;
+      settings().idleLockMinutesExplicit=true;
       persist();
       if(typeof mcResetIdleTimer==='function')mcResetIdleTimer();
       toast('Bloqueio automático salvo. 🔒');
@@ -9173,7 +9177,7 @@ function buildMoreContent(sheet){
   moreProxy(sheet,'⌘ Buscar ação ou nota',byId('commands'));
   moreProxy(sheet,'🌉 Ponte entre cadernos',byId('mcPonteBtn'));
   moreProxy(sheet,'⌨ Guia de atalhos',byId('mcShortcutsBtn'));
-  sheet.appendChild(make('div','mc-more-meta','Meu Caderno · Versão 2026-12-18-1'));
+  sheet.appendChild(make('div','mc-more-meta','Meu Caderno · Versão 2026-12-18-3'));
 }
 function openMore(){
   var panel=byId('mcMorePanel'),sheet=byId('mcMoreSheet');
@@ -9357,10 +9361,10 @@ function organizeSidebar(){
   var versionBox=make('div','mc-side-version');
   versionBox.textContent='Meu Caderno · Web · ';
   if(version){
-    version.textContent='Versão 2026-12-18-1';
+    version.textContent='Versão 2026-12-18-3';
     versionBox.appendChild(version);
   }else{
-    versionBox.appendChild(document.createTextNode('Versão 2026-12-18-1'));
+    versionBox.appendChild(document.createTextNode('Versão 2026-12-18-3'));
   }
   foot.appendChild(versionBox);
   if(restoreFile)foot.appendChild(restoreFile);
@@ -11490,7 +11494,7 @@ else init();
    Só reorganiza e acrescenta: nenhuma função removida. Todas as cores
    vêm das variáveis do tema ativo (--mc-*), com reserva neutra. */
 
-/* --- Barra do editor: sem rolagem lateral, sem botão escondido --- */
+/* --- Barra do editor organizada (a rolagem lateral vem na camada final) --- */
 .editor .mc-toolbar-wrap{overflow:visible!important}
 .editor .mc-toolbar-arrow{display:none!important}
 .editor .toolbar{
@@ -11769,7 +11773,6 @@ function clickId(id){var b=byId(id);if(b)b.click();}
 
 /* ---------- barra organizada ---------- */
 var INSERT_ITEMS=[
-  ['attach','📎 Anexo (arquivo, foto, PDF)'],
   ['audioNoteButton','🎙 Áudio (gravar e transcrever)'],
   ['importDocs','⇧ Importar texto (.txt/.md)'],
   ['table','▦ Tabela'],
@@ -11824,7 +11827,7 @@ var NOTE_ITEMS=[
 ];
 var KNOWN={};
 INSERT_ITEMS.concat(MORE_ITEMS).concat(NOTE_ITEMS).forEach(function(p){KNOWN[p[0]]=1;});
-['enableNoteEditing','completeNoteEditing','pinNote','undo','redo','more','share',
+['enableNoteEditing','completeNoteEditing','pinNote','undo','redo','more','share','attach',
  'block','font','size','file','importFiles','deleteNote'].forEach(function(id){KNOWN[id]=1;});
 
 var favBtn=null,pinLabelSpan=null;
@@ -11922,15 +11925,36 @@ function organizeToolbar(){
     MENUS.nota.btn=more;
   }
 
-  /* Essenciais visíveis, na ordem */
-  var keep=[];
-  keep.push(sizeSel);
-  qa('.editor .toolbar [data-cmd]').forEach(function(b){b.classList.add('mc-keep');keep.push(b);});
-  ['undo','redo'].forEach(function(id){var b=byId(id);if(b){b.classList.add('mc-keep');keep.push(b);}});
+  /* Essencial primeiro, na ordem: letra por número, N, I, Anexar,
+     Inserir, Mais, ••• Nota — o resto vem depois, na rolagem lateral. */
+  var boldBtn=q('.editor .toolbar [data-cmd="bold"]');
+  var italicBtn=q('.editor .toolbar [data-cmd="italic"]');
+  if(boldBtn&&boldBtn.innerHTML!=='<b>N</b>')boldBtn.innerHTML='<b>N</b>';
+  if(boldBtn){boldBtn.title='Negrito';boldBtn.setAttribute('aria-label','Negrito');}
+  if(italicBtn&&italicBtn.innerHTML!=='<i>I</i>')italicBtn.innerHTML='<i>I</i>';
+  if(italicBtn){italicBtn.title='Itálico';italicBtn.setAttribute('aria-label','Itálico');}
+  var attachBtn=byId('attach');
+  if(attachBtn){
+    attachBtn.classList.remove('mc-menu-item','mc-menu-danger');
+    attachBtn.removeAttribute('data-mc-menu');
+    attachBtn.classList.add('mc-keep');
+    if(attachBtn.textContent.trim()!=='📎 Anexar')attachBtn.textContent='📎 Anexar';
+    attachBtn.title='Anexar arquivo, foto ou PDF';
+    attachBtn.setAttribute('aria-label','Anexar arquivo');
+  }
+  var keep=[sizeSel];
+  [boldBtn,italicBtn,attachBtn].forEach(function(b){
+    if(b){b.classList.add('mc-keep');keep.push(b);}
+  });
   keep.push(insertBtn);keep.push(moreBtn);
+  if(more)keep.push(more);
+  qa('.editor .toolbar [data-cmd]').forEach(function(b){
+    if(b===boldBtn||b===italicBtn)return;
+    b.classList.add('mc-keep');keep.push(b);
+  });
+  ['undo','redo'].forEach(function(id){var b=byId(id);if(b){b.classList.add('mc-keep');keep.push(b);}});
   if(pin)keep.push(pin);
   keep.push(favBtn);
-  if(more)keep.push(more);
   ['enableNoteEditing','completeNoteEditing'].forEach(function(id){
     var b=byId(id);if(b){b.classList.add('mc-keep');keep.push(b);}
   });
@@ -11940,6 +11964,7 @@ function organizeToolbar(){
   if(!MENUS.inserir.grid.getAttribute('data-built')){
     MENUS.inserir.grid.setAttribute('data-built','1');
     menuTitle('inserir','Inserir na nota');
+    proxyItem('inserir','📎 Anexo (arquivo, foto, PDF)',function(){clickId('attach');});
   }
   INSERT_ITEMS.forEach(function(p){moveToMenu('inserir',byId(p[0]),p[1]);});
 
@@ -12296,5 +12321,415 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 else init();
 })();
 </script>
-<script src="./ponte.js?v=20261218-1"></script>
+<script src="./ponte.js?v=20261218-2"></script>
+<style id="mc-barra-rolavel-style">
+/* ===== Barra de formatação rolável de lado (versão 2026-12-18-2) =====
+   Fileira única, no espírito do NotaViva: essencial primeiro (letra por
+   número, N, I, Anexar, Inserir, Mais, ••• Nota), o resto rolando de
+   lado — arrastando, com a roda do mouse ou pelas setinhas ‹ ›, que só
+   aparecem quando há botão escondido naquela direção. Todas as cores
+   vêm das variáveis do tema ativo (--mc-*): harmonia nos 50 temas.
+   Os menus Inserir/Mais/Nota continuam em posição fixa, inteiros. */
+.editor .mc-toolbar-wrap{
+  display:flex!important;align-items:stretch;flex:0 0 auto;
+  min-width:0;max-width:100%;overflow:hidden;
+  background:var(--mc-toolbar,var(--mc-paper,#fff));
+}
+.editor .toolbar{
+  flex:1 1 auto;min-width:0;max-width:100%;
+  flex-wrap:nowrap!important;
+  overflow-x:auto!important;overflow-y:hidden!important;
+  justify-content:flex-start!important;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;touch-action:pan-x pan-y;
+  cursor:grab;
+}
+.editor .toolbar::-webkit-scrollbar{display:none}
+.editor .toolbar>*{flex:0 0 auto!important}
+.editor .toolbar.mc-dragging{cursor:grabbing;user-select:none}
+.editor .toolbar.mc-dragging *{pointer-events:none!important}
+.editor .mc-toolbar-arrow{
+  display:none!important;flex:0 0 auto;width:32px;min-height:44px;
+  align-items:center;justify-content:center;padding:0;
+  border:0;border-bottom:1px solid var(--mc-line,#e8ebe9);
+  background:var(--mc-toolbar,var(--mc-paper,#fff))!important;
+  color:var(--mc-text,#252a27)!important;
+  font:inherit;font-size:22px;line-height:1;cursor:pointer;z-index:2;
+}
+.editor .mc-toolbar-arrow.show{display:flex!important}
+.editor .mc-toolbar-arrow:hover{background:var(--mc-accent-soft,#eef5f0)!important}
+.editor .mc-toolbar-arrow:focus-visible{outline:2px solid var(--mc-focus,#169c4e);outline-offset:-2px}
+body.reading-mode .editor .mc-toolbar-wrap{display:none!important}
+body.focus-mode .editor .mc-toolbar-wrap{width:100%;max-width:1040px;margin-left:auto;margin-right:auto}
+@media(max-width:850px){
+  html,body{overflow-x:hidden!important;max-width:100vw}
+  .editor,.editor .mc-toolbar-wrap{min-width:0!important;max-width:100vw}
+}
+@media(max-width:620px){
+  /* Essencial cabendo na primeira tela do celular, sem apertar o toque. */
+  .editor .toolbar{padding:6px 6px!important;gap:2px}
+  .editor .toolbar button,.editor .toolbar select{padding:6px 6px}
+  .editor .toolbar #mcFontSizeSel{width:56px;max-width:56px}
+}
+@media print{.editor .mc-toolbar-wrap{display:none!important}}
+</style>
+<script id="mc-barra-rolavel">
+/* ===== Barra rolável: arrastar, roda do mouse e setinhas =====
+   Só mexe na rolagem da faixa; nenhum botão muda de função, nenhum
+   menu muda de lugar (posição fixa, como já era). Segurança, PIN,
+   Google só dentro, sincronização e ponte intactos. */
+(function(){
+'use strict';
+var toolbar=null,prev=null,next=null,suppressClick=false;
+function maxScroll(){return Math.max(0,toolbar.scrollWidth-toolbar.clientWidth);}
+function refresh(){
+  if(!toolbar||!prev||!next)return;
+  var max=maxScroll();
+  /* Setinha só quando há botão escondido NAQUELA direção. */
+  prev.classList.toggle('show',toolbar.scrollLeft>2);
+  next.classList.toggle('show',toolbar.scrollLeft<max-2);
+}
+function closeMenusIfBtnHidden(){
+  var menus=document.querySelectorAll('.mc-pop-menu.open');
+  if(!menus.length)return;
+  var tr=toolbar.getBoundingClientRect();
+  menus.forEach(function(m){
+    var btn=document.querySelector('.mc-menu-btn[aria-expanded="true"],#more[aria-expanded="true"]');
+    if(!btn)return;
+    var r=btn.getBoundingClientRect(),cx=r.left+r.width/2;
+    if(cx<tr.left||cx>tr.right){
+      m.classList.remove('open');
+      btn.setAttribute('aria-expanded','false');
+    }
+  });
+}
+function makeArrow(id,glyph,label,dir){
+  var b=document.createElement('button');
+  b.type='button';b.id=id;b.className='mc-toolbar-arrow';
+  b.textContent=glyph;b.title=label;b.setAttribute('aria-label',label);
+  /* Não apagar a seleção do texto ao tocar na setinha. */
+  b.addEventListener('mousedown',function(e){e.preventDefault();});
+  b.addEventListener('click',function(){
+    var step=Math.max(220,Math.round(toolbar.clientWidth*0.7));
+    toolbar.scrollBy({left:dir*step,behavior:'smooth'});
+  });
+  return b;
+}
+function setup(){
+  toolbar=document.querySelector('.editor .toolbar');
+  if(!toolbar)return false;
+  if(toolbar.getAttribute('data-mc-barra-rolavel')){refresh();return true;}
+  toolbar.setAttribute('data-mc-barra-rolavel','1');
+  var wrap=toolbar.parentNode;
+  if(!wrap.classList||!wrap.classList.contains('mc-toolbar-wrap')){
+    wrap=document.createElement('div');
+    wrap.className='mc-toolbar-wrap';
+    toolbar.parentNode.insertBefore(wrap,toolbar);
+    wrap.appendChild(toolbar);
+  }
+  /* Setinhas antigas (outra camada) saem; entram as novas, que só
+     aparecem na direção com conteúdo escondido. */
+  wrap.querySelectorAll('.mc-toolbar-arrow').forEach(function(a){a.remove();});
+  prev=makeArrow('mcBarPrev','‹','Ver botões anteriores da barra de formatação',-1);
+  next=makeArrow('mcBarNext','›','Ver mais botões da barra de formatação',1);
+  wrap.insertBefore(prev,toolbar);
+  wrap.appendChild(next);
+
+  toolbar.addEventListener('scroll',function(){
+    refresh();closeMenusIfBtnHidden();
+  },{passive:true});
+  window.addEventListener('resize',refresh);
+  window.addEventListener('orientationchange',function(){setTimeout(refresh,200);});
+  if(window.ResizeObserver){
+    new ResizeObserver(refresh).observe(toolbar);
+    new ResizeObserver(refresh).observe(wrap);
+  }
+  if(window.MutationObserver){
+    var pending=false;
+    new MutationObserver(function(){
+      if(pending)return;pending=true;
+      setTimeout(function(){pending=false;refresh();},120);
+    }).observe(toolbar,{childList:true});
+  }
+
+  /* Roda do mouse rola de lado (só quando há para onde rolar). */
+  toolbar.addEventListener('wheel',function(e){
+    var d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
+    if(!d)return;
+    var max=maxScroll();
+    if((d>0&&toolbar.scrollLeft<max-1)||(d<0&&toolbar.scrollLeft>1)){
+      e.preventDefault();
+      toolbar.scrollLeft+=d;
+    }
+  },{passive:false});
+
+  /* Arrastar com o mouse rola a faixa; arrastou, o clique não dispara.
+     No dedo, a rolagem nativa do toque continua valendo. */
+  var drag=null;
+  toolbar.addEventListener('pointerdown',function(e){
+    if(e.pointerType&&e.pointerType!=='mouse'&&e.pointerType!=='pen')return;
+    if(e.button!==undefined&&e.button!==0)return;
+    if(e.target.closest&&e.target.closest('select,input,textarea'))return;
+    drag={id:e.pointerId,x:e.clientX,left:toolbar.scrollLeft,moved:false};
+  });
+  toolbar.addEventListener('pointermove',function(e){
+    if(!drag||e.pointerId!==drag.id)return;
+    var dx=e.clientX-drag.x;
+    if(!drag.moved&&Math.abs(dx)>6){
+      drag.moved=true;
+      toolbar.classList.add('mc-dragging');
+      try{toolbar.setPointerCapture(drag.id);}catch(err){}
+    }
+    if(drag.moved)toolbar.scrollLeft=drag.left-dx;
+  });
+  function endDrag(e){
+    if(!drag||e.pointerId!==drag.id)return;
+    if(drag.moved){
+      suppressClick=true;
+      setTimeout(function(){suppressClick=false;},350);
+    }
+    drag=null;
+    toolbar.classList.remove('mc-dragging');
+    refresh();
+  }
+  toolbar.addEventListener('pointerup',endDrag);
+  toolbar.addEventListener('pointercancel',endDrag);
+  document.addEventListener('click',function(e){
+    if(suppressClick&&e.target.closest&&e.target.closest('.editor .toolbar')){
+      e.preventDefault();e.stopPropagation();suppressClick=false;
+    }
+  },true);
+
+  /* Começa no essencial (extrema esquerda). */
+  toolbar.scrollLeft=0;
+  refresh();
+  [150,500,1200,2500,5000].forEach(function(ms){setTimeout(refresh,ms);});
+  window.addEventListener('mc-unlocked',function(){
+    setTimeout(function(){toolbar.scrollLeft=0;refresh();},200);
+  });
+  window.__mcBarraRolavel={refresh:refresh};
+  return true;
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);
+else setup();
+})();
+</script>
+
+<style id="mc-leitura-style">
+/* ===== Nota existente abre em leitura (versão 2026-12-18-3) =====
+   Habilitar/Concluir logo depois do tamanho da letra: visíveis na
+   primeira tela da barra rolável, no celular e no computador.
+   Cores só do tema ativo, como o resto. */
+.editor .toolbar #mcFontSizeSel{order:-3}
+.editor .toolbar #enableNoteEditing{order:-2;font-weight:650}
+.editor .toolbar #completeNoteEditing{order:-1}
+.mc-pop-menu button:disabled,.mc-pop-menu select:disabled{opacity:.45;cursor:not-allowed}
+</style>
+<script id="mc-leitura-20261218">
+/* ===== Nota existente abre sempre em LEITURA (versão 2026-12-18-3) =====
+   Reaproveita os estados que já existiam (Editando / Trancada /
+   Concluída) e os botões Habilitar edição / Concluir edição.
+   A leitura é estado DESTA sessão (variável em memória): abrir uma
+   nota não grava nada nela, não mexe no horário, não sincroniza e
+   não viaja pela ponte. O trancamento que ele pede (Trancar edição /
+   Concluir edição) continua gravado na nota, como já era.
+   Nota nova nasce editando. Bloquear o caderno fecha a edição;
+   desbloquear, reabrir o aplicativo, voltar da lista ou trocar de
+   nota abre em leitura. Em leitura: título, corpo e formatação
+   travados; fixar, favoritar e os menus continuam funcionando sem
+   destravar (dentro dos menus, só os itens que editam travam).
+   Segurança (PIN/biometria, Google só dentro), ponte e temas intactos. */
+(function(){
+'use strict';
+var reading=true; /* reabrir o aplicativo já nasce em leitura */
+function byId(id){return document.getElementById(id);}
+function qa(sel){return Array.prototype.slice.call(document.querySelectorAll(sel));}
+function cur(){try{return typeof current==='function'?current():null;}catch(e){return null;}}
+function lockedNow(){var n=cur();return !!(n&&(reading||n.editLocked));}
+/* Continuam clicáveis em leitura, sem destravar a edição. */
+var EXEMPT={enableNoteEditing:1,pinNote:1,mcFavBtn:1,more:1,mcInsertBtn:1,mcMoreBtn2:1};
+/* Itens do menu Mais que formatam/editam (o resto do menu continua). */
+var MAIS_EDIT={mcAlignL:1,mcAlignC:1,mcAlignR:1,mcAlignJ:1,mcIndent:1,mcOutdent:1,mcClearFmt:1};
+function setOff(el,off){
+  if(!el)return;
+  if(off){
+    if(!el.disabled){el.disabled=true;el.setAttribute('data-mc-leitura-off','1');}
+    el.style.opacity='.45';el.style.cursor='not-allowed';
+  }else if(el.getAttribute('data-mc-leitura-off')){
+    el.disabled=false;el.removeAttribute('data-mc-leitura-off');
+    el.style.opacity='';el.style.cursor='';
+  }
+}
+function enforce(){
+  var n=cur();if(!n)return false;
+  var locked=reading||!!n.editLocked;
+  var completed=locked&&!!n.editLocked&&!!n.editCompletedAt;
+  var title=byId('title'),content=byId('content'),tag=byId('tag');
+  if(title)title.readOnly=locked;
+  if(content)content.contentEditable=locked?'false':'true';
+  if(tag)tag.disabled=locked;
+  qa('#taglist button').forEach(function(b){setOff(b,locked);});
+  /* Barra de formatação: trava tudo, menos fixar/favoritar/menus e o
+     próprio Habilitar edição (Concluir é tratado logo abaixo). */
+  qa('.editor .toolbar select,.editor .toolbar button').forEach(function(el){
+    if(el.id==='completeNoteEditing')return;
+    if(EXEMPT[el.id]){
+      el.disabled=false;
+      if(el.style.opacity==='.45')el.style.opacity='';
+      el.style.cursor='';
+      return;
+    }
+    el.disabled=locked;
+    el.style.opacity=locked?'.45':'';
+    el.style.cursor=locked?'not-allowed':'';
+  });
+  /* Menu Inserir: tudo insere na nota, então tudo trava em leitura.
+     Menu Mais: só formatação trava; ouvir, sumário, foco etc. ficam.
+     Menu ••• Nota: continua inteiro (favoritar, fixar, compartilhar…). */
+  function forceOn(el){
+    el.disabled=false;el.removeAttribute('data-mc-leitura-off');
+    if(el.style.opacity==='.45')el.style.opacity='';
+    el.style.cursor='';
+  }
+  qa('#mcMenu-inserir button,#mcMenu-inserir select,#mcMenu-inserir input')
+    .forEach(function(el){if(locked)setOff(el,true);else forceOn(el);});
+  qa('#mcMenu-mais button,#mcMenu-mais select').forEach(function(el){
+    var edit=!!MAIS_EDIT[el.id]||el.id==='font'||
+      /^(¶ Texto normal|Título [123])$/.test((el.textContent||'').trim());
+    if(edit&&locked)setOff(el,true);else forceOn(el);
+  });
+  /* Menu ••• Nota inteiro clicável em leitura: alguns itens nasceram na
+     barra de cima e herdaram o disabled de lá; aqui eles voltam. */
+  qa('#mcMenu-nota button,#mcMenu-nota select,#mcMenu-nota input').forEach(forceOn);
+  /* Localizar continua; substituir trava em leitura. */
+  ['noteReplaceOne','noteReplaceAll'].forEach(function(id){setOff(byId(id),locked);});
+  var toggle=byId('enableNoteEditing'),complete=byId('completeNoteEditing'),
+      badge=byId('editStateBadge');
+  if(toggle){
+    toggle.disabled=false;
+    toggle.classList.toggle('mc-state-on',locked&&!completed);
+    toggle.textContent=locked?'✏️ Habilitar edição':'🔒 Trancar edição';
+    toggle.title=locked?'Habilitar a edição desta nota':'Impedir alterações nesta nota';
+  }
+  if(complete){
+    complete.classList.toggle('mc-state-on',!locked||completed);
+    complete.textContent=completed?'✓ Concluída':'✓ Concluir edição';
+    complete.disabled=locked;
+    complete.style.opacity=locked?(completed?'1':'.45'):'';
+    complete.style.cursor=locked?'not-allowed':'';
+    complete.title=completed?'Edição concluída e salva':
+      (locked?'Habilite a edição para concluir':'Salvar e concluir a edição');
+  }
+  var st=byId('saveState');
+  if(st){
+    if(locked&&st.textContent==='● Edição aberta')
+      st.textContent=completed?'✓ Edição concluída':'● Edição trancada';
+    if(!locked&&(st.textContent==='● Edição trancada'||st.textContent==='✓ Edição concluída'))
+      st.textContent='● Edição aberta';
+  }
+  if(badge){
+    badge.textContent=completed?'✓ Concluída':(locked?'🔒 Trancada':'✏️ Editando');
+    badge.className='mc-edit-badge '+(completed?'mc-edit-badge-completed':
+      locked?'mc-edit-badge-locked':'mc-edit-badge-editing');
+  }
+  return locked;
+}
+function saveStateText(t){var st=byId('saveState');if(st)st.textContent=t;}
+
+/* Habilitar edição / Trancar edição (mesmo botão de sempre). */
+var toggleBtn=byId('enableNoteEditing');
+if(toggleBtn)toggleBtn.onclick=function(){
+  var n=cur();if(!n)return;
+  if(reading||n.editLocked){
+    reading=false;
+    if(n.editLocked){n.editLocked=false;n.editCompletedAt=null;try{persist();}catch(e){}}
+    enforce();saveStateText('● Edição aberta');
+    var c=byId('content');if(c)c.focus();
+    return;
+  }
+  modal('Trancar edição','<p>Trancar a edição desta nota? Você poderá habilitá-la novamente quando quiser.</p>',function(){
+    try{save();}catch(e){}
+    n.editLocked=true;n.editCompletedAt=null;reading=true;
+    try{persist();}catch(e){}
+    enforce();saveStateText('● Edição trancada');
+  });
+};
+/* Concluir edição trava (e fica Concluída, como já era). */
+var completeBtn=byId('completeNoteEditing');
+if(completeBtn)completeBtn.onclick=function(){
+  var n=cur();if(!n||reading||n.editLocked)return;
+  try{save();}catch(e){}
+  n.editLocked=true;n.editCompletedAt=date();reading=true;
+  try{persist();}catch(e){}
+  enforce();saveStateText('✓ Edição concluída e nota trancada');
+};
+
+/* Trocar para outra nota abre em leitura. Reabrir a MESMA nota por
+   dentro (etiqueta, sincronização, senha da nota) não fecha a edição
+   no meio do trabalho. A leitura só liga depois de abrir, para o
+   salvamento da nota anterior nunca ser barrado. */
+if(typeof open==='function'&&!open.__mcLeitura){
+  var origOpen=open;
+  var wrappedOpen=function(key){
+    var curId=(typeof id!=='undefined')?id:null;
+    var switching=String(key)!==String(curId);
+    var r=origOpen.apply(this,arguments);
+    if(switching)reading=true;
+    enforce();
+    return r;
+  };
+  wrappedOpen.__mcLeitura=true;
+  open=wrappedOpen;
+}
+/* Nota nova nasce editando. */
+if(typeof create==='function'&&!create.__mcLeitura){
+  var origCreate=create;
+  var wrappedCreate=function(){
+    var r=origCreate.apply(this,arguments);
+    reading=false;enforce();
+    var t=byId('title');if(t)t.focus();
+    return r;
+  };
+  wrappedCreate.__mcLeitura=true;
+  create=wrappedCreate;
+}
+/* Em leitura, nada grava o corpo/título por trás (atalho, caixinha,
+   substituir, salvamento atrasado): a nota só muda editando. */
+if(typeof save==='function'&&!save.__mcLeitura){
+  var origSave=save;
+  var wrappedSave=function(){
+    if(reading&&cur())return;
+    return origSave.apply(this,arguments);
+  };
+  wrappedSave.__mcLeitura=true;
+  save=wrappedSave;
+}
+/* Caixinha de tarefa dentro da nota também é edição: em leitura não marca. */
+document.addEventListener('click',function(e){
+  if(!lockedNow())return;
+  var box=e.target;
+  if(box&&box.type==='checkbox'){
+    var c=byId('content');
+    if(c&&c.contains(box)){e.preventDefault();e.stopPropagation();}
+  }
+},true);
+/* Voltar para a lista (celular): ao tocar na nota de novo, leitura.
+   Salva antes o que ainda estava no salvamento atrasado. */
+var backBtn=byId('back');
+if(backBtn)backBtn.addEventListener('click',function(){
+  if(!reading){try{save();}catch(e){}}
+  reading=true;enforce();
+});
+/* Bloquear o caderno fecha a edição; desbloquear abre em leitura.
+   (O salvamento ao bloquear roda antes, nas camadas anteriores.) */
+window.addEventListener('mc-locking',function(){reading=true;enforce();});
+window.addEventListener('mc-unlocked',function(){reading=true;enforce();});
+
+enforce();
+[300,1200].forEach(function(ms){setTimeout(enforce,ms);});
+/* Botões/menus que nascem depois (organização da barra) entram na regra. */
+setInterval(enforce,900);
+window.__mcLeitura={isReading:lockedNow,enforce:enforce};
+})();
+</script>
 </body></html>
