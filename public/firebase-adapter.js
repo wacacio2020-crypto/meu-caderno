@@ -117,8 +117,26 @@ async function initialize() {
   }
 }
 
+// Durante a captura de credencial para a ponte, o aviso à interface
+// fica segurado: se a janela voltar com conta diferente, ela é
+// recusada e desfeita ANTES de a interface reagir (sem o modal de
+// "conta diferente" do caderno tomar o painel da ponte).
+let ponteCapture = false;
+let ponteCaptureSeq = 0;
+function finishPonteCapture(finalUser) {
+  // O ouvinte de autenticação avisa de forma assíncrona e pode chegar
+  // depois da validação: segura o aviso mais um instante e só então
+  // anuncia o estado final (conta certa ou desconectado).
+  const seq = ponteCaptureSeq;
+  setTimeout(() => {
+    if (seq !== ponteCaptureSeq) return;
+    ponteCapture = false;
+    announceAuth(state.auth?.currentUser || finalUser || null);
+  }, 1200);
+}
 // Avisa a interface na hora, sem depender só do ouvinte de autenticação.
 function announceAuth(user) {
+  if (ponteCapture) return;
   state.user = user || null;
   if (!user) stopAllWatchers();
   window.dispatchEvent(new CustomEvent("meu-caderno-auth", {
@@ -179,6 +197,11 @@ async function reauthenticateGoogle() {
     () => reauthenticateWithRedirect(state.user, provider)
   );
 }
+// Pré-carga para o painel da ponte: garante módulo/Auth prontos ANTES
+// do clique de conectar, para a janela nascer dentro do gesto do toque.
+function prepareGoogleForPonte() {
+  return !!(state.ready && state.authMod && state.auth);
+}
 // Credencial Google fresca pelo fluxo que funciona neste domínio
 // (authDomain igual ao do site), para a ponte entre cadernos aplicar na
 // segunda conexão (casa comum em outro domínio, cujo retorno de janela/
@@ -186,20 +209,28 @@ async function reauthenticateGoogle() {
 // DIRETO nesta chamada, sem await antes e sem reserva de redirecionamento:
 // sair desta tela faria a página recarregar e pedir o PIN de novo. Quem
 // chama valida o e-mail antes de usar; os tokens não são guardados aqui.
+//
+// SEMPRE signInWithPopup — o mesmo caminho do Google principal e dos
+// outros cadernos, que abre direto no clique. A versão anterior usava
+// reauthenticateWithPopup quando já havia conta conectada, e foi só
+// esse caminho que voltou auth/popup-blocked no aparelho dele
+// (2026-12-21): a reautenticação faz trabalho assíncrono sobre o
+// usuário guardado antes de abrir a janela, e o gesto do toque se
+// perde. Conta diferente escolhida na janela é recusada por quem
+// chama (e-mail validado antes de aplicar na casa comum).
 function getGoogleCredentialForPonte(emailHint) {
   if (!state.ready || !state.authMod) throw makeError("O Google do Meu Caderno ainda está iniciando. Aguarde alguns segundos e toque em conectar de novo.", "auth/not-ready");
-  const { GoogleAuthProvider, signInWithPopup, reauthenticateWithPopup } = state.authMod;
+  const { GoogleAuthProvider, signInWithPopup } = state.authMod;
   const provider = new GoogleAuthProvider();
   const params = { prompt: "select_account" };
   if (emailHint) params.login_hint = emailHint;
   provider.setCustomParameters(params);
   const wasSignedIn = !!state.user;
-  // Já conectado no caderno: reautentica a MESMA conta (conta diferente
-  // na janela vira auth/user-mismatch). Sem conta: entra pela janela.
-  const popup = wasSignedIn
-    ? reauthenticateWithPopup(state.user, provider)
-    : signInWithPopup(state.auth, provider);
-  return Promise.resolve(popup).then(result => {
+  const previousEmail = state.user ? (state.user.email || "") : "";
+  ponteCapture = true;
+  ponteCaptureSeq++;
+  const popup = signInWithPopup(state.auth, provider);
+  return Promise.resolve(popup).then(async result => {
     const user = result?.user || state.auth?.currentUser || null;
     const credential = (GoogleAuthProvider.credentialFromResult
       ? GoogleAuthProvider.credentialFromResult(result)
@@ -207,14 +238,23 @@ function getGoogleCredentialForPonte(emailHint) {
     if (!user || !credential || (!credential.idToken && !credential.accessToken)) {
       throw makeError("O Google não confirmou a conta na janela. Toque em conectar e escolha a sua conta até o fim.", "auth/no-user-after-popup");
     }
-    announceAuth(user);
+    if (emailHint && String(user.email || "").toLowerCase() !== String(emailHint).toLowerCase()) {
+      // Conta diferente: desfaz a entrada dela antes de avisar a
+      // interface — nada sincroniza e o painel da ponte continua.
+      try { await state.authMod.signOut(state.auth); } catch (_) {}
+      finishPonteCapture(null);
+      throw makeError("A conta escolhida na janela do Google é diferente da sua conta. Toque em conectar e escolha a sua conta.", "auth/user-mismatch");
+    }
+    finishPonteCapture(user);
     return {
       email: user.email || "",
       idToken: credential.idToken || null,
       accessToken: credential.accessToken || null,
-      wasSignedIn
+      wasSignedIn,
+      previousEmail
     };
   }).catch(error => {
+    if (ponteCapture) finishPonteCapture(state.auth?.currentUser || null);
     if (error?.friendly) throw error;
     throw friendlyError(error, "Não consegui confirmar a sua conta na janela do Google. Toque em conectar e tente de novo.");
   });
@@ -1301,5 +1341,5 @@ async function uploadAttachment(file, path) {
   }
 }
 
-window.MeuCadernoCloud = { initialize, signInGoogle, signInGoogleForUnlock, reauthenticateGoogle, getGoogleCredentialForPonte, signOut, saveDocument, readCollection, getUnlockPin, setUnlockPin, setUnlockPinVerifier, verifyUnlockPin, verifyUnlockPinDetailed, watchUnlockPin, registerDevice, listDevices, setDeviceBio, saveSnapshot, readSnapshot, listCloudVersions, restoreCloudVersion, watchSnapshot, uploadAttachment, getDriveAccessToken, clearDriveToken, driveTokenValid, get state(){return {...state};} };
+window.MeuCadernoCloud = { initialize, signInGoogle, signInGoogleForUnlock, reauthenticateGoogle, getGoogleCredentialForPonte, prepareGoogleForPonte, signOut, saveDocument, readCollection, getUnlockPin, setUnlockPin, setUnlockPinVerifier, verifyUnlockPin, verifyUnlockPinDetailed, watchUnlockPin, registerDevice, listDevices, setDeviceBio, saveSnapshot, readSnapshot, listCloudVersions, restoreCloudVersion, watchSnapshot, uploadAttachment, getDriveAccessToken, clearDriveToken, driveTokenValid, get state(){return {...state};} };
 initialize().then(result => window.dispatchEvent(new CustomEvent("meu-caderno-cloud-ready",{detail:result})));

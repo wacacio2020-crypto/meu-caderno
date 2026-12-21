@@ -746,7 +746,7 @@ function errorText(e) {
   if (code.indexOf('unavailable') >= 0 || code.indexOf('network') >= 0) return 'Sem conexão com a casa comum agora. As notas ficam neste aparelho e a ponte tenta de novo quando a internet voltar.';
   if (code.indexOf('invalid-argument') >= 0) return 'A casa comum recusou uma nota (grande demais ou campo fora do formato). Ela continua só neste caderno.';
   if (code.indexOf('popup-closed') >= 0 || code.indexOf('cancelled') >= 0) return 'A janela do Google foi fechada antes de conectar a ponte. Toque em "Conectar ponte com o meu Google" e escolha a sua conta até o fim.';
-  if (code.indexOf('popup-blocked') >= 0 || code.indexOf('operation-not-supported') >= 0 || code.indexOf('web-storage-unsupported') >= 0) return 'O navegador bloqueou a janelinha do Google e também não deixou abrir o Google nesta tela. Toque de novo para tentar outra vez; nada foi apagado.';
+  if (code.indexOf('popup-blocked') >= 0 || code.indexOf('operation-not-supported') >= 0 || code.indexOf('web-storage-unsupported') >= 0) return 'A janela do Google não abriu neste toque. Toque em "Conectar ponte com o meu Google" de novo; nada foi apagado e o backup e o ensaio continuam válidos.';
   if (code.indexOf('no-user') >= 0 || code.indexOf('redirect-no-user') >= 0) return 'O Google não confirmou a conta ao voltar para o Meu Caderno. Toque em "Conectar ponte com o meu Google" e tente de novo; o backup e o ensaio continuam válidos.';
   if (code.indexOf('invalid-credential') >= 0) return 'A casa comum recusou a confirmação vinda do Google do Meu Caderno. Nada foi apagado e o backup e o ensaio continuam válidos; toque em conectar de novo e, se repetir, me mande um print deste aviso.';
   if (code.indexOf('user-mismatch') >= 0) return 'A conta escolhida na janela do Google é diferente da conta conectada no Meu Caderno. Toque em conectar e escolha a sua conta.';
@@ -889,17 +889,20 @@ function captureMainCredential() {
 }
 async function connect() {
   if (!unlocked()) { toastP('Desbloqueie o Meu Caderno com o PIN primeiro.'); return; }
-  startAuthWatch();
   try {
-    // Sem await antes desta chamada: a janela do Google abre direto
-    // neste clique, pelo domínio do próprio site.
+    // A janela do Google é a PRIMEIRA coisa deste clique: nenhum
+    // trabalho (ouvinte da casa, carga de módulos) antes dela, para
+    // o gesto do toque não se perder. O ouvinte entra logo depois,
+    // com a janela já aberta.
     var credPromise = captureMainCredential();
+    startAuthWatch();
     var cred = await credPromise;
     if (!cred || String(cred.email || '').toLowerCase() !== ALLOWED_EMAIL) {
-      // Conta diferente: não aplica nada na casa comum. Se a janela
-      // também conectou o caderno nessa conta, desfaz para não trocar
-      // a conta do Meu Caderno por engano.
-      if (cred && !cred.wasSignedIn && window.MeuCadernoCloud && window.MeuCadernoCloud.signOut) {
+      // Conta diferente: não aplica nada na casa comum. A janela entra
+      // pelo signInWithPopup (igual ao Google principal), então ela
+      // pode ter trocado a conta do caderno: desfaz sempre, para não
+      // deixar o Meu Caderno conectado na conta errada.
+      if (cred && window.MeuCadernoCloud && window.MeuCadernoCloud.signOut) {
         try { await window.MeuCadernoCloud.signOut(); } catch (e2) { /* já desconectado */ }
       }
       var msgConta = '⚠️ A ponte só aceita a sua conta Google. Não conectei nada. Toque em "Conectar ponte com o meu Google" e escolha a sua conta.';
@@ -1797,6 +1800,11 @@ function openPanel() {
   // novo se uma carga anterior falhou): no clique de conectar, a
   // janelinha do Google abre direto, sem espera de rede no meio.
   if (backend().preload) backend().preload();
+  // Pré-carga do Google principal também ao abrir o painel: no clique
+  // de conectar, nada carrega antes da janela abrir.
+  if (window.MeuCadernoCloud && window.MeuCadernoCloud.prepareGoogleForPonte) {
+    try { window.MeuCadernoCloud.prepareGoogleForPonte(); } catch (e) { /* conectar avisa */ }
+  }
   if (typeof modal !== 'function') return;
   modal('🌉 Ponte entre cadernos', '<div id="ponte-panel-body"></div>', function () {});
   var okBtn = document.getElementById('ok');
