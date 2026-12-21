@@ -179,6 +179,46 @@ async function reauthenticateGoogle() {
     () => reauthenticateWithRedirect(state.user, provider)
   );
 }
+// Credencial Google fresca pelo fluxo que funciona neste domínio
+// (authDomain igual ao do site), para a ponte entre cadernos aplicar na
+// segunda conexão (casa comum em outro domínio, cujo retorno de janela/
+// redirecionamento se perdia entre domínios em 2026-12-21). A janela abre
+// DIRETO nesta chamada, sem await antes e sem reserva de redirecionamento:
+// sair desta tela faria a página recarregar e pedir o PIN de novo. Quem
+// chama valida o e-mail antes de usar; os tokens não são guardados aqui.
+function getGoogleCredentialForPonte(emailHint) {
+  if (!state.ready || !state.authMod) throw makeError("O Google do Meu Caderno ainda está iniciando. Aguarde alguns segundos e toque em conectar de novo.", "auth/not-ready");
+  const { GoogleAuthProvider, signInWithPopup, reauthenticateWithPopup } = state.authMod;
+  const provider = new GoogleAuthProvider();
+  const params = { prompt: "select_account" };
+  if (emailHint) params.login_hint = emailHint;
+  provider.setCustomParameters(params);
+  const wasSignedIn = !!state.user;
+  // Já conectado no caderno: reautentica a MESMA conta (conta diferente
+  // na janela vira auth/user-mismatch). Sem conta: entra pela janela.
+  const popup = wasSignedIn
+    ? reauthenticateWithPopup(state.user, provider)
+    : signInWithPopup(state.auth, provider);
+  return Promise.resolve(popup).then(result => {
+    const user = result?.user || state.auth?.currentUser || null;
+    const credential = (GoogleAuthProvider.credentialFromResult
+      ? GoogleAuthProvider.credentialFromResult(result)
+      : null) || result?.credential || null;
+    if (!user || !credential || (!credential.idToken && !credential.accessToken)) {
+      throw makeError("O Google não confirmou a conta na janela. Toque em conectar e escolha a sua conta até o fim.", "auth/no-user-after-popup");
+    }
+    announceAuth(user);
+    return {
+      email: user.email || "",
+      idToken: credential.idToken || null,
+      accessToken: credential.accessToken || null,
+      wasSignedIn
+    };
+  }).catch(error => {
+    if (error?.friendly) throw error;
+    throw friendlyError(error, "Não consegui confirmar a sua conta na janela do Google. Toque em conectar e tente de novo.");
+  });
+}
 async function signInGoogleForUnlock() {
   if (!state.ready || !state.authMod) throw makeError("O Firebase ainda está iniciando. Tente novamente.");
   const { signInWithPopup, signInWithRedirect } = state.authMod;
@@ -1261,5 +1301,5 @@ async function uploadAttachment(file, path) {
   }
 }
 
-window.MeuCadernoCloud = { initialize, signInGoogle, signInGoogleForUnlock, reauthenticateGoogle, signOut, saveDocument, readCollection, getUnlockPin, setUnlockPin, setUnlockPinVerifier, verifyUnlockPin, verifyUnlockPinDetailed, watchUnlockPin, registerDevice, listDevices, setDeviceBio, saveSnapshot, readSnapshot, listCloudVersions, restoreCloudVersion, watchSnapshot, uploadAttachment, getDriveAccessToken, clearDriveToken, driveTokenValid, get state(){return {...state};} };
+window.MeuCadernoCloud = { initialize, signInGoogle, signInGoogleForUnlock, reauthenticateGoogle, getGoogleCredentialForPonte, signOut, saveDocument, readCollection, getUnlockPin, setUnlockPin, setUnlockPinVerifier, verifyUnlockPin, verifyUnlockPinDetailed, watchUnlockPin, registerDevice, listDevices, setDeviceBio, saveSnapshot, readSnapshot, listCloudVersions, restoreCloudVersion, watchSnapshot, uploadAttachment, getDriveAccessToken, clearDriveToken, driveTokenValid, get state(){return {...state};} };
 initialize().then(result => window.dispatchEvent(new CustomEvent("meu-caderno-cloud-ready",{detail:result})));
