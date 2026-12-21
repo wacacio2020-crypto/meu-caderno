@@ -10,12 +10,16 @@
  * - Conectar a ponte é dentro do app, depois do PIN/biometria. A tela
  *   de bloqueio continua só com PIN/biometria, sem Google na entrada.
  * - A janelinha do Google abre direto no clique (módulos já carregados
- *   antes). Se o navegador bloquear a janelinha (auth/popup-blocked),
- *   o Google abre automaticamente nesta mesma tela
- *   (signInWithRedirect) e o retorno é tratado ao carregar
- *   (getRedirectResult): o painel volta sozinho depois do PIN,
- *   mostrando conectado, com backup/ensaio ainda válidos. Ninguém
- *   precisa mexer em configuração do navegador.
+ *   antes). Se o navegador bloquear a janelinha, ou se ela fechar sem
+ *   o resultado chegar aqui (a casa comum mora em outro domínio —
+ *   ponte-cadernos.firebaseapp.com — e o retorno da janela pode se
+ *   perder entre domínios, como aconteceu em 2026-12-21: janela abriu,
+ *   ele escolheu o e-mail e nada conectou), o Google abre
+ *   automaticamente nesta mesma tela (signInWithRedirect) e o retorno
+ *   é tratado ao carregar (getRedirectResult): o painel volta sozinho
+ *   depois do PIN, mostrando conectado, com backup/ensaio ainda
+ *   válidos. Ninguém precisa mexer em configuração do navegador, e
+ *   conectar nunca termina em silêncio: ou conecta, ou avisa o erro.
  * - O Meu Caderno sincroniza por retrato inteiro (snapshot). A ponte
  *   lê e escreve dentro do mesmo db, sem mudar o formato dele:
  *   exclusão que chega pela ponte entra também no syncDeletedNotes,
@@ -482,10 +486,14 @@ async function txPutBook(tx, book, baseRev) {
 
 /* ---------------- conectar com o Google: janelinha ou mesma tela ----------------
  * A janelinha (signInWithPopup) é o caminho normal. Se o navegador
- * bloquear (auth/popup-blocked) ou o ambiente não tiver janelinha,
- * o Google abre nesta mesma tela (signInWithRedirect) sem o usuário
- * mexer em configuração nenhuma; na volta, handleRedirectReturn()
- * trata o retorno e reabre o painel depois do PIN. */
+ * bloquear, o ambiente não tiver janelinha, ou a janela fechar sem o
+ * resultado chegar aqui (auth/popup-closed-by-user, cancelamento ou
+ * retorno sem conta — o retorno entre domínios pode se perder, e foi
+ * o que aconteceu em 2026-12-21), o Google abre nesta mesma tela
+ * (signInWithRedirect) sem o usuário mexer em configuração nenhuma;
+ * na volta, handleRedirectReturn() trata o retorno e reabre o painel
+ * depois do PIN. Antes de cair para a mesma tela, confere se a conta
+ * já entrou por trás (auth.currentUser): se entrou, conecta direto. */
 function redirectFlagAt() {
   try {
     var at = Number(localStorage.getItem(REDIRECT_FLAG) || 0);
@@ -498,15 +506,18 @@ function setRedirectFlag() {
 function clearRedirectFlag() {
   try { localStorage.removeItem(REDIRECT_FLAG); } catch (e) {}
 }
-function popupBlockedError(e) {
+function popupReturnLostError(e) {
   var code = e && e.code ? String(e.code) : '';
   return code === 'auth/popup-blocked' ||
     code === 'auth/operation-not-supported-in-this-environment' ||
-    code === 'auth/web-storage-unsupported';
+    code === 'auth/web-storage-unsupported' ||
+    code === 'auth/popup-closed-by-user' ||
+    code === 'auth/cancelled-popup-request' ||
+    code === 'auth/no-user-after-popup';
 }
 function redirectSignIn(f, provider) {
   setRedirectFlag();
-  toastP('🌉 A janelinha do Google foi bloqueada aqui. Vou abrir o Google nesta mesma tela; depois você volta para o Meu Caderno, desbloqueia com o PIN e o painel da ponte reabre conectado.', 9000);
+  toastP('🌉 A janelinha do Google não confirmou a conta aqui. Vou abrir o Google nesta mesma tela; depois você volta para o Meu Caderno, desbloqueia com o PIN e o painel da ponte reabre conectado.', 9000);
   return Promise.resolve()
     .then(function () { return f.authM.signInWithRedirect(f.auth, provider); })
     .then(function () {
@@ -532,14 +543,20 @@ function popupOrRedirect(f) {
     popup = Promise.reject(e);
   }
   return Promise.resolve(popup).then(function (cred) {
-    if (!cred || !cred.user) {
+    var user = (cred && cred.user) || (f.auth && f.auth.currentUser) || null;
+    if (!user) {
       var e = new Error('o Google não confirmou a conta');
       e.code = 'auth/no-user-after-popup';
       throw e;
     }
-    return cred.user;
+    return user;
   }).catch(function (e) {
-    if (popupBlockedError(e)) return redirectSignIn(f, provider);
+    if (popupReturnLostError(e)) {
+      // A conta pode ter entrado por trás mesmo com o retorno da
+      // janela perdido: se já há usuário, conecta sem sair da tela.
+      if (f.auth && f.auth.currentUser) return f.auth.currentUser;
+      return redirectSignIn(f, provider);
+    }
     throw e;
   });
 }
@@ -699,6 +716,17 @@ function errorText(e) {
 
 /* ---------------- conectar / desconectar (só dentro, depois do PIN) ---------------- */
 var authStarted = false;
+/* Aceita o usuário conectado na hora, sem depender só do ouvinte de
+ * autenticação: o Google principal do Meu Caderno já faz assim
+ * (announceAuth no firebase-adapter.js) porque o retorno entre
+ * domínios pode não disparar o ouvinte — era parte do defeito de
+ * 2026-12-21, em que a janela abria, ele escolhia o e-mail e o
+ * painel continuava desconectado sem aviso. */
+function acceptConnectedUser(user) {
+  state.user = { uid: user.uid, email: user.email, name: user.displayName || '', photo: user.photoURL || '' };
+  refreshPanel();
+  maybeStart();
+}
 function startAuthWatch() {
   if (authStarted) return;
   authStarted = true;
@@ -749,9 +777,23 @@ function handleRedirectReturn() {
   Promise.resolve()
     .then(function () { return be.redirectResult(); })
     .then(function (user) {
+      if (!pending || user) return user;
+      // A volta pode entregar a conta só pela sessão guardada, que
+      // demora um instante para aparecer: espera um pouco antes de
+      // declarar que o Google não confirmou (nunca erro falso).
+      return new Promise(function (resolve) {
+        var tries = 0;
+        var timer = setInterval(function () {
+          var current = state.user || (be.currentUser && be.currentUser());
+          if (current || ++tries >= 15) { clearInterval(timer); resolve(current || null); }
+        }, 200);
+      });
+    })
+    .then(function (user) {
       if (!pending) return; // abertura normal, sem volta do Google
       clearRedirectFlag();
       if (user && String(user.email || '').toLowerCase() === ALLOWED_EMAIL) {
+        if (user.uid) acceptConnectedUser(user);
         redirectOutcome = { ok: true, message: '🌉 Ponte conectada com a sua conta Google. O backup e o ensaio continuam válidos — é só ligar a ponte.' };
       } else if (user) {
         Promise.resolve(be.signOut()).catch(function () {});
@@ -783,16 +825,33 @@ async function connect() {
   try {
     // Sem await antes desta chamada: com os módulos carregados, a
     // janelinha do Google abre direto neste clique.
-    await backend().signIn();
+    var user = await backend().signIn();
+    if (!user) {
+      var semConta = new Error('o Google não confirmou a conta');
+      semConta.code = 'auth/no-user-after-popup';
+      throw semConta;
+    }
+    if (String(user.email || '').toLowerCase() !== ALLOWED_EMAIL) {
+      // Conta diferente: desconecta e avisa, sem fingir que conectou
+      // e sem sincronizar nada.
+      try { await backend().signOut(); } catch (e2) { /* já desconectado */ }
+      state.user = null;
+      toastP('⚠️ A ponte só aceita a sua conta Google. Desconectei a conta diferente sem sincronizar nada. Toque em "Conectar ponte com o meu Google" e escolha a sua conta.', 9000);
+      refreshPanel();
+      return;
+    }
+    // Conectado de verdade: aceita o usuário do retorno na hora, sem
+    // esperar o ouvinte (que pode não disparar entre domínios).
+    acceptConnectedUser(user);
     toastP('🌉 Ponte conectada com a sua conta Google.');
   } catch (e) {
     if (e && e.code === 'ponte/redirecting') {
-      // Janelinha bloqueada: o Google já está abrindo nesta mesma
-      // tela e o aviso já foi mostrado. Na volta, o painel reabre.
+      // A janelinha não confirmou: o Google já está abrindo nesta
+      // mesma tela e o aviso já foi mostrado. Na volta, o painel reabre.
       return;
     }
     console.error('Ponte: conectar falhou:', e);
-    toastP('⚠️ ' + errorText(e));
+    toastP('⚠️ ' + errorText(e) + (e && e.code ? ' (código do erro: ' + e.code + ')' : ''), 9000);
   }
   refreshPanel();
 }
@@ -1562,7 +1621,7 @@ function renderPanel(wrap) {
 
   if (!state.user) {
     wrap.appendChild(panelButton('🌉 Conectar ponte com o meu Google', true, connect));
-    wrap.appendChild(panelText('Se o navegador bloquear a janelinha do Google, não precisa mexer em configuração nenhuma: o Google abre nesta mesma tela e volta sozinho para cá.'));
+    wrap.appendChild(panelText('Se a janelinha do Google bloquear ou fechar sem confirmar a conta, não precisa mexer em configuração nenhuma: o Google abre nesta mesma tela e volta sozinho para cá.'));
   } else {
     wrap.appendChild(panelText('Conectado na casa comum como ' + state.user.email + '.'));
   }
