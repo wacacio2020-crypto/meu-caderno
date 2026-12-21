@@ -1,15 +1,22 @@
 /* Meu Caderno — funciona offline como aplicativo.
-   Página principal e version.json: rede primeiro (o aviso de nova
-   versão continua funcionando). Arquivos do aplicativo: cache
-   primeiro, atualizando em segundo plano. */
-const CACHE = 'meu-caderno-2026-12-21-5';
+   Atualização (2026-12-21-6): página, version.json e os arquivos do
+   aplicativo (js/css/json) são REDE PRIMEIRO, sem usar cache HTTP —
+   versão nova publicada entra ao fechar/abrir, sem ficar presa na
+   cópia velha guardada no aparelho. Sem internet, cai para a cópia
+   guardada (offline continua). Ícones: cache primeiro. */
+const CACHE = 'meu-caderno-2026-12-21-6';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
-  './firebase-config.js', './firebase-adapter.js', './cloud-ui.js', './ponte.js'];
+  './firebase-config.js?v=20261214-login2', './firebase-adapter.js?v=20261221-6',
+  './cloud-ui.js?v=20261217-1', './ponte.js?v=20261221-6'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE)
-      .then((cache) => cache.addAll(CORE).catch(() => {}))
+      // cache:'reload' ignora o cache HTTP do navegador (ponte.js e
+      // cia. têm max-age no servidor): a cópia guardada é a nova de
+      // verdade, nunca a velha. Um arquivo falhar não cancela os outros.
+      .then((cache) => Promise.all(CORE.map((u) =>
+        cache.add(new Request(u, { cache: 'reload' })).catch(() => {}))))
       .then(() => self.skipWaiting())
   );
 });
@@ -49,23 +56,40 @@ self.addEventListener('fetch', (event) => {
   }
   if (url.origin !== self.location.origin) return; // Firebase/Google: direto na rede
 
+  // Rede primeiro para tudo que é o aplicativo (página e arquivos):
+  // com internet, é sempre a versão publicada; sem internet, a cópia
+  // guardada abre o caderno do mesmo jeito.
   const networkFirst = req.mode === 'navigate' ||
-    url.pathname.endsWith('/') || url.pathname.endsWith('/index.html') ||
-    url.pathname.endsWith('/version.json') || url.pathname.endsWith('/sw.js');
+    /\.(html|js|css|json|webmanifest)$/.test(url.pathname) ||
+    url.pathname.endsWith('/');
 
   if (networkFirst) {
     event.respondWith(
-      fetch(req)
+      fetch(req.mode === 'navigate' ? req : new Request(req, { cache: 'no-store' }))
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((cache) => cache.put(req, copy)).catch(() => {});
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((cache) => cache.put(req, copy)).catch(() => {});
+          }
           return res;
         })
-        .catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html')))
+        .catch(async () => {
+          // Offline: cópia exata; se o ?v= mudou, a cópia anterior do
+          // mesmo arquivo serve para abrir (nunca tela em branco).
+          const hit = await caches.match(req) ||
+            await caches.match(req, { ignoreSearch: true });
+          if (hit) return hit;
+          if (req.mode === 'navigate') {
+            const shell = await caches.match('./index.html', { ignoreSearch: true });
+            if (shell) return shell;
+          }
+          throw new Error('offline sem cópia guardada');
+        })
     );
     return;
   }
 
+  // Ícones e demais arquivos parados: cache primeiro, atualizando atrás.
   event.respondWith(
     caches.match(req).then((hit) => {
       const refresh = fetch(req)

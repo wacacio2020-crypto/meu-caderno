@@ -972,7 +972,7 @@ body.dark #items .note-drag-handle:hover {background:#294535;color:#d9f2df}
 </div>
 <div class="app" id="app"><aside class="side"><div class="brand"><div class="mark">▤</div><span>Meu Caderno</span></div><div class="profile" id="sideProfile" role="button" tabindex="0" title="Conta Google e sincronização" style="cursor:pointer;display:flex;align-items:center;gap:9px"><img id="sideAvatar" alt="Foto da conta Google" referrerpolicy="no-referrer" style="display:none;width:34px;height:34px;border-radius:50%;object-fit:cover;flex:0 0 auto"><span style="min-width:0"><span id="sideUserName" style="display:block;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Meu espaço pessoal</span><span id="sideUserEmail" style="display:block;font-size:11px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Google não conectado</span><span id="sideSyncState" style="display:block;font-size:10px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">● Modo local — toque para conectar</span></span><span style="margin-left:auto">⌄</span></div><input class="search" id="search" placeholder="⌕  Pesquisar notas..."><button id="advancedSearch" style="background:transparent;border:0;color:#aab4ad;text-align:left;padding:0 4px;cursor:pointer;font-size:11px">⌕ Busca avançada</button><button class="new" id="new">＋ <span>Nova Nota</span></button><button class="new" id="newFromTemplate" style="margin-top:7px;background:#303a34">▧ <span>Usar modelo</span></button><button class="quick-capture-trigger" id="quickCaptureOpen" type="button" title="Captura rápida (Ctrl+Shift+N)">✎ <span>Captura rápida</span><kbd>Ctrl ⇧ N</kbd></button>
 <nav class="nav"><button class="active" data-view="all"><span class="ico">▤</span><span class="txt">Todas as notas</span></button><button data-view="favorites"><span class="ico">★</span><span class="txt">Favoritas</span></button><button data-view="inbox"><span class="ico">⇣</span><span class="txt">Caixa de entrada</span></button><button data-view="pinned"><span class="ico">⌖</span><span class="txt">Fixadas</span></button><button data-view="archive"><span class="ico">▤</span><span class="txt">Arquivo</span></button><button data-view="projects"><span class="ico">▦</span><span class="txt">Projetos</span></button><button data-view="calendar"><span class="ico">▦</span><span class="txt">Calendário</span></button><button data-view="stats"><span class="ico">▥</span><span class="txt">Estatísticas</span></button><button data-view="tags"><span class="ico">♧</span><span class="txt">Etiquetas</span></button><button data-view="tasks"><span class="ico">☑</span><span class="txt">Tarefas</span></button><button data-view="attachments"><span class="ico">📎</span><span class="txt">Anexos</span></button><button data-view="trash"><span class="ico">▣</span><span class="txt">Lixeira</span></button></nav>
-<div><div class="side-label">CADERNOS <button id="addBook" style="float:right;color:#cbd2ce;background:none;border:0">＋</button></div><div class="books" id="books"></div><div class="side-label" style="margin-top:8px;display:flex;align-items:center;justify-content:space-between">ETIQUETAS <button id="manageTags" title="Gerenciar etiquetas" style="color:#cbd2ce;background:none;border:0;cursor:pointer;font-size:15px">⚙</button></div><div class="books" id="tagcloud"></div></div><div class="sidefoot">MEU CADERNO · WEB<br><span id="mcAppVersion">Versão 2026-12-21-5</span><br><button id="theme" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☼ Tema claro</button><button id="mcSecuritySettings" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">🔒 Segurança e bloqueio</button><button id="cloudAccount" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☁ Conta e sincronização</button><button id="commands" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⌘ Buscar ação ou nota</button><button id="backup" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇩ Fazer backup</button><button id="restore" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇧ Restaurar backup</button><input id="restoreFile" type="file" accept="application/json,.json" hidden></div></aside>
+<div><div class="side-label">CADERNOS <button id="addBook" style="float:right;color:#cbd2ce;background:none;border:0">＋</button></div><div class="books" id="books"></div><div class="side-label" style="margin-top:8px;display:flex;align-items:center;justify-content:space-between">ETIQUETAS <button id="manageTags" title="Gerenciar etiquetas" style="color:#cbd2ce;background:none;border:0;cursor:pointer;font-size:15px">⚙</button></div><div class="books" id="tagcloud"></div></div><div class="sidefoot">MEU CADERNO · WEB<br><span id="mcAppVersion">Versão 2026-12-21-6</span><br><button id="theme" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☼ Tema claro</button><button id="mcSecuritySettings" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">🔒 Segurança e bloqueio</button><button id="cloudAccount" style="color:#cbd2ce;background:none;border:0;padding:8px 0;display:block">☁ Conta e sincronização</button><button id="commands" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⌘ Buscar ação ou nota</button><button id="backup" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇩ Fazer backup</button><button id="restore" style="color:#cbd2ce;background:none;border:0;padding:8px 0">⇧ Restaurar backup</button><input id="restoreFile" type="file" accept="application/json,.json" hidden></div></aside>
 <section class="middle"><header class="listhead"><h1 id="heading">Todas as notas</h1><div class="listmeta"><span id="count">0 notas</span><div class="sorts"><button id="sortDate">☷</button><button id="sortTitle">A↕</button></div></div></header><div id="noteOccurrencePanel" class="note-occurrence-panel"></div><div id="bulkToolbar" style="display:none;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--panel);gap:6px;align-items:center;flex-wrap:wrap">
  <strong id="bulkCount" style="font-size:12px;margin-right:auto">0 selecionadas</strong>
  <button id="bulkSelectAll">Selecionar visíveis</button><button id="bulkFavorite">Favoritar</button><button id="bulkArchive">Arquivar</button><button id="bulkMove">Mover</button><button id="bulkDelete">Excluir</button><button id="bulkClear" title="Limpar seleção">×</button>
@@ -1041,7 +1041,7 @@ body.dark #items .note-drag-handle:hover {background:#294535;color:#d9f2df}
  <div id="pomodoroTime">25:00</div>
  <div class="timer-actions"><button id="pomodoroStart">Iniciar</button><button id="pomodoroReset">Reiniciar</button><button id="pomodoroSwitch">Pausa 5 min</button></div>
  <p style="font-size:11px;color:var(--muted);text-align:center;margin:12px 0 0">Use este tempo para se concentrar na nota atual.</p>
-</div><script src="./firebase-config.js?v=20261214-login2"></script><script type="module" src="./firebase-adapter.js?v=20261221-5"></script><script src="./cloud-ui.js?v=20261217-1"></script>
+</div><script src="./firebase-config.js?v=20261214-login2"></script><script type="module" src="./firebase-adapter.js?v=20261221-6"></script><script src="./cloud-ui.js?v=20261217-1"></script>
 <div class="pdf-reader-overlay" id="pdfReader" role="dialog" aria-modal="true" aria-label="Leitor de PDF">
  <div class="pdf-reader-panel">
   <div class="pdf-reader-bar"><strong id="pdfReaderTitle">Leitor de PDF</strong><button type="button" id="pdfReaderClose">Fechar ✕</button></div>
@@ -2907,6 +2907,9 @@ async function syncPinWithCloud(){
       window.__mcLockPinJustSet=null;window.__mcPinFromForgot=false;
     }
   }catch(e){
+    if(e&&e.code==='pin/already-exists'&&window.__mcHandlePinAlreadyExists){
+      await window.__mcHandlePinAlreadyExists(window.__mcLockPinJustSet);return;
+    }
     /* Falha nunca silenciosa: avisa e tenta de novo ao conectar/desbloquear. */
     window.__mcPinSyncPending=true;
     setTimeout(function(){alert('O PIN novo ainda não chegou à nuvem ('+((e&&e.message)||e)+'). Ele vale neste aparelho; conecte o Google dentro do caderno para valer em todos.')},300);
@@ -3101,7 +3104,7 @@ window.__mcLockApi={lockNow:lockNow,getState:function(){return st},saveState:fun
             text.textContent='Digite o PIN da sua conta para entrar. Se não lembrar, toque em "Esqueci o PIN".';
             show('mcLockUnlockBox');
           }else{
-            text.textContent='Primeira vez neste aparelho: crie um PIN para entrar.';
+            text.textContent='Primeira vez neste aparelho: crie um PIN para entrar. Se já usa o Meu Caderno em outro aparelho, use aqui o MESMO PIN de lá — ao conectar o Google dentro do caderno, confirmo que é o mesmo.';
             show('mcLockCreateBox');
           }
         }
@@ -3349,50 +3352,99 @@ body.dark .mc-edit-badge-completed{background:#173d26;color:#8fe3ae;border-color
    Ao subir uma alteração nova: avançar MC_VERSION, o texto da lateral
    e o version.json, sempre os três juntos. */
 (function(){
-  var MC_VERSION='2026-12-21-5';
-  var dismissed=false, checking=false;
-  function bar(){
+  var MC_VERSION='2026-12-21-6';
+  var checking=false, snoozedUntil=0, snoozedVersion='';
+  var hadController=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
+  function bar(version){
     var b=document.getElementById('mcUpdateBar');
-    if(b)return b;
-    b=document.createElement('div');
-    b.id='mcUpdateBar';
-    b.setAttribute('role','status');
-    b.innerHTML='<span>Nova versão disponível</span>'+
-      '<button type="button" id="mcUpdateNow">Atualizar agora</button>'+
-      '<button type="button" id="mcUpdateLater" aria-label="Agora não">✕</button>';
-    document.body.appendChild(b);
-    document.getElementById('mcUpdateNow').addEventListener('click',function(){
-      try{
-        var u=new URL(location.href);
-        u.searchParams.set('atualizado',Date.now());
-        location.replace(u.toString());
-      }catch(e){ location.reload(); }
-    });
-    document.getElementById('mcUpdateLater').addEventListener('click',function(){
-      dismissed=true;
-      b.classList.remove('show');
-    });
+    if(!b){
+      b=document.createElement('div');
+      b.id='mcUpdateBar';
+      b.setAttribute('role','status');
+      b.innerHTML='<span id="mcUpdateText">Nova versão disponível</span>'+
+        '<button type="button" id="mcUpdateNow">Atualizar agora</button>'+
+        '<button type="button" id="mcUpdateLater" aria-label="Agora não">✕</button>';
+      document.body.appendChild(b);
+      document.getElementById('mcUpdateNow').addEventListener('click',function(){
+        var btn=document.getElementById('mcUpdateNow');
+        btn.disabled=true; btn.textContent='Atualizando…';
+        // Limpa só o cache do aplicativo (nunca notas: elas ficam no
+        // armazenamento do caderno, que não é tocado) e recarrega
+        // pedindo a página nova. Cópias do Drive/PDF ficam.
+        var done=function(){
+          try{
+            var u=new URL(location.href);
+            u.searchParams.set('atualizado',Date.now());
+            location.replace(u.toString());
+          }catch(e){ location.reload(); }
+        };
+        var jobs=[];
+        try{
+          if(window.caches)jobs.push(caches.keys().then(function(keys){
+            return Promise.all(keys.filter(function(k){
+              return k.indexOf('meu-caderno-')===0&&
+                k!=='meu-caderno-drive-v1'&&k!=='meu-caderno-pdfjs-v1';
+            }).map(function(k){return caches.delete(k)}));
+          }));
+        }catch(e){}
+        try{
+          if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)
+            jobs.push(navigator.serviceWorker.getRegistration().then(function(r){
+              return r?r.update():null;
+            }));
+        }catch(e){}
+        Promise.all(jobs).then(done,done);
+        setTimeout(done,2500); /* nunca fica preso no botão */
+      });
+      document.getElementById('mcUpdateLater').addEventListener('click',function(){
+        // Adia por 30 minutos (não some para sempre): se a versão
+        // continuar nova, a barrinha volta a avisar.
+        snoozedUntil=Date.now()+30*60*1000;
+        snoozedVersion=b.dataset.version||'';
+        b.classList.remove('show');
+      });
+    }
+    if(version){
+      b.dataset.version=version;
+      var t=document.getElementById('mcUpdateText');
+      if(t)t.textContent='Nova versão disponível ('+version+')';
+    }
     return b;
   }
   function check(){
-    if(checking||dismissed||!window.fetch)return;
+    if(checking||!window.fetch)return;
     checking=true;
     fetch('./version.json?t='+Date.now(),{cache:'no-store'})
       .then(function(r){ return r.ok?r.json():null; })
       .then(function(d){
-        if(d&&d.version&&d.version!==MC_VERSION)bar().classList.add('show');
+        if(d&&d.version&&d.version!==MC_VERSION){
+          if(Date.now()<snoozedUntil&&d.version===snoozedVersion)return;
+          bar(d.version).classList.add('show');
+        }
       })
       .catch(function(){/* sem internet ou arquivo ausente: fica quieto */})
       .then(function(){ checking=false; });
   }
   window.__mcCheckVersion=check;
   window.__mcVersion=MC_VERSION;
-  setTimeout(check,8000);
-  setInterval(check,5*60*1000);
+  // Confere já ao abrir (não só depois de 8s), a cada minuto, ao
+  // voltar para a janela/aba e quando a internet volta.
+  setTimeout(check,800);
+  setInterval(check,60*1000);
   document.addEventListener('visibilitychange',function(){
     if(document.visibilityState==='visible')check();
   });
+  window.addEventListener('focus',check);
+  window.addEventListener('pageshow',check);
   window.addEventListener('online',check);
+  // Service worker novo assumiu: avisa na hora (sem recarregar sozinho
+  // no meio da digitação). Na primeira instalação não avisa.
+  try{
+    if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('controllerchange',function(){
+      if(hadController)check();
+      hadController=true;
+    });
+  }catch(e){}
 })();
 </script>
 <style id="mc-titulo-sem-vazar-style">
@@ -4088,7 +4140,13 @@ window.addEventListener('beforeinstallprompt',function(e){
 function registerServiceWorker(){
   if(!('serviceWorker' in navigator))return;
   if(location.protocol!=='https:'&&location.hostname!=='localhost')return;
-  navigator.serviceWorker.register('./sw.js').catch(function(){/* offline é bônus, não pode quebrar o caderno */});
+  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(function(reg){
+    var upd=function(){try{reg.update()}catch(e){}};
+    setInterval(upd,5*60*1000);
+    document.addEventListener('visibilitychange',function(){
+      if(document.visibilityState==='visible')upd();
+    });
+  }).catch(function(){/* offline é bônus, não pode quebrar o caderno */});
 }
 
 /* ---------- Botões novos na lateral e na barra ---------- */
@@ -5840,6 +5898,9 @@ async function retryPinSync(){
     window.__mcLockPinJustSet=null;window.__mcPinFromForgot=false;window.__mcPinSyncPending=false;
     toast('PIN sincronizado com a nuvem. ✓ Vale em todos os aparelhos.');
   }catch(e){
+    if(e&&e.code==='pin/already-exists'&&window.__mcHandlePinAlreadyExists){
+      await window.__mcHandlePinAlreadyExists(window.__mcLockPinJustSet);return;
+    }
     toast('O PIN ainda não chegou à nuvem: '+((e&&e.message)||e),9000);
   }
 }
@@ -6567,18 +6628,114 @@ function clearPendingPin(){
 function loadPendingPin(){
   try{return JSON.parse(localStorage.getItem(PIN_PENDING_KEY)||'null');}catch(e){return null;}
 }
+/* Navegador/aparelho novo: já existe PIN na conta. Não é erro nem
+   motivo para trocar o PIN — o caminho é confirmar/adotar o PIN que
+   já existe (o mesmo em todos os aparelhos). Se o PIN criado aqui
+   for o mesmo, confirma sozinho; se for diferente, pede o PIN dos
+   outros aparelhos e adota ele aqui. Nada é apagado nem substituído
+   sem o PIN certo ou prova de identidade (Esqueci o PIN). */
+var adoptDialogShown=false;
+async function markPinVersionKnown(){
+  /* Marca a versão do PIN da nuvem como conhecida neste aparelho,
+     para o vigia de troca de PIN não trancar de novo logo depois
+     de confirmar/adotar o PIN existente. */
+  try{
+    var cloud=window.MeuCadernoCloud;
+    var record=cloud&&cloud.getUnlockPin?await cloud.getUnlockPin():null;
+    if(record&&record.pinVersion&&window.__mcLockApi){
+      var st=window.__mcLockApi.getState();
+      st.pinVersion=record.pinVersion;
+      delete st.pendingPinVersion;
+      window.__mcLockApi.saveState();
+    }
+  }catch(e){}
+}
+function showAdoptPinDialog(){
+  if(adoptDialogShown)return;
+  adoptDialogShown=true;
+  modal('PIN já existe na sua conta',
+    '<p class="backup-meta">Você já tem um PIN no Meu Caderno em outro aparelho. '+
+    'Para este navegador usar <b>o mesmo PIN</b>, digite abaixo o PIN que você usa lá. '+
+    'Não precisa trocar o PIN nem criar outro.</p>'+
+    '<label>PIN dos outros aparelhos</label>'+
+    '<input id="mcAdoptPin" type="password" inputmode="numeric" maxlength="12" autocomplete="current-password">'+
+    '<p class="backup-meta" id="mcAdoptMsg"></p>'+
+    '<button id="mcAdoptBtn" class="green">Confirmar este PIN aqui</button>'+
+    '<p class="backup-meta">Não lembra o PIN? Feche esta janela, bloqueie o caderno e toque em '+
+    '<b>Esqueci o PIN</b>: provando sua identidade com o Google, você cria um PIN novo para todos os aparelhos.</p>',
+    function(){});
+  var ok=document.getElementById('ok'),cancel=document.getElementById('cancel');
+  if(ok)ok.style.display='none';
+  if(cancel)cancel.textContent='Agora não';
+  var btn=document.getElementById('mcAdoptBtn');
+  if(btn)btn.addEventListener('click',async function(){
+    var pin=(document.getElementById('mcAdoptPin').value||'').trim();
+    var msg=document.getElementById('mcAdoptMsg');
+    if(!/^\d{4,12}$/.test(pin)){msg.textContent='Digite o PIN (só números, de 4 a 12).';return}
+    btn.disabled=true;btn.textContent='Conferindo…';
+    try{
+      var cloud=window.MeuCadernoCloud;
+      var valid=cloud&&cloud.verifyUnlockPin?await cloud.verifyUnlockPin(pin):null;
+      if(valid===true){
+        if(window.__mcLockApi&&window.__mcLockApi.setLocalPin)await window.__mcLockApi.setLocalPin(pin);
+        await markPinVersionKnown();
+        clearPendingPin();
+        document.getElementById('modal').style.display='none';
+        if(ok)ok.style.display='';if(cancel)cancel.textContent='Cancelar';
+        toast('PIN confirmado ✓ Este navegador agora usa o mesmo PIN dos outros aparelhos.',9000);
+      }else{
+        msg.textContent='Esse não é o PIN da sua conta. Confira e tente de novo — nada foi alterado.';
+      }
+    }catch(e){
+      msg.textContent='Não consegui conferir agora ('+((e&&e.message)||e)+'). Confira a internet e tente de novo.';
+    }finally{btn.disabled=false;btn.textContent='Confirmar este PIN aqui'}
+  });
+  setTimeout(function(){var i=document.getElementById('mcAdoptPin');if(i)i.focus()},80);
+}
+async function handlePinAlreadyExists(plainPin){
+  var cloud=window.MeuCadernoCloud;
+  window.__mcPinSyncPending=true;
+  if(plainPin&&cloud&&cloud.verifyUnlockPin){
+    try{
+      var valid=await cloud.verifyUnlockPin(plainPin);
+      if(valid===true){
+        await markPinVersionKnown();
+        clearPendingPin();
+        toast('PIN confirmado ✓ É o mesmo PIN dos outros aparelhos.',9000);
+        return;
+      }
+    }catch(e){/* cai para o diálogo abaixo */}
+  }
+  var pending=loadPendingPin();
+  if(pending&&!pending.conflict){
+    pending.conflict=true;
+    try{localStorage.setItem(PIN_PENDING_KEY,JSON.stringify(pending));}catch(e){}
+  }
+  showAdoptPinDialog();
+}
+window.__mcHandlePinAlreadyExists=handlePinAlreadyExists;
 async function retryPendingPin(){
   var pending=loadPendingPin();
   var cloud=window.MeuCadernoCloud;
   if(!pending||(!pending.record&&!pending.pin))return;
   if(!cloud||!cloud.state||!cloud.state.user)return;
   if(!checkAccountOwner())return;
+  if(pending.conflict&&!pending.replace){
+    /* Já sabemos que a conta tem PIN: não tenta gravar por cima de
+       novo nem repete o aviso — só o caminho de confirmar/adotar. */
+    await handlePinAlreadyExists(window.__mcLockPinJustSet||pending.pin||null);
+    return;
+  }
   try{
     if(pending.record&&cloud.setUnlockPinVerifier)await cloud.setUnlockPinVerifier(pending.record,{replace:!!pending.replace});
     else await cloud.setUnlockPin(pending.pin,{replace:!!pending.replace});
     clearPendingPin();
     toast('PIN sincronizado com a nuvem. ✓ Vale em todos os aparelhos.');
   }catch(e){
+    if(e&&e.code==='pin/already-exists'){
+      await handlePinAlreadyExists(window.__mcLockPinJustSet||pending.pin||null);
+      return;
+    }
     window.__mcPinSyncPending=true;
     toast('O PIN ainda não chegou à nuvem: '+((e&&e.message)||e)+' Ele continua guardado aqui e tento de novo ao conectar.',10000);
   }
@@ -9177,7 +9334,7 @@ function buildMoreContent(sheet){
   moreProxy(sheet,'⌘ Buscar ação ou nota',byId('commands'));
   moreProxy(sheet,'🌉 Ponte entre cadernos',byId('mcPonteBtn'));
   moreProxy(sheet,'⌨ Guia de atalhos',byId('mcShortcutsBtn'));
-  sheet.appendChild(make('div','mc-more-meta','Meu Caderno · Versão 2026-12-21-5'));
+  sheet.appendChild(make('div','mc-more-meta','Meu Caderno · Versão 2026-12-21-6'));
 }
 function openMore(){
   var panel=byId('mcMorePanel'),sheet=byId('mcMoreSheet');
@@ -9361,10 +9518,10 @@ function organizeSidebar(){
   var versionBox=make('div','mc-side-version');
   versionBox.textContent='Meu Caderno · Web · ';
   if(version){
-    version.textContent='Versão 2026-12-21-5';
+    version.textContent='Versão 2026-12-21-6';
     versionBox.appendChild(version);
   }else{
-    versionBox.appendChild(document.createTextNode('Versão 2026-12-21-5'));
+    versionBox.appendChild(document.createTextNode('Versão 2026-12-21-6'));
   }
   foot.appendChild(versionBox);
   if(restoreFile)foot.appendChild(restoreFile);
@@ -12431,7 +12588,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 else init();
 })();
 </script>
-<script src="./ponte.js?v=20261221-5"></script>
+<script src="./ponte.js?v=20261221-6"></script>
 <style id="mc-barra-rolavel-style">
 /* ===== Barra de formatação igual à do NotaViva (versão 2026-12-19-1) =====
    Fileira única rolável de lado, ícones compactos 28x28 sem fundo
