@@ -2,6 +2,9 @@
 const CONFIG = window.MEU_CADERNO_FIREBASE_CONFIG;
 const VERSION = "11.10.0";
 const state = { ready:false, user:null, app:null, auth:null, authMod:null, db:null, storage:null, error:null };
+// Credencial capturada na volta do Google aberto nesta mesma tela para a
+// ponte (só em memória, nunca guardada): a ponte consome depois do PIN.
+let ponteRedirectCredential = null;
 // Ouvintes de tempo real ativos, para parar todos ao sair da conta.
 const snapshotWatchers = new Set();
 function stopAllWatchers() {
@@ -98,6 +101,22 @@ async function initialize() {
     authMod.getRedirectResult(state.auth).then(result => {
       const pending = sessionStorage.getItem("meu-caderno-login-pendente");
       sessionStorage.removeItem("meu-caderno-login-pendente");
+      const pontePending = sessionStorage.getItem("meu-caderno-ponte-credencial-pendente");
+      sessionStorage.removeItem("meu-caderno-ponte-credencial-pendente");
+      if (pontePending) {
+        // Volta do Google aberto nesta mesma tela para a ponte (a janela
+        // não abriu neste navegador, ex.: Edge com pop-up barrado para
+        // este site): guarda a credencial só em memória e avisa a ponte,
+        // que aplica na casa comum depois do PIN. Sem conta na volta =
+        // erro guardado para o painel mostrar, nunca silêncio.
+        const credential = result?.user
+          ? (authMod.GoogleAuthProvider.credentialFromResult(result) || result.credential || null)
+          : null;
+        ponteRedirectCredential = (result?.user && credential && (credential.idToken || credential.accessToken))
+          ? { email: result.user.email || "", idToken: credential.idToken || null, accessToken: credential.accessToken || null }
+          : { errorCode: "auth/redirect-no-user" };
+        window.dispatchEvent(new CustomEvent("meu-caderno-ponte-credencial"));
+      }
       if (result?.user) announceAuth(result.user);
       else if (pending && !state.auth.currentUser) {
         const error = makeError("O Google não confirmou a conta ao voltar para o Meu Caderno. Toque em Conectar Google para sincronizar e tente de novo; se repetir, permita popups e cookies deste site no navegador.", "auth/redirect-no-user");
@@ -106,6 +125,11 @@ async function initialize() {
       }
     }).catch(error => {
       sessionStorage.removeItem("meu-caderno-login-pendente");
+      if (sessionStorage.getItem("meu-caderno-ponte-credencial-pendente")) {
+        sessionStorage.removeItem("meu-caderno-ponte-credencial-pendente");
+        ponteRedirectCredential = { errorCode: error?.code || "auth/redirect-no-user" };
+        window.dispatchEvent(new CustomEvent("meu-caderno-ponte-credencial"));
+      }
       const friendly = friendlyError(error, "Não consegui concluir a entrada com o Google. Toque em Conectar Google para sincronizar e tente de novo.");
       state.error = friendly;
       window.dispatchEvent(new CustomEvent("meu-caderno-auth-error", {detail:{message:friendly.message, code:friendly.code || null}}));
@@ -200,7 +224,20 @@ async function reauthenticateGoogle() {
 // Pré-carga para o painel da ponte: garante módulo/Auth prontos ANTES
 // do clique de conectar, para a janela nascer dentro do gesto do toque.
 function prepareGoogleForPonte() {
-  return !!(state.ready && state.authMod && state.auth);
+  if (!(state.ready && state.authMod && state.auth)) return false;
+  // Aquece o resolvedor de janela do Firebase (iframe do gapi) já ao
+  // abrir o painel: por dentro, signInWithPopup espera esse iframe
+  // antes de window.open; se ele só carregar no clique, a espera pode
+  // vencer o gesto do toque no Edge e a janela volta popup-blocked,
+  // mesmo com o clique chamando direto. getRedirectResult inicializa
+  // o mesmo resolvedor sem abrir janela nenhuma.
+  try { state.authMod.getRedirectResult(state.auth).catch(() => {}); } catch (_) {}
+  return true;
+}
+function takePonteRedirectCredential() {
+  const cred = ponteRedirectCredential;
+  ponteRedirectCredential = null;
+  return cred;
 }
 // Credencial Google fresca pelo fluxo que funciona neste domínio
 // (authDomain igual ao do site), para a ponte entre cadernos aplicar na
@@ -220,7 +257,7 @@ function prepareGoogleForPonte() {
 // chama (e-mail validado antes de aplicar na casa comum).
 function getGoogleCredentialForPonte(emailHint) {
   if (!state.ready || !state.authMod) throw makeError("O Google do Meu Caderno ainda está iniciando. Aguarde alguns segundos e toque em conectar de novo.", "auth/not-ready");
-  const { GoogleAuthProvider, signInWithPopup } = state.authMod;
+  const { GoogleAuthProvider, signInWithPopup, signInWithRedirect } = state.authMod;
   const provider = new GoogleAuthProvider();
   const params = { prompt: "select_account" };
   if (emailHint) params.login_hint = emailHint;
@@ -253,8 +290,21 @@ function getGoogleCredentialForPonte(emailHint) {
       wasSignedIn,
       previousEmail
     };
-  }).catch(error => {
+  }).catch(async error => {
     if (ponteCapture) finishPonteCapture(state.auth?.currentUser || null);
+    // Janela não abriu neste navegador (ex.: Edge barrando pop-up deste
+    // site, mesmo com o clique direto — nos outros cadernos, de outro
+    // endereço, abre): abre o Google NESTA MESMA TELA pelo domínio do
+    // próprio Meu Caderno, cuja volta é confiável (a volta que se
+    // perdia era a da casa comum, em outro domínio). Na volta, a
+    // credencial fica em memória e a ponte aplica depois do PIN.
+    const blocked = ["auth/popup-blocked", "auth/operation-not-supported-in-this-environment", "auth/web-storage-unsupported"];
+    if (blocked.includes(error?.code)) {
+      try { sessionStorage.setItem("meu-caderno-ponte-credencial-pendente", "1"); } catch (_) {}
+      await signInWithRedirect(state.auth, provider);
+      const going = makeError("Abrindo o Google nesta mesma tela.", "ponte/redirecting");
+      throw going;
+    }
     if (error?.friendly) throw error;
     throw friendlyError(error, "Não consegui confirmar a sua conta na janela do Google. Toque em conectar e tente de novo.");
   });
@@ -1341,5 +1391,5 @@ async function uploadAttachment(file, path) {
   }
 }
 
-window.MeuCadernoCloud = { initialize, signInGoogle, signInGoogleForUnlock, reauthenticateGoogle, getGoogleCredentialForPonte, prepareGoogleForPonte, signOut, saveDocument, readCollection, getUnlockPin, setUnlockPin, setUnlockPinVerifier, verifyUnlockPin, verifyUnlockPinDetailed, watchUnlockPin, registerDevice, listDevices, setDeviceBio, saveSnapshot, readSnapshot, listCloudVersions, restoreCloudVersion, watchSnapshot, uploadAttachment, getDriveAccessToken, clearDriveToken, driveTokenValid, get state(){return {...state};} };
+window.MeuCadernoCloud = { initialize, signInGoogle, signInGoogleForUnlock, reauthenticateGoogle, getGoogleCredentialForPonte, prepareGoogleForPonte, takePonteRedirectCredential, signOut, saveDocument, readCollection, getUnlockPin, setUnlockPin, setUnlockPinVerifier, verifyUnlockPin, verifyUnlockPinDetailed, watchUnlockPin, registerDevice, listDevices, setDeviceBio, saveSnapshot, readSnapshot, listCloudVersions, restoreCloudVersion, watchSnapshot, uploadAttachment, getDriveAccessToken, clearDriveToken, driveTokenValid, get state(){return {...state};} };
 initialize().then(result => window.dispatchEvent(new CustomEvent("meu-caderno-cloud-ready",{detail:result})));

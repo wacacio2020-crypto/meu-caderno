@@ -876,6 +876,60 @@ function handleRedirectReturn() {
       showRedirectOutcome();
     });
 }
+
+/* Volta do Google aberto nesta mesma tela pelo domínio do próprio Meu
+ * Caderno (a janela não abriu neste navegador, ex.: Edge): a credencial
+ * ficou só em memória no adaptador e só é aplicada na casa comum
+ * DEPOIS do PIN (Google só dentro). Erro na volta fica fixo no painel. */
+var applyingRedirectCred = false;
+async function applyPonteRedirectCredential() {
+  if (applyingRedirectCred || !unlocked()) return;
+  var cloud = window.MeuCadernoCloud;
+  if (!cloud || typeof cloud.takePonteRedirectCredential !== 'function') return;
+  var cred = cloud.takePonteRedirectCredential();
+  if (!cred) return;
+  applyingRedirectCred = true;
+  try {
+    if (cred.errorCode || (!cred.idToken && !cred.accessToken)) {
+      var e = new Error('volta do Google sem conta confirmada');
+      e.code = cred.errorCode || 'auth/redirect-no-user';
+      var msgErro = '⚠️ ' + errorText(e) + ' (código do erro: ' + e.code + ')';
+      setConnectError(msgErro, e.code);
+      openPanel();
+      toastP(msgErro, 12000);
+      return;
+    }
+    if (String(cred.email || '').toLowerCase() !== ALLOWED_EMAIL) {
+      var msgConta = '⚠️ A ponte só aceita a sua conta Google. Não conectei nada. Toque em "Conectar ponte com o meu Google" e escolha a sua conta.';
+      setConnectError(msgConta, 'ponte/conta-diferente');
+      openPanel();
+      toastP(msgConta, 12000);
+      return;
+    }
+    startAuthWatch();
+    var user = await backend().signInWithCredential(cred);
+    if (!user || String(user.email || '').toLowerCase() !== ALLOWED_EMAIL) {
+      try { await backend().signOut(); } catch (e2) {}
+      var msgCasa = '⚠️ A ponte só aceita a sua conta Google. Desconectei a conta diferente sem sincronizar nada.';
+      setConnectError(msgCasa, 'ponte/conta-diferente');
+      openPanel();
+      toastP(msgCasa, 12000);
+      return;
+    }
+    acceptConnectedUser(user);
+    openPanel();
+    toastP('🌉 Ponte conectada com a sua conta Google. O backup e o ensaio continuam válidos — é só ligar a ponte.', 9000);
+  } catch (e3) {
+    console.error('Ponte: aplicar credencial da volta falhou:', e3);
+    var msg = '⚠️ ' + errorText(e3) + (e3 && e3.code ? ' (código do erro: ' + e3.code + ')' : '');
+    setConnectError(msg, e3 && e3.code);
+    openPanel();
+    toastP(msg, 12000);
+  } finally {
+    applyingRedirectCred = false;
+    refreshPanel();
+  }
+}
 function captureMainCredential() {
   // Janela do Google do próprio Meu Caderno, aberta DIRETO no clique:
   // é o fluxo que funciona neste domínio. Nada de sair desta tela.
@@ -933,7 +987,7 @@ async function connect() {
     acceptConnectedUser(user);
     toastP('🌉 Ponte conectada com a sua conta Google. O backup e o ensaio continuam válidos — é só ligar a ponte.', 9000);
   } catch (e) {
-    if (e && e.code === 'ponte/redirecting') return;
+    if (e && e.code === 'ponte/redirecting') { toastP('🌉 A janela do Google não abriu aqui. Vou abrir o Google nesta mesma tela; na volta, desbloqueie com o PIN e o painel reabre conectado.', 9000); return; }
     console.error('Ponte: conectar falhou:', e);
     var msg = '⚠️ ' + errorText(e) + (e && e.code ? ' (código do erro: ' + e.code + ')' : '');
     setConnectError(msg, e && e.code);
@@ -1857,11 +1911,13 @@ function init() {
     wrappedPersist.__mcPonteWrapped = true;
     persist = wrappedPersist;
   }
+  window.addEventListener('meu-caderno-ponte-credencial', function () { applyPonteRedirectCredential(); });
   window.addEventListener('mc-unlocked', function () {
     maybeStart();
     // Voltou do Google nesta tela: agora que desbloqueou, o painel
     // reabre mostrando o resultado (conectado ou o erro explicado).
     setTimeout(showRedirectOutcome, 350);
+    setTimeout(applyPonteRedirectCredential, 400);
   });
   // Bloqueio por inatividade ou "Bloquear agora": para de ouvir a casa.
   setInterval(function () {
