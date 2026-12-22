@@ -5,7 +5,10 @@
   "description": "Aplicativo desktop Windows do Meu Caderno",
   "main": "desktop/main.cjs",
   "scripts": {
-    "start": "electron .",
+    "dev": "node server.js",
+    "build": "node -c server.js",
+    "start": "node server.js",
+    "desktop:start": "electron .",
     "dist:win": "electron-builder --win nsis"
   },
   "devDependencies": {
@@ -39,5 +42,8 @@
       "createStartMenuShortcut": true,
       "shortcutName": "Meu Caderno"
     }
+  },
+  "dependencies": {
+    "express": "^5.3.0"
   }
 }
