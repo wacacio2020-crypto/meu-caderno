@@ -5,6 +5,16 @@ const state = { ready:false, user:null, app:null, auth:null, authMod:null, db:nu
 // Credencial capturada na volta do Google aberto nesta mesma tela para a
 // ponte (só em memória, nunca guardada): a ponte consome depois do PIN.
 let ponteRedirectCredential = null;
+const GOOGLE_LOGIN_MARKER = "meu-caderno-login-em-andamento";
+const GOOGLE_LOGIN_MARKER_TTL = 10 * 60 * 1000;
+function markGoogleLoginInProgress() {
+  try { sessionStorage.setItem(GOOGLE_LOGIN_MARKER, String(Date.now())); } catch (_) {}
+  window.__mcGoogleLoginInProgress = true;
+}
+function clearGoogleLoginInProgress() {
+  try { sessionStorage.removeItem(GOOGLE_LOGIN_MARKER); } catch (_) {}
+  window.__mcGoogleLoginInProgress = false;
+}
 // Ouvintes de tempo real ativos, para parar todos ao sair da conta.
 const snapshotWatchers = new Set();
 function stopAllWatchers() {
@@ -123,12 +133,22 @@ async function initialize() {
         state.error = error;
         window.dispatchEvent(new CustomEvent("meu-caderno-auth-error", {detail:{message:error.message, code:error.code}}));
       }
+      if (!pontePending) {
+        try {
+          if (sessionStorage.getItem(GOOGLE_LOGIN_MARKER)) clearGoogleLoginInProgress();
+        } catch (_) {
+          window.__mcGoogleLoginInProgress = false;
+        }
+      }
     }).catch(error => {
       sessionStorage.removeItem("meu-caderno-login-pendente");
-      if (sessionStorage.getItem("meu-caderno-ponte-credencial-pendente")) {
+      const pontePending = sessionStorage.getItem("meu-caderno-ponte-credencial-pendente");
+      if (pontePending) {
         sessionStorage.removeItem("meu-caderno-ponte-credencial-pendente");
         ponteRedirectCredential = { errorCode: error?.code || "auth/redirect-no-user" };
         window.dispatchEvent(new CustomEvent("meu-caderno-ponte-credencial"));
+      } else {
+        clearGoogleLoginInProgress();
       }
       const friendly = friendlyError(error, "Não consegui concluir a entrada com o Google. Toque em Conectar Google para sincronizar e tente de novo.");
       state.error = friendly;
@@ -178,9 +198,10 @@ function googleProvider(prompt) {
 // navegadores atuais e o login nunca concluía. O redirecionamento fica
 // só como reserva, se a janela for bloqueada.
 async function popupOrRedirect(popupFn, redirectFn) {
-  // Tempo na janela do Google não é inatividade: pausa o bloqueio
-  // automático enquanto o login está em andamento.
-  window.__mcGoogleLoginInProgress = true;
+  // Tempo na janela do Google (ou redirecionamento nesta aba) não é
+  // inatividade: pausa o bloqueio automático até o Google responder.
+  let redirecting = false;
+  markGoogleLoginInProgress();
   try {
     const result = await popupFn();
     // Janela fechou "com sucesso" mas sem conta: nunca fingir que conectou.
@@ -193,13 +214,16 @@ async function popupOrRedirect(popupFn, redirectFn) {
   } catch (error) {
     const fallback = ["auth/popup-blocked", "auth/operation-not-supported-in-this-environment", "auth/web-storage-unsupported"];
     if (fallback.includes(error?.code)) {
-      // Marca que saímos para o Google: na volta, sem conta = erro visível.
+      // Marca que saímos para o Google: na volta, sem conta = erro visível,
+      // e a tela de bloqueio não interrompe o retorno do login.
+      redirecting = true;
       try { sessionStorage.setItem("meu-caderno-login-pendente", "1"); } catch (_) {}
+      markGoogleLoginInProgress();
       return redirectFn();
     }
     throw friendlyError(error, "Não consegui concluir a entrada com o Google. Toque em Conectar Google para sincronizar e tente de novo; se repetir, permita popups e cookies deste site no navegador.");
   } finally {
-    window.__mcGoogleLoginInProgress = false;
+    if (!redirecting) clearGoogleLoginInProgress();
   }
 }
 function signInGoogle() {
