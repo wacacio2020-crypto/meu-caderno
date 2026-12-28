@@ -178,6 +178,9 @@ function googleProvider(prompt) {
 // navegadores atuais e o login nunca concluía. O redirecionamento fica
 // só como reserva, se a janela for bloqueada.
 async function popupOrRedirect(popupFn, redirectFn) {
+  // Tempo na janela do Google não é inatividade: pausa o bloqueio
+  // automático enquanto o login está em andamento.
+  window.__mcGoogleLoginInProgress = true;
   try {
     const result = await popupFn();
     // Janela fechou "com sucesso" mas sem conta: nunca fingir que conectou.
@@ -195,6 +198,8 @@ async function popupOrRedirect(popupFn, redirectFn) {
       return redirectFn();
     }
     throw friendlyError(error, "Não consegui concluir a entrada com o Google. Toque em Conectar Google para sincronizar e tente de novo; se repetir, permita popups e cookies deste site no navegador.");
+  } finally {
+    window.__mcGoogleLoginInProgress = false;
   }
 }
 function signInGoogle() {

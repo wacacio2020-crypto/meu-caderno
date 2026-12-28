@@ -1,13 +1,13 @@
 /* Meu Caderno — funciona offline como aplicativo.
-   Atualização (2026-12-27-1): página, version.json e os arquivos do
+   Atualização (2026-12-27-2): página, version.json e os arquivos do
    aplicativo (js/css/json) são REDE PRIMEIRO, sem usar cache HTTP —
    versão nova publicada entra ao fechar/abrir, sem ficar presa na
    cópia velha guardada no aparelho. Sem internet, cai para a cópia
    guardada (offline continua). Ícones: cache primeiro. */
-const CACHE = 'meu-caderno-2026-12-27-1';
+const CACHE = 'meu-caderno-2026-12-27-2';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
-  './firebase-config.js?v=20261214-login2', './firebase-adapter.js?v=20261227-1',
-  './cloud-ui.js?v=20261217-1', './ponte.js?v=20261227-1'];
+  './firebase-config.js?v=20261214-login2', './firebase-adapter.js?v=20261227-2',
+  './cloud-ui.js?v=20261217-1', './ponte.js?v=20261227-2'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -55,6 +55,13 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   if (url.origin !== self.location.origin) return; // Firebase/Google: direto na rede
+  // Rotas reservadas do Firebase Hosting/Auth (/__/auth/handler e
+  // afins) NUNCA passam pelo service worker: se a página de login do
+  // Google falhar ao carregar, o navegador mostra o erro de verdade
+  // em vez de receber uma cópia do próprio caderno no lugar dela
+  // (era isso que fazia a tela do PIN aparecer dentro da janela do
+  // Google e o login nunca concluir).
+  if (url.pathname.startsWith('/__/')) return;
 
   // Rede primeiro para tudo que é o aplicativo (página e arquivos):
   // com internet, é sempre a versão publicada; sem internet, a cópia
@@ -79,7 +86,10 @@ self.addEventListener('fetch', (event) => {
           const hit = await caches.match(req) ||
             await caches.match(req, { ignoreSearch: true });
           if (hit) return hit;
-          if (req.mode === 'navigate') {
+          // Cópia do app só para a própria página do caderno: qualquer
+          // outra navegação offline mostra o erro do navegador, nunca
+          // o caderno disfarçado de outra página.
+          if (req.mode === 'navigate' && (url.pathname === '/' || url.pathname === '/index.html')) {
             const shell = await caches.match('./index.html', { ignoreSearch: true });
             if (shell) return shell;
           }

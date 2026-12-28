@@ -941,7 +941,7 @@ function captureMainCredential() {
   }
   return cloud.getGoogleCredentialForPonte(ALLOWED_EMAIL);
 }
-async function connect() {
+async function connectInner() {
   if (!unlocked()) { toastP('Desbloqueie o Meu Caderno com o PIN primeiro.'); return; }
   var be = backend();
   // Caminho principal, igual ao Aponta e ao Caderno Verde (ponte
@@ -1031,6 +1031,15 @@ async function connect() {
     toastP(msg, 12000);
   }
   refreshPanel();
+}
+/* Conectar com o bloqueio por inatividade pausado: o tempo na
+ * janela do Google não conta como inatividade (o padrão é bloquear
+ * com 1 minuto, e a tela do PIN aparecia no meio do login). A marca
+ * é limpa ao terminar, dê certo ou não; o bloqueio volta ao normal. */
+async function connect() {
+  window.__mcGoogleLoginInProgress = true;
+  try { await connectInner(); }
+  finally { window.__mcGoogleLoginInProgress = false; }
 }
 async function disconnect() {
   stopListeners();
