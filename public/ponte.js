@@ -944,21 +944,33 @@ function captureMainCredential() {
 async function connectInner() {
   if (!unlocked()) { toastP('Desbloqueie o Meu Caderno com o PIN primeiro.'); return; }
   var be = backend();
-  // Caminho principal, igual ao Aponta e ao Caderno Verde (ponte
-  // funcionando nos dois): janela do Google DIRETO na casa comum,
-  // chamada de forma síncrona neste clique para não perder o gesto.
-  // O domínio do Meu Caderno (meu-caderno-app-fb5f2.web.app) já está
-  // na lista de domínios autorizados do projeto ponte-cadernos
-  // (conferido em 2026-12-27). O caminho antigo — capturar a
-  // credencial no Google principal e aplicar na casa comum — fica
-  // como reserva, porque a credencial emitida para outro projeto
-  // pode ser recusada pela casa (auth/invalid-credential).
-  var directPromise;
-  try { directPromise = be.signIn(); }
-  catch (e0) { directPromise = Promise.reject(e0); }
   startAuthWatch();
+  // Caminho principal: janela do Google do PRÓPRIO Meu Caderno
+  // (authDomain igual ao domínio do site), chamada de forma síncrona
+  // neste clique, e a credencial fresca aplicada na casa comum.
+  // O caminho direto na casa comum (ponte-cadernos.firebaseapp.com a
+  // partir de meu-caderno-app-fb5f2.web.app) se perde entre domínios
+  // nos navegadores atuais: a janela abre, ele escolhe o e-mail, o
+  // retorno não chega (popup fechado/sem conta), cai para redirect e
+  // a volta vem sem usuário (auth/redirect-no-user) — foi o que
+  // aconteceu em 2026-12-21 e de novo em 2026-12-27, na versão
+  // 2026-12-27-2, que tinha colocado o direto como principal.
+  // O direto fica só como reserva, se a casa recusar a credencial.
+  var credPromise;
+  try { credPromise = captureMainCredential(); }
+  catch (e0) { credPromise = Promise.reject(e0); }
   try {
-    var user = await directPromise;
+    var cred = await credPromise;
+    if (!cred || String(cred.email || '').toLowerCase() !== ALLOWED_EMAIL) {
+      var msgConta = '⚠️ A ponte só aceita a sua conta Google. Não conectei nada. Toque em "Conectar ponte com o meu Google" e escolha a sua conta.';
+      setConnectError(msgConta, 'ponte/conta-diferente');
+      toastP(msgConta, 12000);
+      refreshPanel();
+      return;
+    }
+    var user = be.signInWithCredential
+      ? await be.signInWithCredential(cred)
+      : await be.signIn();
     if (!user) {
       var semConta = new Error('a casa comum não confirmou a conta');
       semConta.code = 'auth/no-user-after-popup';
@@ -977,36 +989,24 @@ async function connectInner() {
     toastP('🌉 Ponte conectada com a sua conta Google. O backup e o ensaio continuam válidos — é só ligar a ponte.', 9000);
     refreshPanel();
     return;
-  } catch (directError) {
-    var dcode = directError && directError.code ? String(directError.code) : '';
-    if (dcode === 'ponte/redirecting') { toastP('🌉 A janela do Google não abriu aqui. Vou abrir o Google nesta mesma tela; na volta, desbloqueie com o PIN e o painel reabre conectado.', 9000); return; }
-    // Janela fechada pela pessoa: não abrir outra janela por cima.
-    if (dcode.indexOf('popup-closed') >= 0 || dcode.indexOf('cancelled-popup') >= 0) {
-      var msgFechou = '⚠️ ' + errorText(directError) + ' (código do erro: ' + dcode + ')';
-      setConnectError(msgFechou, dcode);
+  } catch (mainError) {
+    var mcode = mainError && mainError.code ? String(mainError.code) : '';
+    if (mcode === 'ponte/redirecting') { toastP('🌉 A janela do Google não abriu aqui. Vou abrir o Google nesta mesma tela; na volta, desbloqueie com o PIN e o painel reabre conectado.', 9000); return; }
+    // Janela fechada pela pessoa ou conta diferente: não abrir outra
+    // janela por cima nem trocar de caminho em silêncio.
+    if (mcode.indexOf('popup-closed') >= 0 || mcode.indexOf('cancelled-popup') >= 0 ||
+        mcode === 'auth/user-mismatch' || mcode === 'ponte/conta-diferente') {
+      var msgFechou = '⚠️ ' + errorText(mainError) + (mcode ? ' (código do erro: ' + mcode + ')' : '');
+      setConnectError(msgFechou, mcode);
       toastP(msgFechou, 12000);
       refreshPanel();
       return;
     }
-    console.warn('Ponte: conectar direto na casa comum falhou, tentando pela credencial do Google principal:', directError);
+    console.warn('Ponte: credencial do Google principal não serviu, tentando direto na casa comum:', mainError);
   }
-  // Reserva: credencial fresca do Google do próprio Meu Caderno
-  // aplicada na casa comum (caminho anterior, mantido).
+  // Reserva: janela do Google direto na casa comum.
   try {
-    var cred = await captureMainCredential();
-    if (!cred || String(cred.email || '').toLowerCase() !== ALLOWED_EMAIL) {
-      if (cred && window.MeuCadernoCloud && window.MeuCadernoCloud.signOut) {
-        try { await window.MeuCadernoCloud.signOut(); } catch (e2) { /* já desconectado */ }
-      }
-      var msgConta = '⚠️ A ponte só aceita a sua conta Google. Não conectei nada. Toque em "Conectar ponte com o meu Google" e escolha a sua conta.';
-      setConnectError(msgConta, 'ponte/conta-diferente');
-      toastP(msgConta, 12000);
-      refreshPanel();
-      return;
-    }
-    var user2 = be.signInWithCredential
-      ? await be.signInWithCredential(cred)
-      : await be.signIn();
+    var user2 = await be.signIn();
     if (!user2) {
       var semConta2 = new Error('a casa comum não confirmou a conta');
       semConta2.code = 'auth/no-user-after-popup';
@@ -1039,7 +1039,14 @@ async function connectInner() {
 async function connect() {
   window.__mcGoogleLoginInProgress = true;
   try { await connectInner(); }
-  finally { window.__mcGoogleLoginInProgress = false; }
+  finally {
+    window.__mcGoogleLoginInProgress = false;
+    // O tempo na janela do Google não é inatividade: o relógio do
+    // bloqueio recomeça ao voltar, senão a tela do PIN aparece logo
+    // depois de conectar. Fora do login, a proteção segue normal.
+    try { if (typeof mcResetIdleTimer === 'function') mcResetIdleTimer(); } catch (e) {}
+    document.body.classList.remove('mc-away-blur');
+  }
 }
 async function disconnect() {
   stopListeners();
