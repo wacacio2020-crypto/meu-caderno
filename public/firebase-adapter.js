@@ -98,12 +98,30 @@ async function initialize() {
     // signInWithPopup é chamado diretamente durante o gesto de clique,
     // sem um await de import() que faça o navegador bloquear a janela.
     state.authMod = authMod;
-    state.auth = authMod.getAuth(state.app);
+    // Igual ao fluxo da ponte que funciona: resolvedor da janela do
+    // Google criado JÁ na inicialização (não preguiçoso no clique) e
+    // sessão guardada neste navegador. Com getAuth() puro, o resolvedor
+    // (iframe do authDomain) só acordava no clique de conectar; a espera
+    // vencia o gesto do toque e a janela voltava auth/popup-blocked,
+    // mesmo com o clique chamando signInWithPopup direto e o endereço
+    // de login acessível. Era a diferença para o botão da ponte, que
+    // pré-carrega e aquece ao abrir o painel.
+    try {
+      state.auth = authMod.initializeAuth(state.app, {
+        persistence: authMod.browserLocalPersistence,
+        popupRedirectResolver: authMod.browserPopupRedirectResolver
+      });
+    } catch (_) {
+      state.auth = authMod.getAuth(state.app);
+      try { await authMod.setPersistence(state.auth, authMod.browserLocalPersistence); } catch (_) {}
+    }
     state.db = storeMod.getFirestore(state.app);
     state.storage = storageMod.getStorage(state.app);
-    // Sessão guardada neste navegador, para continuar conectado ao reabrir.
-    try { await authMod.setPersistence(state.auth, authMod.browserLocalPersistence); } catch (_) {}
     state.ready = true;
+    // Aquece o resolvedor da janela já ao ficar pronto, sem esperar o
+    // clique: getRedirectResult inicializa o mesmo iframe sem abrir
+    // janela nenhuma (mesmo aquecimento que a ponte faz ao abrir o painel).
+    try { authMod.getRedirectResult(state.auth).catch(() => {}); } catch (_) {}
     authMod.onAuthStateChanged(state.auth, user => announceAuth(user));
     // Conclui eventual login iniciado por redirecionamento. Se voltamos de um
     // redirecionamento e nenhuma conta veio, isso é erro visível, nunca silêncio:
@@ -281,7 +299,7 @@ async function reauthenticateGoogle() {
 }
 // Pré-carga para o painel da ponte: garante módulo/Auth prontos ANTES
 // do clique de conectar, para a janela nascer dentro do gesto do toque.
-function prepareGoogleForPonte() {
+function prepareGoogleSignIn() {
   if (!(state.ready && state.authMod && state.auth)) return false;
   // Aquece o resolvedor de janela do Firebase (iframe do gapi) já ao
   // abrir o painel: por dentro, signInWithPopup espera esse iframe
@@ -1449,5 +1467,5 @@ async function uploadAttachment(file, path) {
   }
 }
 
-window.MeuCadernoCloud = { initialize, signInGoogle, signInGoogleForUnlock, reauthenticateGoogle, getGoogleCredentialForPonte, prepareGoogleForPonte, takePonteRedirectCredential, signOut, saveDocument, readCollection, getUnlockPin, setUnlockPin, setUnlockPinVerifier, verifyUnlockPin, verifyUnlockPinDetailed, watchUnlockPin, registerDevice, listDevices, setDeviceBio, saveSnapshot, readSnapshot, listCloudVersions, restoreCloudVersion, watchSnapshot, uploadAttachment, getDriveAccessToken, clearDriveToken, driveTokenValid, get state(){return {...state};} };
+window.MeuCadernoCloud = { initialize, signInGoogle, signInGoogleForUnlock, reauthenticateGoogle, getGoogleCredentialForPonte, prepareGoogleSignIn, prepareGoogleForPonte: prepareGoogleSignIn, takePonteRedirectCredential, signOut, saveDocument, readCollection, getUnlockPin, setUnlockPin, setUnlockPinVerifier, verifyUnlockPin, verifyUnlockPinDetailed, watchUnlockPin, registerDevice, listDevices, setDeviceBio, saveSnapshot, readSnapshot, listCloudVersions, restoreCloudVersion, watchSnapshot, uploadAttachment, getDriveAccessToken, clearDriveToken, driveTokenValid, get state(){return {...state};} };
 initialize().then(result => window.dispatchEvent(new CustomEvent("meu-caderno-cloud-ready",{detail:result})));

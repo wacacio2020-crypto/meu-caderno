@@ -4,7 +4,10 @@
  const connectionState = document.getElementById("cloudConnectionState");
  const open = () => {
    panel.style.display="grid";
-   try { window.MeuCadernoCloud?.prepareGoogleForPonte?.(); } catch (_) {}
+   // Aquece o resolvedor da janela do Google principal ao abrir o
+   // painel, igual a ponte faz ao abrir o dela: sem isso a espera do
+   // iframe vence o gesto do clique e volta auth/popup-blocked.
+   try { window.MeuCadernoCloud?.prepareGoogleSignIn?.(); } catch (_) {}
  };
  const close = () => { panel.style.display="none"; };
  document.getElementById("cloudAccount")?.addEventListener("click", open);
@@ -212,6 +215,10 @@
      '<ul style="list-style:none;margin:0;padding:0;display:grid;gap:10px;">' + itens + "</ul>");
  });
  const googleButton = document.getElementById("googleSignIn");
+ // Aquecimento extra ao aproximar do botão (antes do clique valer).
+ ["pointerdown","mouseover","focus"].forEach(ev => googleButton?.addEventListener(ev, () => {
+   try { window.MeuCadernoCloud?.prepareGoogleSignIn?.(); } catch (_) {}
+ }));
  const googleSignOut = document.getElementById("googleSignOut");
  const cloudAvatar = document.getElementById("cloudAvatar");
  const cloudUserName = document.getElementById("cloudUserName");

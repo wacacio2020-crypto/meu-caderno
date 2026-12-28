@@ -1,13 +1,13 @@
 /* Meu Caderno — funciona offline como aplicativo.
-   Atualização (2026-12-28-5): página, version.json e os arquivos do
+   Atualização (2026-12-28-6): página, version.json e os arquivos do
    aplicativo (js/css/json) são REDE PRIMEIRO, sem usar cache HTTP —
    versão nova publicada entra ao fechar/abrir, sem ficar presa na
    cópia velha guardada no aparelho. Sem internet, cai para a cópia
    guardada (offline continua). Ícones: cache primeiro. */
-const CACHE = 'meu-caderno-2026-12-28-5';
+const CACHE = 'meu-caderno-2026-12-28-6';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
-  './firebase-config.js?v=20261228-1', './firebase-adapter.js?v=20261228-5',
-  './cloud-ui.js?v=20261228-5', './ponte.js?v=20261227-4'];
+  './firebase-config.js?v=20261228-1', './firebase-adapter.js?v=20261228-6',
+  './cloud-ui.js?v=20261228-6', './ponte.js?v=20261227-4'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
