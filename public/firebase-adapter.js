@@ -218,14 +218,23 @@ async function popupOrRedirect(popupFn, redirectFn) {
       announceAuth(state.auth.currentUser);
       return { user: state.auth.currentUser };
     }
+    const sameOriginAuth = CONFIG?.authDomain && window.location.hostname === CONFIG.authDomain;
     const fallback = ["auth/popup-blocked", "auth/operation-not-supported-in-this-environment", "auth/web-storage-unsupported"];
     if (fallback.includes(error?.code)) {
-      // Marca que saímos para o Google: na volta, sem conta = erro visível,
-      // e a tela de bloqueio não interrompe o retorno do login.
-      redirecting = true;
-      try { sessionStorage.setItem("meu-caderno-login-pendente", "1"); } catch (_) {}
-      markGoogleLoginInProgress();
-      return redirectFn();
+      if (sameOriginAuth) {
+        // Mesmo domínio do authDomain: o redirecionamento funciona e serve de reserva.
+        redirecting = true;
+        try { sessionStorage.setItem("meu-caderno-login-pendente", "1"); } catch (_) {}
+        markGoogleLoginInProgress();
+        return redirectFn();
+      }
+      // Em domínios diferentes (ex.: github.io -> firebaseapp.com), o redirecionamento
+      // perde a sessão por bloqueio de cookies de terceiros (auth/redirect-no-user).
+      // Mostra o erro real para o usuário permitir pop-ups em vez de redirecionar à toa.
+      throw makeError(
+        `O navegador bloqueou a janelinha do Google (${error.code}). Permita pop-ups para ${window.location.hostname} no ícone da barra de endereço e toque em "Conectar Google para sincronizar" novamente.`,
+        error.code
+      );
     }
     throw friendlyError(error, "Não consegui concluir a entrada com o Google. Toque em Conectar Google para sincronizar e tente de novo; se repetir, permita popups e cookies deste site no navegador.");
   } finally {

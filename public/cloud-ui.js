@@ -150,9 +150,9 @@
      "auth/unauthorized-domain":`Este endereço (${window.location.hostname}) ainda não está autorizado no Firebase. Em Authentication → Configurações → Domínios autorizados, adicione ${window.location.hostname}.`,
      "auth/operation-not-allowed":"O login com Google ainda não está ativado no Firebase. Em Authentication → Método de login, ative o Google.",
      "auth/network-request-failed":"Sem conexão com a internet. Verifique a rede e tente de novo.",
-     "auth/popup-blocked":"O navegador bloqueou a janelinha do Google. Permita popups deste site e toque de novo.",
+     "auth/popup-blocked":`O navegador bloqueou a janelinha do Google. Permita pop-ups para ${window.location.hostname} no ícone da barra de endereço e toque em Conectar Google novamente.`,
      "auth/no-user-after-popup":"O Google não confirmou a conta. Permita popups e cookies deste site e toque de novo.",
-     "auth/redirect-no-user":"O Google não confirmou a conta ao voltar para o Meu Caderno. Permita popups e cookies deste site e toque de novo.",
+     "auth/redirect-no-user":`O navegador não deixou confirmar a conta no redirecionamento. Permita pop-ups para ${window.location.hostname} no ícone da barra de endereço e toque em Conectar Google novamente.`,
      "permission-denied":"O Firestore recusou o acesso. Confira se as regras do Firestore foram publicadas no console do Firebase.",
      "unavailable":"A nuvem está indisponível agora. Tente de novo em alguns minutos."
    };
