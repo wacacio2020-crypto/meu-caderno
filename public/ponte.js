@@ -943,32 +943,22 @@ function captureMainCredential() {
 }
 async function connect() {
   if (!unlocked()) { toastP('Desbloqueie o Meu Caderno com o PIN primeiro.'); return; }
+  var be = backend();
+  // Caminho principal, igual ao Aponta e ao Caderno Verde (ponte
+  // funcionando nos dois): janela do Google DIRETO na casa comum,
+  // chamada de forma síncrona neste clique para não perder o gesto.
+  // O domínio do Meu Caderno (meu-caderno-app-fb5f2.web.app) já está
+  // na lista de domínios autorizados do projeto ponte-cadernos
+  // (conferido em 2026-12-27). O caminho antigo — capturar a
+  // credencial no Google principal e aplicar na casa comum — fica
+  // como reserva, porque a credencial emitida para outro projeto
+  // pode ser recusada pela casa (auth/invalid-credential).
+  var directPromise;
+  try { directPromise = be.signIn(); }
+  catch (e0) { directPromise = Promise.reject(e0); }
+  startAuthWatch();
   try {
-    // A janela do Google é a PRIMEIRA coisa deste clique: nenhum
-    // trabalho (ouvinte da casa, carga de módulos) antes dela, para
-    // o gesto do toque não se perder. O ouvinte entra logo depois,
-    // com a janela já aberta.
-    var credPromise = captureMainCredential();
-    startAuthWatch();
-    var cred = await credPromise;
-    if (!cred || String(cred.email || '').toLowerCase() !== ALLOWED_EMAIL) {
-      // Conta diferente: não aplica nada na casa comum. A janela entra
-      // pelo signInWithPopup (igual ao Google principal), então ela
-      // pode ter trocado a conta do caderno: desfaz sempre, para não
-      // deixar o Meu Caderno conectado na conta errada.
-      if (cred && window.MeuCadernoCloud && window.MeuCadernoCloud.signOut) {
-        try { await window.MeuCadernoCloud.signOut(); } catch (e2) { /* já desconectado */ }
-      }
-      var msgConta = '⚠️ A ponte só aceita a sua conta Google. Não conectei nada. Toque em "Conectar ponte com o meu Google" e escolha a sua conta.';
-      setConnectError(msgConta, 'ponte/conta-diferente');
-      toastP(msgConta, 12000);
-      refreshPanel();
-      return;
-    }
-    var be = backend();
-    var user = be.signInWithCredential
-      ? await be.signInWithCredential(cred)
-      : await be.signIn();
+    var user = await directPromise;
     if (!user) {
       var semConta = new Error('a casa comum não confirmou a conta');
       semConta.code = 'auth/no-user-after-popup';
@@ -983,8 +973,55 @@ async function connect() {
       refreshPanel();
       return;
     }
-    // Conectado de verdade, sem sair da tela e sem PIN de novo.
     acceptConnectedUser(user);
+    toastP('🌉 Ponte conectada com a sua conta Google. O backup e o ensaio continuam válidos — é só ligar a ponte.', 9000);
+    refreshPanel();
+    return;
+  } catch (directError) {
+    var dcode = directError && directError.code ? String(directError.code) : '';
+    if (dcode === 'ponte/redirecting') { toastP('🌉 A janela do Google não abriu aqui. Vou abrir o Google nesta mesma tela; na volta, desbloqueie com o PIN e o painel reabre conectado.', 9000); return; }
+    // Janela fechada pela pessoa: não abrir outra janela por cima.
+    if (dcode.indexOf('popup-closed') >= 0 || dcode.indexOf('cancelled-popup') >= 0) {
+      var msgFechou = '⚠️ ' + errorText(directError) + ' (código do erro: ' + dcode + ')';
+      setConnectError(msgFechou, dcode);
+      toastP(msgFechou, 12000);
+      refreshPanel();
+      return;
+    }
+    console.warn('Ponte: conectar direto na casa comum falhou, tentando pela credencial do Google principal:', directError);
+  }
+  // Reserva: credencial fresca do Google do próprio Meu Caderno
+  // aplicada na casa comum (caminho anterior, mantido).
+  try {
+    var cred = await captureMainCredential();
+    if (!cred || String(cred.email || '').toLowerCase() !== ALLOWED_EMAIL) {
+      if (cred && window.MeuCadernoCloud && window.MeuCadernoCloud.signOut) {
+        try { await window.MeuCadernoCloud.signOut(); } catch (e2) { /* já desconectado */ }
+      }
+      var msgConta = '⚠️ A ponte só aceita a sua conta Google. Não conectei nada. Toque em "Conectar ponte com o meu Google" e escolha a sua conta.';
+      setConnectError(msgConta, 'ponte/conta-diferente');
+      toastP(msgConta, 12000);
+      refreshPanel();
+      return;
+    }
+    var user2 = be.signInWithCredential
+      ? await be.signInWithCredential(cred)
+      : await be.signIn();
+    if (!user2) {
+      var semConta2 = new Error('a casa comum não confirmou a conta');
+      semConta2.code = 'auth/no-user-after-popup';
+      throw semConta2;
+    }
+    if (String(user2.email || '').toLowerCase() !== ALLOWED_EMAIL) {
+      try { await be.signOut(); } catch (e4) { /* já desconectado */ }
+      state.user = null;
+      var msgCasa2 = '⚠️ A ponte só aceita a sua conta Google. Desconectei a conta diferente sem sincronizar nada.';
+      setConnectError(msgCasa2, 'ponte/conta-diferente');
+      toastP(msgCasa2, 12000);
+      refreshPanel();
+      return;
+    }
+    acceptConnectedUser(user2);
     toastP('🌉 Ponte conectada com a sua conta Google. O backup e o ensaio continuam válidos — é só ligar a ponte.', 9000);
   } catch (e) {
     if (e && e.code === 'ponte/redirecting') { toastP('🌉 A janela do Google não abriu aqui. Vou abrir o Google nesta mesma tela; na volta, desbloqueie com o PIN e o painel reabre conectado.', 9000); return; }

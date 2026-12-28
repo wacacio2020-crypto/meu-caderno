@@ -83,7 +83,7 @@ async function initialize() {
       import(`${base}/firebase-firestore.js`),
       import(`${base}/firebase-storage.js`)
     ]);
-    state.app = appMod.initializeApp(CONFIG);
+    state.app = appMod.getApps().find(app => app.name === '[DEFAULT]') || appMod.initializeApp(CONFIG);
     // Mantém o módulo Auth carregado antes do clique do usuário. Assim,
     // signInWithPopup é chamado diretamente durante o gesto de clique,
     // sem um await de import() que faça o navegador bloquear a janela.
