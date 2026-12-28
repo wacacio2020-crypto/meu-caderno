@@ -156,7 +156,9 @@
      "permission-denied":"O Firestore recusou o acesso. Confira se as regras do Firestore foram publicadas no console do Firebase.",
      "unavailable":"A nuvem está indisponível agora. Tente de novo em alguns minutos."
    };
-   const mensagem = map[code] || error?.message || String(error);
+   const mensagem = (error?.friendly && code === "auth/popup-blocked")
+     ? error.message
+     : (map[code] || error?.message || String(error));
    // Código original visível no aviso, para a falha ser identificável.
    return code && !String(mensagem).includes(code)
      ? mensagem + " (código do erro: " + code + ")"
@@ -256,7 +258,7 @@
        }
      });
  });
- googleButton?.addEventListener("click", async () => {
+ googleButton?.addEventListener("click", () => {
    const cloud = window.MeuCadernoCloud;
    if (!cloud?.state?.ready) {
      const message = "A conexão com o Google ainda está iniciando. Aguarde alguns segundos e toque de novo.";
@@ -264,35 +266,41 @@
      mostrarAviso("Conta e sincronização", message);
      return;
    }
+   // Dispara o login IMEDIATAMENTE no clique (sem async/DOM pesado antes),
+   // igual ao botão da Ponte que abre a janelinha normalmente no Edge.
+   let loginPromise;
+   try {
+     loginPromise = cloud.signInGoogle();
+   } catch (syncError) {
+     loginPromise = Promise.reject(syncError);
+   }
    googleButton.disabled = true;
    googleButton.textContent = "Conectando…";
    if(connectionState){ connectionState.textContent = "● Conectando com o Google… escolha sua conta na janelinha."; connectionState.style.color = "var(--muted)"; }
    if(status) status.textContent = "● Conectando…";
-   // Se a janelinha não responder, avisa em vez de ficar mudo para sempre.
    const watchdog = setTimeout(() => {
      if (!window.MeuCadernoCloud?.state?.user && status) {
-       status.textContent = "● Ainda aguardando o Google confirmar. Se a janelinha fechou e nada mudou, permita popups e cookies deste site e toque de novo.";
+       status.textContent = "● Ainda aguardando o Google confirmar. Se a janelinha fechou e nada mudou, tente novamente.";
      }
    }, 60000);
-   try {
-     const result = await cloud.signInGoogle();
+   Promise.resolve(loginPromise).then(result => {
      const user = result?.user || cloud.state.user || null;
      if (!user) throw new Error("O Google não confirmou a conta. Tente de novo.");
      renderGoogleAccount({ uid:user.uid, displayName:user.displayName, email:user.email, photoURL:user.photoURL });
      if(status) status.textContent = "● Conta Google conectada. Sincronizando suas notas…";
-   } catch (error) {
+   }).catch(error => {
      const message = friendlyError(error);
      renderGoogleAccount(cloud.state.user || null);
      if(connectionState){ connectionState.textContent = "● Não conectou: " + message; connectionState.style.color = "#b45309"; }
      if(status) status.textContent = "● Não foi possível conectar: " + message;
      mostrarAviso("Conta e sincronização", "Não foi possível entrar com Google: " + message);
-   } finally {
+   }).finally(() => {
      clearTimeout(watchdog);
      if (!window.MeuCadernoCloud?.state?.user) {
        googleButton.disabled = false;
        googleButton.textContent = "Conectar Google para sincronizar";
      }
-   }
+   });
  });
  function showLocal(){ 
    renderGoogleAccount(null,true);

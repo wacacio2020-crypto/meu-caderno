@@ -197,21 +197,26 @@ function googleProvider(prompt) {
 // domínios diferentes (web.app -> firebaseapp.com) é bloqueado pelos
 // navegadores atuais e o login nunca concluía. O redirecionamento fica
 // só como reserva, se a janela for bloqueada.
-async function popupOrRedirect(popupFn, redirectFn) {
-  // Tempo na janela do Google (ou redirecionamento nesta aba) não é
-  // inatividade: pausa o bloqueio automático até o Google responder.
-  let redirecting = false;
-  markGoogleLoginInProgress();
+function popupOrRedirect(popupFn, redirectFn) {
+  // Chama signInWithPopup de forma SÍNCRONA no clique (mesmo padrão que já
+  // funciona na ponte e nos outros cadernos), antes de qualquer await ou
+  // gravação em storage, para não perder o gesto do clique no Edge.
+  let promise;
   try {
-    const result = await popupFn();
-    // Janela fechou "com sucesso" mas sem conta: nunca fingir que conectou.
+    promise = popupFn();
+  } catch (syncError) {
+    promise = Promise.reject(syncError);
+  }
+  markGoogleLoginInProgress();
+  let redirecting = false;
+  return Promise.resolve(promise).then(result => {
     const user = result?.user || state.auth?.currentUser || null;
     if (!user) {
       throw makeError("O Google não confirmou a conta. Toque em Conectar Google para sincronizar e tente de novo; se repetir, permita popups e cookies deste site no navegador.", "auth/no-user-after-popup");
     }
     announceAuth(user);
     return result;
-  } catch (error) {
+  }).catch(async error => {
     // A conta pode ter entrado por trás mesmo com o retorno da janela perdido
     // (comum em Edge/Chrome entre domínios): aceita sem abrir outra janela.
     if (state.auth?.currentUser) {
@@ -222,24 +227,33 @@ async function popupOrRedirect(popupFn, redirectFn) {
     const fallback = ["auth/popup-blocked", "auth/operation-not-supported-in-this-environment", "auth/web-storage-unsupported"];
     if (fallback.includes(error?.code)) {
       if (sameOriginAuth) {
-        // Mesmo domínio do authDomain: o redirecionamento funciona e serve de reserva.
         redirecting = true;
         try { sessionStorage.setItem("meu-caderno-login-pendente", "1"); } catch (_) {}
         markGoogleLoginInProgress();
         return redirectFn();
       }
-      // Em domínios diferentes (ex.: github.io -> firebaseapp.com), o redirecionamento
-      // perde a sessão por bloqueio de cookies de terceiros (auth/redirect-no-user).
-      // Mostra o erro real para o usuário permitir pop-ups em vez de redirecionar à toa.
+      // Diagnóstico rápido: diferencia bloqueio de rede no authDomain de
+      // bloqueio/perda do gesto no navegador (sem ficar no chute).
+      let domainStatus = "desconhecido";
+      if (CONFIG?.authDomain) {
+        try {
+          await fetch(`https://${CONFIG.authDomain}/__/auth/iframe`, { mode: "no-cors", cache: "no-store" });
+          domainStatus = "acessível";
+        } catch (_) {
+          domainStatus = "bloqueado pela rede";
+        }
+      }
+      console.error("Meu Caderno login popup error:", error, "authDomain:", CONFIG?.authDomain, domainStatus);
+      const detalhe = error?.message ? ` Detalhe: ${error.message}` : "";
       throw makeError(
-        `O navegador bloqueou a janelinha do Google (${error.code}). Permita pop-ups para ${window.location.hostname} no ícone da barra de endereço e toque em "Conectar Google para sincronizar" novamente.`,
+        `A janelinha do Google não abriu (${error.code}). Endereço de login ${CONFIG?.authDomain}: ${domainStatus}.${detalhe}`,
         error.code
       );
     }
     throw friendlyError(error, "Não consegui concluir a entrada com o Google. Toque em Conectar Google para sincronizar e tente de novo; se repetir, permita popups e cookies deste site no navegador.");
-  } finally {
+  }).finally(() => {
     if (!redirecting) clearGoogleLoginInProgress();
-  }
+  });
 }
 function signInGoogle() {
   if (!state.ready || !state.authMod) throw makeError("O Firebase ainda está iniciando. Aguarde alguns segundos e tente novamente.");
