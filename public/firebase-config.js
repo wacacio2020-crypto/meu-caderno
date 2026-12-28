@@ -7,7 +7,7 @@
 */
 window.MEU_CADERNO_FIREBASE_CONFIG = {
   apiKey: "AIzaSyAxrcuWVC3xGvAsUMrgFmox6GOpHqXIAT0",
-  authDomain: "meu-caderno-app-fb5f2.web.app", // mesmo domínio do site: o retorno do login do Google não é bloqueado pelo navegador
+  authDomain: "meu-caderno-app-fb5f2.firebaseapp.com", // usa firebaseapp.com para funcionar também em redes que bloqueiam *.web.app (ex.: GitHub Pages)
   projectId: "meu-caderno-app-fb5f2",
   storageBucket: "meu-caderno-app-fb5f2.firebasestorage.app",
   messagingSenderId: "897382272303",
