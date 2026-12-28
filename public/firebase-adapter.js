@@ -129,7 +129,7 @@ async function initialize() {
       }
       if (result?.user) announceAuth(result.user);
       else if (pending && !state.auth.currentUser) {
-        const error = makeError("O Google não confirmou a conta ao voltar para o Meu Caderno. Toque em Conectar Google para sincronizar e tente de novo; se repetir, permita popups e cookies deste site no navegador.", "auth/redirect-no-user");
+        const error = makeError("O Google voltou para o Meu Caderno, mas o navegador não deixou confirmar a conta no redirecionamento. Permita pop-ups e cookies para este site (ícone de cadeado na barra de endereço) e toque em Conectar Google novamente.", "auth/redirect-no-user");
         state.error = error;
         window.dispatchEvent(new CustomEvent("meu-caderno-auth-error", {detail:{message:error.message, code:error.code}}));
       }
@@ -212,6 +212,12 @@ async function popupOrRedirect(popupFn, redirectFn) {
     announceAuth(user);
     return result;
   } catch (error) {
+    // A conta pode ter entrado por trás mesmo com o retorno da janela perdido
+    // (comum em Edge/Chrome entre domínios): aceita sem abrir outra janela.
+    if (state.auth?.currentUser) {
+      announceAuth(state.auth.currentUser);
+      return { user: state.auth.currentUser };
+    }
     const fallback = ["auth/popup-blocked", "auth/operation-not-supported-in-this-environment", "auth/web-storage-unsupported"];
     if (fallback.includes(error?.code)) {
       // Marca que saímos para o Google: na volta, sem conta = erro visível,

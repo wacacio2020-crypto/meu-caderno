@@ -2,7 +2,10 @@
  const panel = document.getElementById("cloudPanel");
  const status = document.getElementById("cloudStatus");
  const connectionState = document.getElementById("cloudConnectionState");
- const open = () => { panel.style.display="grid"; };
+ const open = () => {
+   panel.style.display="grid";
+   try { window.MeuCadernoCloud?.prepareGoogleForPonte?.(); } catch (_) {}
+ };
  const close = () => { panel.style.display="none"; };
  document.getElementById("cloudAccount")?.addEventListener("click", open);
  ["closeCloud","closeCloud2"].forEach(id => document.getElementById(id)?.addEventListener("click",close));
@@ -312,13 +315,18 @@
    renderGoogleAccount(u);
    if(status) status.textContent=u ? "Sessão Google ativa neste dispositivo. Suas notas locais continuam disponíveis." : "Sessão encerrada. Suas notas locais permanecem neste navegador.";
  });
- window.addEventListener("meu-caderno-auth-error", e => {
-   const message=e.detail?.message || "Não foi possível concluir a autenticação Google.";
+ function showAuthError(detail){
+   const raw = detail?.message || "Não foi possível concluir a autenticação Google.";
+   const formatted = friendlyError({message: raw, code: detail?.code});
    if(connectionState){
-     connectionState.textContent="● Falha ao confirmar a conta Google";
-     connectionState.style.color="#b45309";
+     connectionState.textContent = "● Não conectou: " + formatted;
+     connectionState.style.color = "#b45309";
    }
-   if(status) status.textContent=friendlyError({message, code:e.detail?.code});
+   if(status) status.textContent = "● " + formatted;
+   if(panel && !window.MeuCadernoCloud?.state?.user) panel.style.display = "grid";
+ }
+ window.addEventListener("meu-caderno-auth-error", e => {
+   showAuthError(e.detail || {});
  });
  window.addEventListener("meu-caderno-cloud-error", e => {
    // Erro da nuvem não é desconexão: mantém a conta como está e só avisa.
@@ -333,7 +341,9 @@
    if(status) status.textContent = "● " + message;
  });
  renderGoogleAccount(window.MeuCadernoCloud?.state?.user || null, !window.MeuCadernoCloud?.state?.ready);
- if(window.MeuCadernoCloud?.state?.ready) {
+ if(window.MeuCadernoCloud?.state?.error && !window.MeuCadernoCloud?.state?.user){
+   showAuthError(window.MeuCadernoCloud.state.error);
+ } else if(window.MeuCadernoCloud?.state?.ready) {
    if(status) status.textContent=window.MeuCadernoCloud.state.user ? "Sessão Google ativa neste dispositivo." : "Firebase pronto. Nenhuma conta conectada.";
  } else showLocal();
 })();
