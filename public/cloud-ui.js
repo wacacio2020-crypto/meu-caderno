@@ -144,7 +144,7 @@
    const map={
      "auth/popup-closed-by-user":"A janela do Google foi fechada antes de concluir. Toque de novo para tentar.",
      "auth/cancelled-popup-request":"A janela do Google foi fechada antes de concluir. Toque de novo para tentar.",
-     "auth/unauthorized-domain":"Este endereço ainda não está autorizado no Firebase. Em Authentication → Configurações → Domínios autorizados, adicione meu-caderno-app-fb5f2.web.app.",
+     "auth/unauthorized-domain":`Este endereço (${window.location.hostname}) ainda não está autorizado no Firebase. Em Authentication → Configurações → Domínios autorizados, adicione ${window.location.hostname}.`,
      "auth/operation-not-allowed":"O login com Google ainda não está ativado no Firebase. Em Authentication → Método de login, ative o Google.",
      "auth/network-request-failed":"Sem conexão com a internet. Verifique a rede e tente de novo.",
      "auth/popup-blocked":"O navegador bloqueou a janelinha do Google. Permita popups deste site e toque de novo.",
