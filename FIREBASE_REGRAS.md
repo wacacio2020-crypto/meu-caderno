@@ -1,7 +1,7 @@
 # Regras do Firebase travadas no seu e-mail — passo a passo
 
 Isto trava a nuvem do **Meu Caderno** para só a sua conta
-(`wacacio2020@gmail.com`) acessar as notas sincronizadas e a prova do PIN.
+(a conta dona do caderno) acessar as notas sincronizadas e a prova do PIN.
 Qualquer outra conta Google é recusada pela própria nuvem, mesmo que
 consiga entrar.
 
@@ -12,7 +12,7 @@ não pede cartão e não muda nada nas suas notas.
 
 ## Antes de começar
 
-- Entre no computador com a sua conta Google (`wacacio2020@gmail.com`).
+- Entre no computador com a sua conta Google (a conta dona do caderno).
 - Se puder, faça um backup antes: no Meu Caderno, **Fazer backup** na
   barra lateral. É só precaução; publicar regras não apaga nota nenhuma.
 
@@ -58,7 +58,7 @@ service cloud.firestore {
     function isOwner(userId) {
       return request.auth != null
         && request.auth.uid == userId
-        && request.auth.token.email == 'wacacio2020@gmail.com'
+        && hashing.sha256(request.auth.token.email).toHexString().lower() == '9d2d3d5a3a5b9ad7aabaf3b2d273c81418dc28e3da4ee28fd26d75729b10903e'
         && request.auth.token.email_verified == true;
     }
     match /users/{userId}/{document=**} {
@@ -76,7 +76,7 @@ service cloud.firestore {
 Se depois de publicar o Meu Caderno parar de sincronizar:
 
 1. Confira primeiro se você está conectado **dentro** do caderno com a
-   conta `wacacio2020@gmail.com` (foto e e-mail no topo da barra
+   conta dona do caderno (foto e e-mail no topo da barra
    lateral). Conta diferente é recusada de propósito.
 2. Se mesmo assim não sincronizar, volte às regras anteriores: repita
    os passos 1 a 7 colando o texto da seção seguinte. Isso destrava na
